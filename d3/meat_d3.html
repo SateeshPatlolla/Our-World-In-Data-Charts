@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Per capita meat and fish consumption, 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eef1f5; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:850px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .seg, .legend-item { transition: opacity .12s; }
+  .legend-item { cursor:pointer; }
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #e3e3e3; border-radius:4px;
+         box-shadow:0 2px 10px rgba(0,0,0,.14); font-size:13px; color:#5b5b5b; opacity:0; transition:opacity .08s; min-width:180px; }
+  .tip h4 { margin:0; padding:9px 12px 8px; font-size:15px; font-weight:700; color:#2d2e2d; border-bottom:1px solid #e7e7e7; background:#f7f7f7; border-radius:4px 4px 0 0; }
+  .tip table { border-collapse:collapse; width:100%; margin:6px 0 7px; } .tip td { padding:2.5px 12px; white-space:nowrap; }
+  .tip td.v { text-align:right; padding-left:18px; font-variant-numeric:tabular-nums; }
+  .tip tr.on td { font-weight:700; color:#2d2e2d; }
+  .sw { display:inline-block; width:12px; height:12px; margin-right:7px; vertical-align:-1.5px; opacity:.8; }
+  .bar { margin-top:8px; text-align:right; }
+  .bar button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+const DATA = {"year": 2024, "cats": ["Poultry", "Beef and buffalo", "Sheep and goat", "Pork", "Other meats", "Fish and seafood"], "rows": [{"country": "Argentina", "kg": [47.62, 47.6, 0.95, 17.67, 1.26, 7.09]}, {"country": "Brazil", "kg": [41.38, 31.03, 0.71, 16.32, 0.39, 8.15]}, {"country": "China", "kg": [18.91, 8.21, 3.86, 38.84, 0.86, 42.16]}, {"country": "Ethiopia", "kg": [0.47, 3.2, 2.15, 0.02, 0.98, 0.49]}, {"country": "Germany", "kg": [16.98, 13.76, 0.73, 38.3, 0.77, 13.06]}, {"country": "India", "kg": [3.32, 2.37, 1.94, 0.25, 0.13, 8.65]}, {"country": "Japan", "kg": [29.18, 8.93, 0.18, 22.4, 0.12, 41.9]}, {"country": "Portugal", "kg": [41.09, 22.93, 1.92, 41.76, 0.82, 53.52]}, {"country": "Spain", "kg": [35.25, 13.26, 1.5, 56.77, 1.32, 36.8]}, {"country": "United States", "kg": [55.67, 38.21, 0.68, 29.06, 0.8, 23.61]}, {"country": "World", "kg": [17.417, 9.366, 2.292, 14.827, 0.787, 19.928]}]};
+
+// ---- geometry from the OWID export (850 × 600) ----
+const W = 850, H = 600;
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const GREY = "#5b5b5b", MUTED = "#767676";
+const X0 = 97.41, X1 = 824, ROW0 = 126.83, STEP = 36.664, BAR_H = 23.83;
+const CATS = [
+  { key: "Poultry",          color: "#bc8e5a", ink: "#000" },
+  { key: "Beef and buffalo", color: "#883039", ink: "#fff" },
+  { key: "Sheep and goat",   color: "#6d3e91", ink: "#fff" },
+  { key: "Pork",             color: "#d73c50", ink: "#fff" },
+  { key: "Other meats",      color: "#585c64", ink: "#fff" },
+  { key: "Fish and seafood", color: "#4c6a9c", ink: "#fff" },
+];
+const LEGEND_X = [16, 93.04, 229.83, 359.08, 419.16, 529.55];
+
+// shares of each country's total meat and fish supply; rows keep the original order (A–Z, World last)
+const rows = DATA.rows.map(r => {
+  const total = d3.sum(r.kg);
+  return { country: r.country, total, kg: r.kg, share: r.kg.map(g => g / total) };
+});
+
+const x = d3.scaleLinear().domain([0, 1]).range([X0, X1]);
+const fmtPct = v => d3.format(".2~r")(v * 100) + "%";   // 2 significant figures: 89%, 5.8%, 4%
+
+const svg = d3.select("#chart").append("svg")
+  .attr("xmlns", "http://www.w3.org/2000/svg").attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H])
+  .attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", "Stacked 100% bar chart of the share of meat and fish supply by type in ten countries and the world in 2024. Fish and seafood is 52% in India; pork is 46% in Germany; beef and buffalo is 44% in Ethiopia.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+
+// ---- header ----
+const t = svg.append("text").attr("x", 16).attr("y", 40.25).attr("font-family", SERIF).attr("font-size", 25)
+  .attr("font-weight", 600).attr("fill", "#2d2e2d").text("Per capita meat and fish consumption");
+t.append("tspan").attr("dx", 6).attr("font-family", FONT).attr("font-size", 18).attr("font-weight", 700).attr("fill", MUTED).text(DATA.year);
+svg.append("text").attr("x", 16).attr("y", 66.55).attr("font-size", 15).attr("fill", GREY)
+  .text("Measured in kilograms per person per year.");
+
+// ---- legend ----
+const legend = svg.append("g").selectAll("g").data(CATS).join("g").attr("class", "legend-item");
+legend.append("rect").attr("x", (d, i) => LEGEND_X[i]).attr("y", 86).attr("width", 13.5).attr("height", 13.5)
+  .attr("fill", d => d.color).attr("opacity", 0.8);
+legend.append("text").attr("x", (d, i) => LEGEND_X[i] + 18.5).attr("y", 92.75).attr("dy", ".32em")
+  .attr("font-size", 14.5).attr("fill", GREY).text(d => d.key);
+
+// ---- grid ----
+const ticks = [0, .2, .4, .6, .8, 1];
+svg.append("g").selectAll("line").data(ticks).join("line")
+  .attr("x1", x).attr("x2", x).attr("y1", 511.8).attr("y2", 108.5)
+  .attr("stroke", d => d === 0 ? "#999" : "#ddd").attr("stroke-dasharray", d => d === 0 ? null : "4,4");
+svg.append("g").selectAll("text").data(ticks).join("text")
+  .attr("x", x).attr("y", 530.3).attr("font-size", 13.5).attr("fill", GREY)
+  .attr("text-anchor", (d, i) => i === 0 ? "start" : i === ticks.length - 1 ? "end" : "middle").text(d => `${d * 100}%`);
+
+// ---- bars ----
+const bars = svg.append("g").attr("id", "bars");
+rows.forEach((r, ri) => {
+  const g = bars.append("g").attr("transform", `translate(0,${ROW0 + ri * STEP})`);
+  let cum = 0;
+  CATS.forEach((c, ci) => {
+    const x0 = x(cum), w = x(cum + r.share[ci]) - x0; cum += r.share[ci];
+    const seg = g.append("g").attr("class", "seg").datum({ r, ci });
+    seg.append("rect").attr("x", x0).attr("y", -BAR_H / 2).attr("width", w).attr("height", BAR_H)
+      .attr("fill", c.color).attr("opacity", 0.8);
+    const lab = seg.append("text").attr("x", x0 + w / 2).attr("dy", ".32em").attr("text-anchor", "middle")
+      .attr("font-size", 13.5).attr("fill", c.ink).text(fmtPct(r.share[ci]));
+    lab.attr("class", "seg-label").datum({ w });
+  });
+  g.append("text").attr("x", X0 - 5).attr("y", 5).attr("text-anchor", "end").attr("font-size", 13.5)
+    .attr("font-weight", 700).attr("fill", GREY).text(r.country);
+});
+
+// label only if it fits (+4 px padding each side), like OWID; re-check once web fonts have loaded
+const cull = () => bars.selectAll(".seg-label").each(function (d) {
+  this.removeAttribute("display");                       // hidden text measures 0, so unhide before measuring
+  if (this.getComputedTextLength() + 8 > d.w) this.setAttribute("display", "none");
+});
+cull(); if (document.fonts) document.fonts.ready.then(cull);
+
+// ---- footer ----
+const f = svg.append("text").attr("x", 16).attr("y", 560.91).attr("font-size", 13).attr("fill", MUTED);
+f.append("tspan").attr("font-weight", 700).text("Data source:");
+f.append("tspan").text(" Food and Agriculture Organization of the United Nations (2026)");
+svg.append("text").attr("x", W - 16).attr("y", 560.91).attr("text-anchor", "end").attr("font-size", 13).attr("fill", MUTED)
+  .text("OurWorldinData.org/meat-production | CC BY");
+const n = svg.append("text").attr("x", 16).attr("y", 581.01).attr("font-size", 13).attr("fill", MUTED);
+n.append("tspan").attr("font-weight", 700).text("Note:");
+n.append("tspan").text(" Data refers to food available for consumption. Actual consumption may be lower after correction for food wastage.");
+
+// ---- interaction (hover state is not part of the export) ----
+const tip = d3.select("#tip");
+const FADE = 0.3;
+// focus(row, ci): highlight one segment (row given) or one source across all rows (row null); focus() resets
+const focus = (row, ci) => {
+  const active = ci != null;
+  bars.selectAll(".seg").each(function (d) {
+    const on = active && d.ci === ci && (row == null || d.r === row);
+    d3.select(this).attr("opacity", !active || on ? 1 : FADE)
+      .select("rect").attr("opacity", on && row != null ? 1 : 0.8);      // hovered segment drawn at full strength
+  });
+  legend.attr("opacity", (d, i) => !active || i === ci ? 1 : FADE);
+};
+const fmt1 = v => d3.format(".1f")(v * 100) + "%";
+bars.selectAll(".seg")
+  .on("mousemove", (ev, { r, ci }) => {
+    focus(r, ci);
+    const [mx, my] = d3.pointer(ev, svg.node());
+    const body = CATS.map((c, i) => `<tr class="${i === ci ? "on" : ""}"><td><span class="sw" style="background:${c.color}"></span>${c.key}</td>
+      <td class="v">${fmt1(r.share[i])}</td></tr>`).join("");
+    tip.html(`<h4>${r.country}</h4><table>${body}</table>`);
+    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+    const left = mx + 16 + tw > W ? mx - tw - 16 : mx + 16;               // flip left near the right edge
+    const top = Math.max(4, Math.min(my - 10, H - th - 4));                  // top edge just above the cursor, like OWID
+    tip.style("opacity", 1).style("left", left + "px").style("top", top + "px");
+  })
+  .on("mouseleave", () => { focus(); tip.style("opacity", 0); });
+legend.on("mouseenter", (ev, d) => focus(null, CATS.indexOf(d))).on("mouseleave", () => focus());
+
+// ---- static export ----
+window.exportSVG = () => '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg.node());
+document.getElementById("dl").onclick = () => {
+  focus();
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "per-capita-meat-and-fish-2024.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

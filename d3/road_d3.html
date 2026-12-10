@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Death rate from road injuries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eef1f5; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:810px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .series { transition: opacity .12s; }
+  /* tooltip: same design as the poverty and births charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 6px; font-size:13px; color:#333; opacity:0; transition:opacity .1s; min-width:220px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; }
+  .tip h4 small { color:#888; font-weight:400; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:12px; font-variant-numeric:tabular-nums; }
+  .tip tr.on td { font-weight:700; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; border-radius:50%; }
+  .bar { margin-top:8px; text-align:right; }
+  .bar button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+const DATA = {"years": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021], "rates": {"United States": [15.67, 15.72, 16.22, 15.98, 15.79, 15.72, 15.53, 14.85, 13.35, 12.05, 11.64, 11.53, 11.84, 11.35, 11.22, 11.94, 12.72, 12.62, 12.26, 12.08, 13.0, 14.41], "Italy": [13.33, 13.37, 12.86, 11.78, 10.91, 10.31, 10.0, 9.3, 8.5, 7.67, 7.09, 6.85, 6.43, 5.81, 5.78, 5.87, 5.63, 5.8, 5.74, 5.48, 4.15, 5.0], "France": [13.43, 13.49, 12.58, 9.92, 8.97, 9.06, 7.97, 7.77, 7.14, 7.09, 6.59, 6.51, 5.97, 5.32, 5.49, 5.59, 5.6, 5.54, 5.21, 5.19, 4.06, 4.7], "Canada": [9.75, 9.16, 9.62, 9.05, 8.89, 9.43, 9.1, 8.85, 8.03, 7.15, 7.33, 6.34, 6.73, 6.25, 5.8, 5.78, 5.42, 5.31, 5.37, 4.84, 4.68, 4.73], "Germany": [9.49, 8.83, 8.71, 8.38, 7.42, 6.84, 6.5, 6.28, 5.69, 5.27, 4.71, 5.17, 4.61, 4.3, 4.25, 4.34, 4.01, 3.97, 4.14, 3.88, 3.53, 3.33]}};
+
+// ---- geometry: the original image at half size (810 × 810) ----
+const W = 810, H = 810;
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const GREY = "#5b5b5b", MUTED = "#767676";
+const M = { left: 62, right: 779, top: 176, bottom: 702 };
+
+// colours sampled from the original; label position in data units (year, rate) + style
+const SERIES = [
+  { key: "United States", color: "#286bbb", bold: true,  label: { year: 2021, rate: null, dy: -44, anchor: "end" } },
+  { key: "Italy",         color: "#c2a788", bold: false, label: { year: 2021, rate: null, dy: -36, anchor: "end" } },
+  { key: "France",        color: "#80b5a3", bold: false, label: { year: 2000.7, rate: 14.55, anchor: "start" } },
+  { key: "Canada",        color: "#a78bbd", bold: false, label: { year: 2000.15, rate: 10.55, anchor: "start" } },
+  { key: "Germany",       color: "#b13507", bold: true,  label: { year: 2009.5, rate: 4.25, anchor: "middle" } },
+];
+const years = DATA.years, Y0 = years[0], Y1 = years.at(-1);
+const val = (k, i) => DATA.rates[k][i];
+
+const x = d3.scaleLinear().domain([Y0, Y1]).range([M.left, M.right]);
+const yMax = Math.ceil(d3.max(SERIES, s => d3.max(DATA.rates[s.key])) + 1);
+const y = d3.scaleLinear().domain([0, yMax]).range([M.bottom, M.top]);
+
+const svg = d3.select("#chart").append("svg")
+  .attr("xmlns", "http://www.w3.org/2000/svg").attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H])
+  .attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", `Line chart of road injury death rates per 100,000 people, ${Y0}–${Y1}, for the United States, France, Italy, Canada and Germany. All fall over the period except the United States, which rises again after 2014.`);
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+
+// ---- header ----
+svg.append("text").attr("x", 25).attr("y", 60).attr("font-family", SERIF).attr("font-size", 37)
+  .attr("font-weight", 700).attr("fill", "#2d2e2d").text("Death rate from road injuries");
+["Estimated annual number of deaths from road injuries",
+ "per 100,000 people. Deaths include those from drivers",
+ "and passengers, motorcyclists, cyclists, and pedestrians."]
+  .forEach((t, i) => svg.append("text").attr("x", 25).attr("y", 95 + i * 29).attr("font-size", 21.5).attr("fill", GREY).text(t));
+
+// ---- grid & axes ----
+const yt = d3.range(0, yMax + 0.001, 5);
+svg.append("g").selectAll("line").data(yt.filter(d => d > 0)).join("line")
+  .attr("x1", M.left).attr("x2", M.right).attr("y1", y).attr("y2", y).attr("stroke", "#ddd").attr("stroke-dasharray", "5,5");
+svg.append("line").attr("x1", M.left).attr("x2", M.right).attr("y1", M.bottom).attr("y2", M.bottom).attr("stroke", "#999");
+svg.append("g").selectAll("text").data(yt).join("text")
+  .attr("x", 50).attr("y", y).attr("dy", ".35em").attr("text-anchor", "end").attr("font-size", 19).attr("fill", GREY).text(d => d);
+const xt = [2000, 2005, 2010, 2015, Y1];
+svg.append("g").selectAll("line").data(xt).join("line")
+  .attr("x1", x).attr("x2", x).attr("y1", M.bottom).attr("y2", M.bottom + 6).attr("stroke", "#999");
+svg.append("g").selectAll("text").data(xt).join("text")
+  .attr("x", x).attr("y", M.bottom + 31).attr("font-size", 19).attr("fill", GREY)
+  .attr("text-anchor", (d, i) => i === 0 ? "start" : i === xt.length - 1 ? "end" : "middle").text(d => d);
+
+// ---- lines with point markers (drawn bottom of legend order first so the US sits on top) ----
+const line = d3.line().x((d, i) => x(years[i])).y(d => y(d));
+const plot = svg.append("g");
+[...SERIES].reverse().forEach(s => {
+  const g = plot.append("g").attr("class", "series").attr("data-key", s.key);
+  g.append("path").attr("d", line(DATA.rates[s.key])).attr("fill", "none").attr("stroke", s.color)
+    .attr("stroke-width", 3.6).attr("stroke-linejoin", "round");
+  g.selectAll("circle").data(DATA.rates[s.key]).join("circle")
+    .attr("cx", (d, i) => x(years[i])).attr("cy", y).attr("r", 5).attr("fill", s.color);
+});
+
+// ---- direct labels ----
+SERIES.forEach(s => {
+  const L = s.label, rate = L.rate ?? val(s.key, years.length - 1);
+  svg.append("text").attr("class", "series-label").attr("data-key", s.key)
+    .attr("x", L.year === Y1 ? M.right + 6 : x(L.year)).attr("y", y(rate) + (L.dy || 0)).attr("dy", ".35em")
+    .attr("text-anchor", L.anchor).attr("font-size", 20.5).attr("font-weight", s.bold ? 700 : 400).attr("fill", s.color).text(s.key);
+});
+
+// ---- footer ----
+const f = svg.append("text").attr("x", 25).attr("y", 782).attr("font-size", 18.5).attr("fill", MUTED);
+f.append("tspan").attr("font-weight", 700).text("Data source:");
+f.append("tspan").text(" World Health Organization, Global Health Estimates (2024)");
+svg.append("text").attr("x", 785).attr("y", 782).attr("text-anchor", "end").attr("font-size", 18.5).attr("fill", MUTED).text("CC BY");
+
+// ---- hover readout: rule + dots + table (same pattern as the earlier charts; not exported) ----
+const hover = svg.append("g").attr("class", "hover").style("display", "none").attr("pointer-events", "none");
+hover.append("line").attr("y1", M.top).attr("y2", M.bottom).attr("stroke", "#555").attr("stroke-width", 0.8);
+const dotsG = hover.append("g");
+const tip = d3.select("#tip");
+const fmt = d3.format(".1f");
+let active = null;
+const focus = key => {
+  svg.selectAll(".series").attr("opacity", function () { return !key || this.dataset.key === key ? 1 : 0.25; });
+  svg.selectAll(".series-label").attr("opacity", function () { return !key || this.dataset.key === key ? 1 : 0.35; });
+};
+svg.append("rect").attr("class", "hover").attr("x", M.left - 8).attr("y", M.top - 10).attr("width", M.right - M.left + 16)
+  .attr("height", M.bottom - M.top + 10).attr("fill", "transparent")
+  .on("mousemove", ev => {
+    const [mx, my] = d3.pointer(ev, svg.node());
+    const yr = Math.max(Y0, Math.min(Y1, Math.round(x.invert(mx)))), i = years.indexOf(yr);
+    // the line nearest the cursor in this year is highlighted, like OWID
+    const near = d3.least(SERIES, s => Math.abs(y(val(s.key, i)) - my));
+    if (near.key !== active) { active = near.key; focus(active); }
+    hover.style("display", null).attr("transform", `translate(${x(yr)},0)`);
+    dotsG.selectAll("circle").data(SERIES).join("circle").attr("cy", s => y(val(s.key, i)))
+      .attr("r", s => s.key === active ? 6.5 : 5).attr("fill", s => s.color).attr("stroke", "#fff").attr("stroke-width", 1.5);
+    const rows = [...SERIES].sort((a, b) => val(b.key, i) - val(a.key, i)).map(s =>
+      `<tr class="${s.key === active ? "on" : ""}"><td><span class="sw" style="background:${s.color}"></span>${s.key}</td>
+       <td class="v">${fmt(val(s.key, i))}</td></tr>`).join("");
+    tip.style("opacity", 1).style("left", (x(yr) > 470 ? x(yr) - 250 : x(yr) + 16) + "px").style("top", (M.top + 10) + "px")
+       .html(`<h4>${yr} <small>deaths per 100,000 people</small></h4><table>${rows}</table>`);
+  })
+  .on("mouseleave", () => { hover.style("display", "none"); tip.style("opacity", 0); active = null; focus(null); });
+
+// ---- export: static SVG without the hover layer ----
+window.exportSVG = () => {
+  const node = svg.node().cloneNode(true);
+  node.querySelectorAll(".hover").forEach(n => n.remove());
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(node);
+};
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "death-rate-from-road-injuries.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

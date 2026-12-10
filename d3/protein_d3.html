@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Per capita sources of protein, 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eef1f5; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:850px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .seg, .legend-item { transition: opacity .12s; }
+  .legend-item { cursor:pointer; }
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #e3e3e3; border-radius:4px;
+         box-shadow:0 2px 10px rgba(0,0,0,.14); font-size:13px; color:#5b5b5b; opacity:0; transition:opacity .08s; min-width:180px; }
+  .tip h4 { margin:0; padding:9px 12px 8px; font-size:15px; font-weight:700; color:#2d2e2d; border-bottom:1px solid #e7e7e7; background:#f7f7f7; border-radius:4px 4px 0 0; }
+  .tip table { border-collapse:collapse; width:100%; margin:6px 0 7px; } .tip td { padding:2.5px 12px; white-space:nowrap; }
+  .tip td.v { text-align:right; padding-left:18px; font-variant-numeric:tabular-nums; }
+  .tip tr.on td { font-weight:700; color:#2d2e2d; }
+  .sw { display:inline-block; width:12px; height:12px; margin-right:7px; vertical-align:-1.5px; }
+  .bar { margin-top:8px; text-align:right; }
+  .bar button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+const DATA = {"year": 2024, "cats": ["Plant protein", "Fish and seafood", "Meat", "Eggs", "Dairy"], "rows": [{"country": "Nigeria", "grams": [49.49, 1.89, 3.23, 0.79, 0.46]}, {"country": "India", "grams": [53.78, 2.65, 3.83, 1.49, 12.79]}, {"country": "Cambodia", "grams": [40.15, 13.15, 5.0, 0.33, 0.62]}, {"country": "China", "grams": [77.85, 10.55, 29.07, 7.28, 3.15]}, {"country": "South Africa", "grams": [40.65, 1.51, 26.73, 1.65, 4.67]}, {"country": "Maldives", "grams": [45.86, 17.04, 17.9, 7.14, 8.81]}, {"country": "Japan", "grams": [43.7, 12.36, 25.98, 5.95, 6.77]}, {"country": "Iceland", "grams": [48.46, 25.15, 41.91, 3.51, 31.51]}, {"country": "United States", "grams": [39.8, 4.98, 51.26, 4.8, 22.94]}]};
+
+// ---- geometry from the OWID export (850 × 600) ----
+const W = 850, H = 600;
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const GREY = "#5b5b5b", MUTED = "#767676";
+const X0 = 97.41, X1 = 824, ROW0 = 132.02, STEP = 47.045, BAR_H = 30.58;
+const CATS = [
+  { key: "Plant protein",    color: "#00875e", ink: "#fff" },
+  { key: "Fish and seafood", color: "#38aaba", ink: "#000" },
+  { key: "Meat",             color: "#883039", ink: "#fff" },
+  { key: "Eggs",             color: "#bc8e5a", ink: "#000" },
+  { key: "Dairy",            color: "#c05917", ink: "#fff" },
+];
+const LEGEND_X = [16, 129.15, 267.67, 331.81, 392.04];
+
+// shares of each country's total protein supply; sort by plant share, as in the original
+const rows = DATA.rows.map(r => {
+  const total = d3.sum(r.grams);
+  return { country: r.country, total, grams: r.grams, share: r.grams.map(g => g / total) };
+}).sort((a, b) => b.share[0] - a.share[0]);
+
+const x = d3.scaleLinear().domain([0, 1]).range([X0, X1]);
+const fmtPct = v => d3.format(".2~r")(v * 100) + "%";   // 2 significant figures: 89%, 5.8%, 4%
+
+const svg = d3.select("#chart").append("svg")
+  .attr("xmlns", "http://www.w3.org/2000/svg").attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H])
+  .attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", "Stacked 100% bar chart of the share of daily protein supply from plants, fish and seafood, meat, eggs and dairy in nine countries in 2024. Plant protein ranges from 89% in Nigeria to 32% in the United States and Iceland.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+
+// ---- header ----
+const t = svg.append("text").attr("x", 16).attr("y", 40.25).attr("font-family", SERIF).attr("font-size", 25)
+  .attr("font-weight", 600).attr("fill", "#2d2e2d").text("Per capita sources of protein");
+t.append("tspan").attr("dx", 6).attr("font-family", FONT).attr("font-size", 18).attr("font-weight", 700).attr("fill", MUTED).text(DATA.year);
+svg.append("text").attr("x", 16).attr("y", 66.55).attr("font-size", 15).attr("fill", GREY)
+  .text("Daily protein sources are measured as the average supply of protein, in grams per capita per day.");
+
+// ---- legend ----
+const legend = svg.append("g").selectAll("g").data(CATS).join("g").attr("class", "legend-item");
+legend.append("rect").attr("x", (d, i) => LEGEND_X[i]).attr("y", 86).attr("width", 13.5).attr("height", 13.5)
+  .attr("fill", d => d.color).attr("opacity", 0.8);
+legend.append("text").attr("x", (d, i) => LEGEND_X[i] + 18.5).attr("y", 92.75).attr("dy", ".32em")
+  .attr("font-size", 14.5).attr("fill", GREY).text(d => d.key);
+
+// ---- grid ----
+const ticks = [0, .2, .4, .6, .8, 1];
+svg.append("g").selectAll("line").data(ticks).join("line")
+  .attr("x1", x).attr("x2", x).attr("y1", 531.9).attr("y2", 108.5)
+  .attr("stroke", d => d === 0 ? "#999" : "#ddd").attr("stroke-dasharray", d => d === 0 ? null : "4,4");
+svg.append("g").selectAll("text").data(ticks).join("text")
+  .attr("x", x).attr("y", 550.4).attr("font-size", 13.5).attr("fill", GREY)
+  .attr("text-anchor", (d, i) => i === 0 ? "start" : i === ticks.length - 1 ? "end" : "middle").text(d => `${d * 100}%`);
+
+// ---- bars ----
+const bars = svg.append("g").attr("id", "bars");
+rows.forEach((r, ri) => {
+  const g = bars.append("g").attr("transform", `translate(0,${ROW0 + ri * STEP})`);
+  let cum = 0;
+  CATS.forEach((c, ci) => {
+    const x0 = x(cum), w = x(cum + r.share[ci]) - x0; cum += r.share[ci];
+    const seg = g.append("g").attr("class", "seg").datum({ r, ci });
+    seg.append("rect").attr("x", x0).attr("y", -BAR_H / 2).attr("width", w).attr("height", BAR_H)
+      .attr("fill", c.color).attr("opacity", 0.8);
+    const lab = seg.append("text").attr("x", x0 + w / 2).attr("dy", ".32em").attr("text-anchor", "middle")
+      .attr("font-size", 13.5).attr("fill", c.ink).text(fmtPct(r.share[ci]));
+    lab.attr("class", "seg-label").datum({ w });
+  });
+  g.append("text").attr("x", X0 - 5).attr("y", 5).attr("text-anchor", "end").attr("font-size", 13.5)
+    .attr("font-weight", 700).attr("fill", GREY).text(r.country);
+});
+
+// label only if it fits (+4 px padding each side), like OWID; re-check once web fonts have loaded
+const cull = () => bars.selectAll(".seg-label").each(function (d) {
+  this.removeAttribute("display");                       // hidden text measures 0, so unhide before measuring
+  if (this.getComputedTextLength() + 8 > d.w) this.setAttribute("display", "none");
+});
+cull(); if (document.fonts) document.fonts.ready.then(cull);
+
+// ---- footer ----
+const f = svg.append("text").attr("x", 16).attr("y", 581.01).attr("font-size", 13).attr("fill", MUTED);
+f.append("tspan").attr("font-weight", 700).text("Data source:");
+f.append("tspan").text(" Food and Agriculture Organization of the United Nations (2026)");
+svg.append("text").attr("x", W - 16).attr("y", 581.01).attr("text-anchor", "end").attr("font-size", 13).attr("fill", MUTED)
+  .text("Data: OurWorldinData.org/diet-compositions | CC BY");
+
+// ---- interaction (hover state is not part of the export) ----
+const tip = d3.select("#tip");
+const FADE = 0.3;
+// focus(row, ci): highlight one segment (row given) or one source across all rows (row null); focus() resets
+const focus = (row, ci) => {
+  const active = ci != null;
+  bars.selectAll(".seg").each(function (d) {
+    const on = active && d.ci === ci && (row == null || d.r === row);
+    d3.select(this).attr("opacity", !active || on ? 1 : FADE)
+      .select("rect").attr("opacity", on && row != null ? 1 : 0.8);      // hovered segment drawn at full strength
+  });
+  legend.attr("opacity", (d, i) => !active || i === ci ? 1 : FADE);
+};
+const fmt1 = v => d3.format(".1f")(v * 100) + "%";
+bars.selectAll(".seg")
+  .on("mousemove", (ev, { r, ci }) => {
+    focus(r, ci);
+    const [mx, my] = d3.pointer(ev, svg.node());
+    const body = CATS.map((c, i) => `<tr class="${i === ci ? "on" : ""}"><td><span class="sw" style="background:${c.color}"></span>${c.key}</td>
+      <td class="v">${fmt1(r.share[i])}</td></tr>`).join("");
+    tip.html(`<h4>${r.country}</h4><table>${body}</table>`);
+    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+    const left = mx + 16 + tw > W ? mx - tw - 16 : mx + 16;               // flip left near the right edge
+    const top = Math.max(4, Math.min(my - 10, H - th - 4));                  // top edge just above the cursor, like OWID
+    tip.style("opacity", 1).style("left", left + "px").style("top", top + "px");
+  })
+  .on("mouseleave", () => { focus(); tip.style("opacity", 0); });
+legend.on("mouseenter", (ev, d) => focus(null, CATS.indexOf(d))).on("mouseleave", () => focus());
+
+// ---- static export ----
+window.exportSVG = () => '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg.node());
+document.getElementById("dl").onclick = () => {
+  focus();
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "per-capita-sources-of-protein-2024.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

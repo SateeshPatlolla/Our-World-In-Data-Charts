@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='616' height='600' viewBox='0 0 616.00 600.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    text { font-variant-numeric: lining-nums; }
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2MTYuMDB8MC4wMHw2MDAuMDA='>
+    <rect x='0.00' y='0.00' width='616.00' height='600.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2MTYuMDB8MC4wMHw2MDAuMDA=)'>
+<rect x='0.00' y='0.00' width='616.00' height='600.00' style='stroke-width: 1.55; stroke: none; fill: #FFFFFF;' />
+<polyline points='97.32,521.96 584.12,521.96 ' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,5.33; stroke-linecap: butt;' />
+<polyline points='97.32,418.52 584.12,418.52 ' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,5.33; stroke-linecap: butt;' />
+<polyline points='97.32,315.09 584.12,315.09 ' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,5.33; stroke-linecap: butt;' />
+<polyline points='97.32,211.66 584.12,211.66 ' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,5.33; stroke-linecap: butt;' />
+<line x1='181.98' y1='521.96' x2='181.98' y2='296.47' style='stroke-width: 1.00; stroke: #8A8F9A; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;' />
+<text x='192.99' y='482.67' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Noto Sans Syriac";' textLength='60.31px' lengthAdjust='spacingAndGlyphs'>Montreal</text>
+<text x='257.33' y='482.67' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Noto Sans Syriac";' textLength='56.88px' lengthAdjust='spacingAndGlyphs'>Protocol</text>
+<text x='318.52' y='482.67' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='45.69px' lengthAdjust='spacingAndGlyphs'>signed</text>
+<text x='368.52' y='482.67' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='12.06px' lengthAdjust='spacingAndGlyphs'>in</text>
+<text x='384.89' y='482.67' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='34.50px' lengthAdjust='spacingAndGlyphs'>1987</text>
+<text x='192.99' y='502.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='12.94px' lengthAdjust='spacingAndGlyphs'>to</text>
+<text x='210.24' y='502.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='20.69px' lengthAdjust='spacingAndGlyphs'>cut</text>
+<text x='235.24' y='502.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='110.34px' lengthAdjust='spacingAndGlyphs'>ozone-depleting</text>
+<text x='349.89' y='502.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='78.44px' lengthAdjust='spacingAndGlyphs'>substances</text>
+<circle cx='97.32' cy='520.92' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='107.90' cy='507.48' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='118.48' cy='515.75' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='129.07' cy='472.31' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='139.65' cy='440.24' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='150.23' cy='417.49' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='160.81' cy='375.08' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='171.40' cy='405.08' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='181.98' cy='322.33' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='192.56' cy='418.52' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='203.14' cy='328.54' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='213.73' cy='323.37' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='224.31' cy='327.50' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='234.89' cy='291.30' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='245.48' cy='271.65' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='256.06' cy='277.86' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='277.22' cy='286.13' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='287.81' cy='293.37' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='298.39' cy='254.07' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='308.97' cy='280.96' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='319.55' cy='265.44' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='330.14' cy='263.37' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='340.72' cy='397.84' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='351.30' cy='255.10' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='361.88' cy='320.26' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='372.47' cy='269.58' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='383.05' cy='246.83' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='393.63' cy='294.40' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='404.21' cy='261.31' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='414.80' cy='294.40' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='425.38' cy='321.30' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='435.96' cy='266.48' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='446.55' cy='337.85' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='457.13' cy='304.75' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='467.71' cy='305.78' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='478.29' cy='257.17' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='488.88' cy='307.85' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='499.46' cy='341.98' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='510.04' cy='285.10' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='520.62' cy='425.76' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='531.21' cy='278.89' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='541.79' cy='280.96' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='552.37' cy='281.99' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='562.95' cy='283.03' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='573.54' cy='319.23' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<circle cx='584.12' cy='328.54' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<polyline points='118.48,491.34 129.07,470.65 139.65,444.17 150.23,422.04 160.81,392.04 171.40,387.70 181.98,369.91 192.56,359.57 203.14,344.05 213.73,337.85 224.31,308.47 234.89,298.33 245.48,292.08 256.06,281.73 266.64,282.25 277.22,277.86 287.81,278.63 298.39,275.99 308.97,271.44 319.55,292.34 330.14,292.54 340.72,300.40 351.30,301.23 361.88,297.92 372.47,277.23 383.05,278.48 393.63,273.30 404.21,283.65 414.80,287.58 425.38,296.27 435.96,304.95 446.55,307.23 457.13,294.40 467.71,302.68 478.29,303.51 488.88,299.58 499.46,323.57 510.04,327.92 520.62,322.54 531.21,310.54 541.79,310.13 552.37,288.82 562.95,298.75 ' style='stroke-width: 3.00; stroke: #B13507; stroke-linecap: butt;' />
+<circle cx='383.05' cy='246.83' r='6.15' style='stroke-width: 0.78; stroke: #B13507;' />
+<text x='197.25' y='194.14' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='26.72px' lengthAdjust='spacingAndGlyphs'>The</text>
+<text x='228.28' y='194.14' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='42.25px' lengthAdjust='spacingAndGlyphs'>ozone</text>
+<text x='274.84' y='194.14' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='29.31px' lengthAdjust='spacingAndGlyphs'>hole</text>
+<text x='308.47' y='194.14' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='27.56px' lengthAdjust='spacingAndGlyphs'>was</text>
+<text x='175.25' y='213.44' style='font-size: 15.50px;fill: #B13507; font-family: "Noto Sans Syriac";' textLength='30.00px' lengthAdjust='spacingAndGlyphs'>26.6</text>
+<text x='209.28' y='213.44' style='font-size: 15.50px;fill: #B13507; font-family: "Noto Sans Syriac";' textLength='43.91px' lengthAdjust='spacingAndGlyphs'>million</text>
+<text x='257.22' y='213.44' style='font-size: 15.50px;fill: #B13507; font-family: "Noto Sans Syriac";' textLength='25.81px' lengthAdjust='spacingAndGlyphs'>km²</text>
+<text x='287.34' y='213.44' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='12.06px' lengthAdjust='spacingAndGlyphs'>in</text>
+<text x='303.72' y='213.44' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='34.50px' lengthAdjust='spacingAndGlyphs'>2006</text>
+<text x='342.53' y='213.44' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='15.50px' lengthAdjust='spacingAndGlyphs'>—</text>
+<text x='161.06' y='232.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='39.62px' lengthAdjust='spacingAndGlyphs'>larger</text>
+<text x='205.00' y='232.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='30.19px' lengthAdjust='spacingAndGlyphs'>than</text>
+<text x='239.50' y='232.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='88.78px' lengthAdjust='spacingAndGlyphs'>sub-Saharan</text>
+<text x='332.59' y='232.74' style='font-size: 15.50px;fill: #5B5B5B; font-family: "Helvetica";' textLength='39.62px' lengthAdjust='spacingAndGlyphs'>Africa</text>
+<polyline points='350.24,214.24 350.50,214.18 351.76,213.85 353.59,213.38 355.29,212.96 356.80,212.69 357.79,212.57 359.25,212.50 360.61,212.54 361.85,212.63 363.12,212.76 364.51,212.99 365.45,213.20 366.84,213.62 368.12,214.10 369.26,214.59 370.41,215.13 371.65,215.80 372.47,216.31 373.65,217.17 374.70,218.04 375.61,218.88 376.52,219.77 377.47,220.81 378.07,221.56 378.91,222.76 379.61,223.93 380.20,225.02 380.77,226.16 381.32,227.46 381.64,228.36 382.04,229.79 382.35,231.35 382.63,233.16 382.90,234.94 383.04,235.88 383.05,235.97 ' style='stroke-width: 1.00; stroke: #5B5B5B; stroke-linecap: butt;' />
+<polyline points='379.95,232.07 383.05,235.97 384.88,231.33 ' style='stroke-width: 1.00; stroke: #5B5B5B; stroke-linecap: butt;' />
+<circle cx='455.01' cy='482.65' r='3.61' style='stroke-width: 1.03; stroke: #E2A690; fill: #E2A690;' />
+<text x='465.59' y='488.39' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='49.77px' lengthAdjust='spacingAndGlyphs'>Annual</text>
+<line x1='448.66' y1='505.92' x2='461.36' y2='505.92' style='stroke-width: 3.00; stroke: #B13507; stroke-linecap: butt;' />
+<text x='465.59' y='511.66' style='font-size: 16.00px;fill: #B13507; font-family: "Helvetica";' textLength='107.55px' lengthAdjust='spacingAndGlyphs'>5-year average</text>
+<text x='90.15' y='527.69' text-anchor='end' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>0 km²</text>
+<text x='90.15' y='424.26' text-anchor='end' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='62.25px' lengthAdjust='spacingAndGlyphs'>10M km²</text>
+<text x='90.15' y='320.83' text-anchor='end' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='62.25px' lengthAdjust='spacingAndGlyphs'>20M km²</text>
+<text x='90.15' y='217.40' text-anchor='end' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='62.25px' lengthAdjust='spacingAndGlyphs'>30M km²</text>
+<polyline points='97.32,521.96 584.12,521.96 ' style='stroke-width: 1.00; stroke: #999999; stroke-linecap: butt;' />
+<polyline points='97.32,526.94 97.32,521.96 ' style='stroke-width: 1.00; stroke: #999999; stroke-linecap: butt;' />
+<polyline points='213.73,526.94 213.73,521.96 ' style='stroke-width: 1.00; stroke: #999999; stroke-linecap: butt;' />
+<polyline points='319.55,526.94 319.55,521.96 ' style='stroke-width: 1.00; stroke: #999999; stroke-linecap: butt;' />
+<polyline points='425.38,526.94 425.38,521.96 ' style='stroke-width: 1.00; stroke: #999999; stroke-linecap: butt;' />
+<polyline points='584.12,526.94 584.12,521.96 ' style='stroke-width: 1.00; stroke: #999999; stroke-linecap: butt;' />
+<text x='97.32' y='545.59' text-anchor='middle' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='35.62px' lengthAdjust='spacingAndGlyphs'>1979</text>
+<text x='213.73' y='545.59' text-anchor='middle' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='35.62px' lengthAdjust='spacingAndGlyphs'>1990</text>
+<text x='319.55' y='545.59' text-anchor='middle' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='35.62px' lengthAdjust='spacingAndGlyphs'>2000</text>
+<text x='425.38' y='545.59' text-anchor='middle' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='35.62px' lengthAdjust='spacingAndGlyphs'>2010</text>
+<text x='584.12' y='545.59' text-anchor='middle' style='font-size: 16.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='35.62px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text x='27.90' y='131.61' style='font-size: 17.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='423.02px' lengthAdjust='spacingAndGlyphs'>Average area of the ozone hole over Antarctica between</text>
+<text x='27.90' y='156.09' style='font-size: 17.00px;fill: #5B5B5B; font-family: "Helvetica";' textLength='458.19px' lengthAdjust='spacingAndGlyphs'>September 7 and October 13, when it is usually at its largest.</text>
+<text x='27.90' y='47.54' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='47.39px' lengthAdjust='spacingAndGlyphs'>The</text>
+<text x='82.44' y='47.54' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='74.94px' lengthAdjust='spacingAndGlyphs'>ozone</text>
+<text x='164.54' y='47.54' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='52.00px' lengthAdjust='spacingAndGlyphs'>hole</text>
+<text x='223.69' y='47.54' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='53.50px' lengthAdjust='spacingAndGlyphs'>over</text>
+<text x='284.35' y='47.54' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='122.28px' lengthAdjust='spacingAndGlyphs'>Antarctica</text>
+<text x='27.90' y='78.50' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='59.61px' lengthAdjust='spacingAndGlyphs'>grew</text>
+<text x='94.66' y='78.50' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='81.02px' lengthAdjust='spacingAndGlyphs'>rapidly</text>
+<text x='182.83' y='78.50' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='21.41px' lengthAdjust='spacingAndGlyphs'>in</text>
+<text x='211.40' y='78.50' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='38.23px' lengthAdjust='spacingAndGlyphs'>the</text>
+<text x='256.79' y='78.50' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='82.58px' lengthAdjust='spacingAndGlyphs'>1980s,</text>
+<text x='346.52' y='78.50' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='38.23px' lengthAdjust='spacingAndGlyphs'>but</text>
+<text x='27.90' y='109.45' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='97.88px' lengthAdjust='spacingAndGlyphs'>stopped</text>
+<text x='132.93' y='109.45' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='96.31px' lengthAdjust='spacingAndGlyphs'>growing</text>
+<text x='236.40' y='109.45' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='21.41px' lengthAdjust='spacingAndGlyphs'>in</text>
+<text x='264.96' y='109.45' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='38.23px' lengthAdjust='spacingAndGlyphs'>the</text>
+<text x='310.35' y='109.45' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='44.34px' lengthAdjust='spacingAndGlyphs'>late</text>
+<text x='361.85' y='109.45' style='font-size: 27.50px;fill: #2D2E2D; font-family: "Noto Sans Syriac";' textLength='74.94px' lengthAdjust='spacingAndGlyphs'>1990s</text>
+<text x='27.90' y='582.52' style='font-size: 16.00px;fill: #767676; font-family: "Noto Sans Syriac";' textLength='33.83px' lengthAdjust='spacingAndGlyphs'>Data</text>
+<text x='65.88' y='582.52' style='font-size: 16.00px;fill: #767676; font-family: "Noto Sans Syriac";' textLength='52.16px' lengthAdjust='spacingAndGlyphs'>source:</text>
+<text x='122.49' y='582.52' style='font-size: 16.00px;fill: #767676; font-family: "Helvetica";' textLength='43.58px' lengthAdjust='spacingAndGlyphs'>NASA</text>
+<text x='170.52' y='582.52' style='font-size: 16.00px;fill: #767676; font-family: "Helvetica";' textLength='47.17px' lengthAdjust='spacingAndGlyphs'>Ozone</text>
+<text x='222.15' y='582.52' style='font-size: 16.00px;fill: #767676; font-family: "Helvetica";' textLength='44.80px' lengthAdjust='spacingAndGlyphs'>Watch</text>
+<text x='271.40' y='582.52' style='font-size: 16.00px;fill: #767676; font-family: "Helvetica";' textLength='46.28px' lengthAdjust='spacingAndGlyphs'>(2025)</text>
+<text x='584.12' y='581.19' text-anchor='end' style='font-size: 16.00px;fill: #767676; font-family: "Helvetica";' textLength='246.83px' lengthAdjust='spacingAndGlyphs'>Data: OurWorldinData.org | CC BY</text>
+</g>
+</g>
+</svg>

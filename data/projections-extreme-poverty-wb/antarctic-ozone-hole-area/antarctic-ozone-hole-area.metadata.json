@@ -1,0 +1,50 @@
+{
+  "chart": {
+    "title": "Antarctic ozone hole area",
+    "subtitle": "Annual maximum and mean Antarctic stratospheric ozone hole area, resultant from the emission of ozone-depleting substances.",
+    "note": "Seasonal mean area is the average from 7th September to 13th October, when the ozone hole is typically at its peak.",
+    "citation": "NASA Ozone Watch (2025)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/antarctic-ozone-hole-area?v=1&csvType=full&useColumnShortNames=false",
+    "selection": [
+      "World"
+    ]
+  },
+  "columns": {
+    "Maximum ozone hole area": {
+      "titleShort": "Maximum hole area",
+      "titleLong": "Maximum hole area",
+      "descriptionShort": "Yearly maximum daily ozone hole area.\n",
+      "descriptionKey": "The ozone hole area is determined from total ozone satellite measurements. It is defined to be that region of ozone values below 220 Dobson Units (DU) located south of 40°S. Values below 220 DU represent anthropogenic ozone losses over Antarctica.",
+      "shortUnit": "km²",
+      "unit": "square kilometers",
+      "timespan": "1979-2025",
+      "type": "Integer",
+      "owidVariableId": 1357125,
+      "shortName": "max_hole_area",
+      "lastUpdated": "2026-11-11",
+      "nextUpdate": "2027-11-11",
+      "citationShort": "NASA Ozone Watch (2025) – with minor processing by Our World in Data",
+      "citationLong": "NASA Ozone Watch (2025) – with minor processing by Our World in Data. “Maximum hole area – NASA” [dataset]. NASA Ozone Watch, “Ozone hole area and concentration” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/1357125.metadata.json"
+    },
+    "Mean ozone hole area": {
+      "titleShort": "Seasonal mean hole area",
+      "titleLong": "Seasonal mean hole area",
+      "descriptionShort": "Mean of the Ozone hole area (07 September - 13 October) for each year.\n",
+      "descriptionKey": "The ozone hole area is determined from total ozone satellite measurements. It is defined to be that region of ozone values below 220 Dobson Units (DU) located south of 40°S. Values below 220 DU represent anthropogenic ozone losses over Antarctica.",
+      "shortUnit": "km²",
+      "unit": "square kilometers",
+      "timespan": "1979-2025",
+      "type": "Integer",
+      "owidVariableId": 1357128,
+      "shortName": "mean_hole_area",
+      "lastUpdated": "2026-11-11",
+      "nextUpdate": "2027-11-11",
+      "citationShort": "NASA Ozone Watch (2025) – with minor processing by Our World in Data",
+      "citationLong": "NASA Ozone Watch (2025) – with minor processing by Our World in Data. “Seasonal mean hole area – NASA” [dataset]. NASA Ozone Watch, “Ozone hole area and concentration” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/1357128.metadata.json"
+    }
+  },
+  "dateDownloaded": "2026-12-04",
+  "activeFilters": {}
+}

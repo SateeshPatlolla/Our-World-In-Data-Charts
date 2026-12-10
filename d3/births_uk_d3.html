@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>British women are having fewer children in their twenties, more in their thirties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eef1f5; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:616px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  /* tooltip: same design as the extreme-poverty chart */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #e0e0e0; border-radius:4px; overflow:hidden;
+         box-shadow:0 2px 12px rgba(0,0,0,.16); font-size:14px; color:#5b5b5b; opacity:0; transition:opacity .1s; }
+  .tip .hd { background:#f2f2f2; padding:9px 12px 8px; color:#2d2e2d; } .tip .hd b { font-size:14px; }
+  .tip .hd .sub { font-size:12px; margin-top:3px; }
+  .tip table { border-collapse:collapse; width:100%; margin:7px 0 6px; }
+  .tip td { padding:3.5px 12px; white-space:nowrap; } .tip td.v { text-align:right; padding-left:24px; font-variant-numeric:tabular-nums; }
+  .tip tr.on td { color:#2d2e2d; font-weight:700; }
+  .tip tr.tot td { color:#2d2e2d; padding-top:10px; } .tip tr.tot td:first-child { padding-left:34px; }
+  .tip .ft { border-top:1px solid #e7e7e7; padding:7px 12px 8px; font-size:12px; font-style:italic; color:#5b5b5b; }
+  .sw { display:inline-block; width:12px; height:12px; margin-right:8px; vertical-align:-1px; }
+  .bar { margin-top:8px; text-align:right; }
+  .bar button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+const DATA = {"years": [1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023], "groups": ["Under 20", "20\u201324", "25\u201329", "30\u201334", "35\u201339", "40 and older"], "births": {"Under 20": [36090, 34582, 33676, 34408, 36034, 38607, 43173, 46865, 49176, 51504, 56566, 64680, 71788, 77312, 83752, 92636, 100251, 100035, 95771, 93674, 92266, 91294, 88270, 82946, 77381, 71581, 65988, 62099, 63686, 67332, 68990, 65526, 64445, 63507, 62562, 65378, 66195, 67575, 68213, 67933, 67731, 64101, 58410, 53017, 49268, 47913, 50286, 52886, 55404, 55766, 53050, 50387, 49280, 50450, 51371, 50257, 49395, 48415, 49374, 49054, 46583, 42444, 38684, 33302, 29807, 27533, 25831, 23714, 21860, 20032, 17709, 15769, 15845, 16250], "20\u201324": [220954, 218782, 220904, 225699, 226976, 228300, 236199, 245567, 256782, 267225, 278026, 288371, 300241, 308178, 314035, 316091, 321178, 325373, 329214, 326027, 325533, 315497, 285070, 257696, 238776, 220665, 210834, 202380, 209732, 221831, 230068, 223810, 220547, 218773, 216733, 217858, 215016, 215043, 213595, 207329, 204714, 199266, 189817, 174551, 160796, 150542, 143676, 135205, 129256, 125757, 122243, 122898, 125220, 131004, 135389, 137288, 143636, 147520, 151349, 149671, 148507, 145108, 141982, 131819, 125835, 120589, 114680, 108331, 101394, 96763, 89939, 86131, 84340, 82401], "25\u201329": [264934, 252370, 249125, 248241, 247365, 249807, 257809, 266369, 271769, 274287, 280934, 287779, 296725, 305555, 308095, 301345, 289895, 280211, 277050, 275197, 273597, 277916, 278460, 277201, 268389, 257811, 249927, 238122, 241211, 253530, 256128, 247937, 243927, 245192, 251617, 261200, 264152, 272035, 275565, 268892, 275038, 272745, 268595, 261529, 256018, 246433, 241010, 233701, 221772, 207682, 195357, 183580, 175431, 178063, 181303, 185774, 195311, 206837, 218503, 221036, 225764, 228001, 228675, 219272, 216766, 215350, 211047, 205116, 199391, 194258, 185046, 183136, 180174, 178310], "30\u201334": [164079, 167927, 172671, 176730, 174424, 167652, 166961, 167979, 169137, 170028, 175744, 177728, 179555, 180387, 176554, 167103, 158080, 151407, 145476, 139398, 131567, 124277, 113922, 107862, 105210, 103995, 107003, 117234, 131262, 143886, 146767, 141852, 136825, 136866, 139644, 144331, 149424, 156822, 161570, 169016, 179472, 184544, 188893, 192488, 198524, 200216, 205009, 206768, 208511, 207517, 203275, 204193, 207732, 213310, 215569, 213579, 215021, 216558, 219321, 219377, 230406, 236840, 245638, 241910, 244370, 246501, 249508, 245196, 237386, 231827, 226251, 233157, 234328, 237849], "35\u201339": [99642, 92957, 86634, 80955, 77698, 81602, 87641, 92064, 93247, 92732, 92109, 91536, 90409, 89142, 89100, 85442, 79705, 74459, 68291, 62103, 56582, 52513, 46643, 40692, 36118, 33533, 31126, 30399, 33268, 37731, 40241, 40884, 45687, 48231, 49055, 49749, 50261, 51592, 53216, 56405, 60120, 62960, 66273, 68930, 73067, 75697, 79812, 85120, 88472, 90464, 93332, 95443, 99598, 107529, 114456, 117879, 125213, 131772, 132015, 128838, 130040, 129728, 129071, 126836, 131130, 137688, 142770, 142749, 140894, 138191, 134601, 140189, 139026, 138137], "40 and older": [31614, 29913, 29045, 28596, 28496, 27442, 26364, 24993, 23416, 23398, 27217, 29538, 30107, 28969, 27906, 25996, 24028, 22543, 20537, 18587, 16776, 15407, 13431, 11390, 10007, 8977, 8225, 7660, 7560, 7832, 7768, 8027, 7500, 7905, 8407, 8585, 8896, 9941, 10387, 10444, 10480, 10488, 11035, 11701, 12265, 13039, 14001, 14996, 15835, 16651, 17314, 18544, 19616, 21364, 23077, 24422, 25853, 27506, 29057, 29835, 30745, 32597, 33287, 32228, 31676, 31556, 32205, 32050, 32162, 33321, 33725, 34644, 34916, 35440]}};
+
+// ---- geometry follows the original (616 × 612) ----
+const W = 616, H = 612;
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const GREY = "#5b5b5b", MUTED = "#767676", BRACE = "#a8a8a8";
+const M = { left: 77, right: 514, top: 154, bottom: 530 };
+
+// stack order bottom → top, colours sampled from the original
+const GROUPS = [
+  { key: "Under 20",     color: "#79bda3", ink: "#2d2e2d" },
+  { key: "20–24",        color: "#5389c9", ink: "#fff" },
+  { key: "25–29",        color: "#33547c", ink: "#fff" },
+  { key: "30–34",        color: "#df6372", ink: "#fff" },
+  { key: "35–39",        color: "#a05961", ink: "#fff" },
+  { key: "40 and older", color: "#c9a67b", ink: "#9a6b2f" },
+];
+
+const years = DATA.years, Y0 = years[0], Y1 = years.at(-1);
+const table = years.map((y, i) => {
+  const row = { year: y }; let tot = 0;
+  GROUPS.forEach(g => { row[g.key] = DATA.births[g.key][i]; tot += row[g.key]; });
+  row.total = tot; return row;
+});
+const series = d3.stack().keys(GROUPS.map(g => g.key)).offset(d3.stackOffsetExpand)(table);   // shares of all births
+
+const x = d3.scaleLinear().domain([Y0, Y1]).range([M.left, M.right]);
+const y = d3.scaleLinear().domain([0, 1]).range([M.bottom, M.top]);
+
+const svg = d3.select("#chart").append("svg")
+  .attr("xmlns", "http://www.w3.org/2000/svg").attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H])
+  .attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", `Stacked area chart of the share of UK births by mother's age, ${Y0}–${Y1}. Births to women in their twenties fell from 59% to 38%, while births to women in their thirties rose from 32% to 55%.`);
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+
+// ---- header ----
+["British women are having fewer children", "in their twenties, more in their thirties"]
+  .forEach((t, i) => svg.append("text").attr("x", 28).attr("y", 44 + i * 30).attr("font-family", SERIF)
+    .attr("font-size", 26.5).attr("font-weight", 600).attr("fill", "#2d2e2d").text(t));
+["Share of all births each year in the United Kingdom, by the mother's age.", `UN estimates, ${Y0}–${Y1}.`]
+  .forEach((t, i) => svg.append("text").attr("x", 28).attr("y", 103 + i * 21).attr("font-size", 16.5).attr("fill", GREY).text(t));
+
+// ---- stacked areas with thin darker borders ----
+const area = d3.area().x(d => x(d.data.year)).y0(d => y(d[0])).y1(d => y(d[1])).curve(d3.curveMonotoneX);
+const topLine = d3.line().x(d => x(d.data.year)).y(d => y(d[1])).curve(d3.curveMonotoneX);
+const areas = svg.append("g");
+areas.selectAll("path.a").data(series).join("path").attr("class", "a").attr("d", area).attr("fill", (d, i) => GROUPS[i].color);
+areas.selectAll("path.b").data(series.slice(0, -1)).join("path").attr("class", "b").attr("d", topLine)
+  .attr("fill", "none").attr("stroke", (d, i) => d3.color(GROUPS[i].color).darker(0.9)).attr("stroke-width", 0.6).attr("stroke-opacity", 0.8);
+
+// ---- inline band labels (positioned at the band's middle in a chosen year, as in the original) ----
+const mid = (k, yr) => { const s = series[GROUPS.findIndex(g => g.key === k)], d = s[years.indexOf(yr)]; return y((d[0] + d[1]) / 2); };
+const LABELS = [["Under 20", 1971, "Under 20"], ["20–24", 2014, "20–24"], ["25–29", 2014, "25–29"],
+                ["30–34", 2014, "30–34"], ["35–39", 2010, "35–39 years"]];
+LABELS.forEach(([k, yr, txt]) => {
+  const g = GROUPS.find(g => g.key === k);
+  svg.append("text").attr("class", "lab").datum(GROUPS.indexOf(g)).attr("x", x(yr)).attr("y", mid(k, yr)).attr("dy", ".35em").attr("text-anchor", "middle")
+    .attr("font-size", k === "Under 20" ? 15 : 16).attr("font-weight", 700).attr("fill", g.ink).text(txt);
+});
+svg.append("text").attr("class", "lab").datum(5).attr("x", M.right - 8).attr("y", M.top - 14).attr("text-anchor", "end")
+  .attr("font-size", 16).attr("font-weight", 700).attr("fill", GROUPS[5].ink).text("40 and older");
+
+// ---- braces: curly brackets spanning a band range at the first / last year ----
+function brace(xPos, yTop, yBot, side) {           // side = -1 opens to the right (left brace), +1 opens to the left
+  const w = 7 * side, m = (yTop + yBot) / 2, r = 6;
+  const p = d3.path();
+  p.moveTo(xPos, yTop + 0.5);
+  p.quadraticCurveTo(xPos + w, yTop + 0.5, xPos + w, yTop + r);
+  p.lineTo(xPos + w, m - r);
+  p.quadraticCurveTo(xPos + w, m, xPos + 2 * w, m);
+  p.quadraticCurveTo(xPos + w, m, xPos + w, m + r);
+  p.lineTo(xPos + w, yBot - r);
+  p.quadraticCurveTo(xPos + w, yBot - 0.5, xPos, yBot - 0.5);
+  return svg.append("path").attr("d", p.toString()).attr("fill", "none").attr("stroke", BRACE).attr("stroke-width", 1.2);
+}
+const share = (i, keys) => d3.sum(keys, k => table[i][k]) / table[i].total;
+const span = (i, lowKey, highKey) => {             // pixel span from the bottom of lowKey to the top of highKey at index i
+  const lo = series[GROUPS.findIndex(g => g.key === lowKey)][i][0], hi = series[GROUPS.findIndex(g => g.key === highKey)][i][1];
+  return [y(hi), y(lo)];
+};
+const pct = v => `${Math.round(v * 100)}%`;
+const last = years.length - 1;
+// left: 1950
+const [t30a, b30a] = span(0, "30–34", "35–39"), [t20a, b20a] = span(0, "20–24", "25–29");
+brace(M.left - 4, t30a, b30a, -1); brace(M.left - 4, t20a, b20a, -1);
+svg.append("text").attr("x", M.left - 20).attr("y", (t30a + b30a) / 2).attr("dy", ".35em").attr("text-anchor", "end")
+  .attr("font-size", 16).attr("fill", GREY).text(pct(share(0, ["30–34", "35–39"])));
+svg.append("text").attr("x", M.left - 20).attr("y", (t20a + b20a) / 2).attr("dy", ".35em").attr("text-anchor", "end")
+  .attr("font-size", 16).attr("fill", GREY).text(pct(share(0, ["20–24", "25–29"])));
+// right: latest year, with "in their thirties / twenties"
+const [t30b, b30b] = span(last, "30–34", "35–39"), [t20b, b20b] = span(last, "20–24", "25–29");
+brace(M.right + 4, t30b, b30b, 1); brace(M.right + 4, t20b, b20b, 1);
+[[t30b, b30b, ["30–34", "35–39"], "thirties"], [t20b, b20b, ["20–24", "25–29"], "twenties"]].forEach(([t, b, keys, word]) => {
+  const g = svg.append("text").attr("x", M.right + 22).attr("y", (t + b) / 2 - 17).attr("font-size", 16).attr("fill", GREY);
+  g.append("tspan").attr("x", M.right + 22).attr("dy", "0.35em").attr("font-weight", 700).text(pct(share(last, keys)));
+  g.append("tspan").attr("x", M.right + 22).attr("dy", "1.15em").attr("font-size", 14.5).text("in their");
+  g.append("tspan").attr("x", M.right + 22).attr("dy", "1.15em").attr("font-size", 14.5).attr("font-weight", 700).text(word);
+});
+
+// ---- x axis ----
+const xt = [1950, 1975, 2000, Y1];
+svg.append("g").selectAll("line").data(xt).join("line")
+  .attr("x1", x).attr("x2", x).attr("y1", M.bottom).attr("y2", M.bottom + 5).attr("stroke", "#999");
+svg.append("g").selectAll("text").data(xt).join("text")
+  .attr("x", x).attr("y", M.bottom + 25).attr("text-anchor", "middle").attr("font-size", 16).attr("fill", GREY).text(d => d);
+
+// ---- footer ----
+const f = svg.append("text").attr("x", 28).attr("y", 585).attr("font-size", 15).attr("fill", MUTED);
+f.append("tspan").attr("font-weight", 700).text("Data source:");
+f.append("tspan").text(" UN, World Population Prospects (2024)");
+svg.append("text").attr("x", 588).attr("y", 585).attr("text-anchor", "end").attr("font-size", 13).attr("fill", MUTED)
+  .text("OurWorldinData.org | CC BY");
+
+// ---- hover readout (same design as the poverty chart; not exported) ----
+// the age group under the pointer is highlighted on the chart, its label and its tooltip row
+const hover = svg.append("g").attr("class", "hover").style("display", "none").attr("pointer-events", "none");
+hover.append("line").attr("y1", M.top).attr("y2", M.bottom).attr("stroke", "#ccc");
+const dotsG = hover.append("g");
+const tip = d3.select("#tip");
+const fmtP = v => d3.format(".1f")(v * 100) + "%";
+const fmtN = v => {                                    // 3 significant figures, as on OWID
+  const r = +v.toPrecision(3);
+  return r >= 1e6 ? d3.format(".3r")(r / 1e6) + " million" : d3.format(",")(r);
+};
+const highlight = k => {                               // k = index into GROUPS, or -1 for none
+  const op = j => k < 0 || j === k ? 1 : 0.25;
+  areas.selectAll("path.a").attr("fill-opacity", (d, j) => k < 0 || j === k ? 1 : 0.25);
+  areas.selectAll("path.b").attr("stroke-opacity", (d, j) => 0.8 * op(j));
+  svg.selectAll("text.lab").attr("opacity", j => op(j));
+  dotsG.selectAll("circle").attr("opacity", (d, j) => op(j));
+};
+svg.append("rect").attr("class", "hover").attr("x", M.left).attr("y", M.top).attr("width", M.right - M.left).attr("height", M.bottom - M.top)
+  .attr("fill", "transparent")
+  .on("mousemove", ev => {
+    const [mx, my] = d3.pointer(ev), yr = Math.max(Y0, Math.min(Y1, Math.round(x.invert(mx)))), i = years.indexOf(yr), row = table[i];
+    const v = y.invert(my), k = series.findIndex(s => v >= s[i][0] && v <= s[i][1]);
+    hover.style("display", null).attr("transform", `translate(${x(yr)},0)`);
+    dotsG.selectAll("circle").data(series).join("circle").attr("r", 3).attr("cy", s => y(s[i][1]))
+      .attr("fill", (s, j) => GROUPS[j].color).attr("stroke", "#fff");
+    highlight(k);
+    const rows = GROUPS.map((g, j) => ({ g, j })).reverse().map(({ g, j }) =>
+      `<tr${j === k ? ' class="on"' : ""}><td><span class="sw" style="background:${g.color};opacity:${k < 0 || j === k ? 1 : 0.4}"></span>` +
+      `${g.key === "40 and older" ? g.key : g.key + " years"}</td><td class="v">${fmtP(row[g.key] / row.total)}</td></tr>`).join("");
+    tip.html(`<div class="hd"><b>${yr}</b><div class="sub">share of all births, by mother's age</div></div><table>${rows}
+              <tr class="tot"><td>All births</td><td class="v">${fmtN(row.total)}</td></tr></table>
+              <div class="ft">Births are rounded to 3 significant figures</div>`);
+    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;   // follow the pointer, flip near the edges
+    const left = mx + 16 + tw <= W ? mx + 16 : Math.max(0, mx - tw - 16);
+    const top = Math.max(M.top - 10, Math.min(M.bottom - th, my - th / 2));   // keep it within the plot area
+    tip.style("opacity", 1).style("left", left + "px").style("top", top + "px");
+  })
+  .on("mouseleave", () => { hover.style("display", "none"); tip.style("opacity", 0); highlight(-1); });
+
+// ---- export: static SVG without the hover layer ----
+window.exportSVG = () => {
+  const node = svg.node().cloneNode(true);
+  node.querySelectorAll(".hover").forEach(n => n.remove());
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(node);
+};
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "uk-births-by-mothers-age.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "chart": {
+    "title": "Total population living in extreme poverty by world region",
+    "subtitle": "Extreme poverty is defined as living below the International Poverty Line of $3 per day. This data is adjusted for inflation and differences in living costs between countries. Projections are from the World Bank. From 2027–2030 they are based on growth forecasts from the World Bank and IMF. From 2031, they are based on observed 2015–2024 growth rates.",
+    "note": "This data is expressed in international-$ at 2021 prices. It relates to income (measured after taxes and benefits) or to consumption, per capita.",
+    "citation": "Lakner et al. (2025) (updated using World Bank PIP in September 2026)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/projections-extreme-poverty-wb?v=1&csvType=full&useColumnShortNames=false",
+    "selection": [
+      "South Asia (WB)",
+      "East Asia and Pacific (WB)",
+      "Sub-Saharan Africa (WB)",
+      "Middle East, North Africa, Afghanistan and Pakistan (WB)",
+      "Latin America and Caribbean (WB)",
+      "Europe and Central Asia (WB)",
+      "North America (WB)"
+    ]
+  },
+  "columns": {
+    "Number of people in poverty ($3 a day)": {
+      "titleShort": "Number of people in poverty ($3 a day)",
+      "titleLong": "Number of people in poverty ($3 a day)",
+      "descriptionShort": "Number of people living in households with an income or consumption below $3 per day.",
+      "descriptionKey": "- The World Bank defines extreme poverty as living on less than $3 per day. This threshold, known as the “International Poverty Line”, is set so that poverty can be compared across countries. This indicator plays an important and successful role in focusing the world’s attention on the very poorest people. The UN uses this indicator to track progress toward [ending extreme poverty by 2030](https://ourworldindata.org/sdgs/no-poverty).\n- Two centuries ago, most of the world’s population was extremely poor. Many believed that widespread poverty was inevitable. But this turned out to be wrong. Economic growth is possible, and poverty can decline. With this poverty line, we can track whether countries are leaving the worst poverty behind.\n- This data is expressed in constant international dollars to adjust for inflation and differences in living costs between countries. Read more in our article, [What are international dollars?](https://ourworldindata.org/international-dollars)\n- Many people, today and in the past, have no monetary income. This data accounts for this by including the estimated value of non-market income, such as food grown by subsistence farmers for their own use.\n- The data refers to income (after taxes and benefits) or to consumption, per capita.\n- This data combines data based on household surveys or extrapolated up until the year of the data release using GDP per capita growth estimates and forecasts, with projections from 2027–2030 based on GDP per capita growth projections from the World Bank’s Global Economic Prospects (June 2026), complemented by the World Bank’s Macro Poverty Outlook (April 2026) and the IMF’s World Economic Outlook (April 2026). For the period 2031–2050, the data is projected using the average annual historical GDP per capita growth over 2015–2024.",
+      "descriptionProcessing": "We obtained regional estimates of the number in poverty by summing the number of people in poverty in each region. For global estimates, we proceeded in a similar way, but summing the regional data. To calculate the share in poverty, we divided these results by the total population in each region or globally, and multiplied by 100 to get a percentage.",
+      "shortUnit": "",
+      "unit": "people",
+      "timespan": "1981-2050",
+      "type": "Integer",
+      "owidVariableId": 1308292,
+      "shortName": "headcount__povertyline_300",
+      "lastUpdated": "2026-09-22",
+      "nextUpdate": "2027-03-21",
+      "citationShort": "Lakner et al. (2025) (updated using World Bank PIP in September 2026) – with major processing by Our World in Data",
+      "citationLong": "Lakner et al. (2025) (updated using World Bank PIP in September 2026) – with major processing by Our World in Data. “Number of people in poverty ($3 a day) – World Bank – Historical estimates with projections” [dataset]. Lakner et al., “Poverty projections from World Bank PIP” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/1308292.metadata.json"
+    }
+  },
+  "dateDownloaded": "2026-12-04",
+  "activeFilters": {}
+}

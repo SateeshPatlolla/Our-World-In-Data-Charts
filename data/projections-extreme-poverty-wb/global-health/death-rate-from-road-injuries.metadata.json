@@ -1,0 +1,38 @@
+{
+  "chart": {
+    "title": "Death rate from road injuries",
+    "subtitle": "The annual number of deaths from road injuries per 100,000 people. Deaths include those from drivers and passengers, motorcyclists, cyclists and pedestrians.",
+    "note": "",
+    "citation": "World Health Organization (2024)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/global-health?v=1&csvType=full&useColumnShortNames=false&health_area=injuries&indicator=road_injuries&metric=death_rate&source=who_ghe",
+    "selection": [
+      "World",
+      "China",
+      "South Africa",
+      "Brazil",
+      "United States",
+      "United Kingdom",
+      "India",
+      "Rwanda"
+    ]
+  },
+  "columns": {
+    "Death rate from road injury among both sexes": {
+      "titleShort": "Death rate from road injury among both sexes",
+      "titleLong": "Death rate from road injury among both sexes",
+      "descriptionShort": "Estimated number of deaths from road injury in both sexes, per 100,000 people.",
+      "shortUnit": "",
+      "unit": "deaths per 100,000 people",
+      "timespan": "2000-2021",
+      "type": "Numeric",
+      "owidVariableId": 970207,
+      "shortName": "death_rate100k__age_group_allages__sex_both_sexes__cause_road_injury",
+      "lastUpdated": "2024-07-30",
+      "citationShort": "World Health Organization (2024) – with major processing by Our World in Data",
+      "citationLong": "World Health Organization (2024) – with major processing by Our World in Data. “Death rate from road injury among both sexes” [dataset]. World Health Organization, “Global Health Estimates” [original data].",
+      "fullMetadata": "https://api.ourworldindata.org/v1/indicators/970207.metadata.json"
+    }
+  },
+  "dateDownloaded": "2026-12-10",
+  "activeFilters": {}
+}
