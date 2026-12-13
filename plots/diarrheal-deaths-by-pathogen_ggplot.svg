@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='622' height='880' viewBox='0 0 622.00 880.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2MjIuMDB8MC4wMHw4ODAuMDA='>
+    <rect x='0.00' y='0.00' width='622.00' height='880.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2MjIuMDB8MC4wMHw4ODAuMDA=)'>
+<rect x='0.00' y='0.00' width='622.00' height='880.00' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF;' />
+<rect x='32.00' y='187.00' width='192.99' height='110.92' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #88303A;' />
+<rect x='32.00' y='304.92' width='192.99' height='109.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #88303A;' />
+<rect x='32.00' y='420.96' width='192.99' height='66.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #88303A;' />
+<rect x='32.00' y='493.96' width='192.99' height='49.15' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #88303A;' />
+<rect x='231.99' y='187.00' width='361.01' height='356.11' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #88303A;' />
+<rect x='32.00' y='550.11' width='297.87' height='288.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #6E7581;' />
+<rect x='336.87' y='550.11' width='256.13' height='146.64' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4B6A9D;' />
+<rect x='336.87' y='703.74' width='32.87' height='86.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4B6A9D;' />
+<rect x='376.74' y='703.74' width='60.78' height='86.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4B6A9D;' />
+<rect x='444.52' y='703.74' width='148.48' height='86.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4B6A9D;' />
+<rect x='336.87' y='797.63' width='256.13' height='41.37' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #BD8E5A;' />
+<text x='41.00' y='211.00' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='92.52px' lengthAdjust='spacingAndGlyphs'>Adenovirus</text>
+<text x='41.00' y='231.00' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>6.3%</text>
+<text x='41.00' y='328.92' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='79.12px' lengthAdjust='spacingAndGlyphs'>Norovirus</text>
+<text x='41.00' y='348.92' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>6.2%</text>
+<text x='41.00' y='444.96' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='82.23px' lengthAdjust='spacingAndGlyphs'>Sapovirus</text>
+<text x='41.00' y='464.96' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>3.9%</text>
+<text x='41.00' y='517.96' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='82.22px' lengthAdjust='spacingAndGlyphs'>Astrovirus</text>
+<text x='41.00' y='537.96' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>3.0%</text>
+<text x='240.99' y='211.00' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='78.11px' lengthAdjust='spacingAndGlyphs'>Rotavirus</text>
+<text x='240.99' y='232.00' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='152.67px' lengthAdjust='spacingAndGlyphs'>210,000 annual deaths</text>
+<text x='240.99' y='253.00' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='42.55px' lengthAdjust='spacingAndGlyphs'>35.7%</text>
+<text x='41.00' y='574.11' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='172.70px' lengthAdjust='spacingAndGlyphs'>Others &amp; unidentified</text>
+<text x='41.00' y='594.11' style='font-size: 12.30px;fill: #FFFFFF; font-family: "Helvetica";' textLength='239.44px' lengthAdjust='spacingAndGlyphs'>includes cholera, E. coli (enteropathogenic),</text>
+<text x='41.00' y='609.61' style='font-size: 12.30px;fill: #FFFFFF; font-family: "Helvetica";' textLength='216.20px' lengthAdjust='spacingAndGlyphs'>aeromonas, other pathogens, and other</text>
+<text x='41.00' y='625.11' style='font-size: 12.30px;fill: #FFFFFF; font-family: "Helvetica";' textLength='119.05px' lengthAdjust='spacingAndGlyphs'>non-infectious causes</text>
+<text x='41.00' y='647.11' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='42.55px' lengthAdjust='spacingAndGlyphs'>24.1%</text>
+<text x='345.87' y='574.11' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='65.80px' lengthAdjust='spacingAndGlyphs'>Shigella</text>
+<text x='345.87' y='595.11' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='144.33px' lengthAdjust='spacingAndGlyphs'>63,000 annual deaths</text>
+<text x='345.87' y='616.11' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='42.55px' lengthAdjust='spacingAndGlyphs'>10.8%</text>
+<text x='339.87' y='718.74' style='font-size: 10.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='27.42px' lengthAdjust='spacingAndGlyphs'>Salm-</text>
+<text x='339.87' y='730.74' style='font-size: 10.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='28.03px' lengthAdjust='spacingAndGlyphs'>onella</text>
+<text x='339.87' y='742.74' style='font-size: 11.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='25.09px' lengthAdjust='spacingAndGlyphs'>1.0%</text>
+<text x='379.74' y='718.74' style='font-size: 10.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='44.94px' lengthAdjust='spacingAndGlyphs'>Campylo-</text>
+<text x='379.74' y='730.74' style='font-size: 10.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='29.20px' lengthAdjust='spacingAndGlyphs'>bacter</text>
+<text x='379.74' y='742.74' style='font-size: 11.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='25.09px' lengthAdjust='spacingAndGlyphs'>1.7%</text>
+<text x='453.52' y='727.74' style='font-size: 18.50px;fill: #FFFFFF; font-family: "Helvetica";' textLength='50.38px' lengthAdjust='spacingAndGlyphs'>E. coli</text>
+<text x='453.52' y='748.74' style='font-size: 13.00px;fill: #FFFFFF; font-family: "Helvetica";' textLength='96.86px' lengthAdjust='spacingAndGlyphs'>(enterotoxigenic)</text>
+<text x='453.52' y='769.74' style='font-size: 15.00px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='34.20px' lengthAdjust='spacingAndGlyphs'>3.9%</text>
+<text x='345.87' y='816.63' style='font-size: 16.00px;fill: #FFFFFF; font-family: "Helvetica";' textLength='116.39px' lengthAdjust='spacingAndGlyphs'>Cryptosporidium</text>
+<text x='345.87' y='831.63' style='font-size: 12.50px;fill: #FFFFFF; fill-opacity: 0.82; font-family: "Helvetica";' textLength='28.44px' lengthAdjust='spacingAndGlyphs'>3.4%</text>
+<text x='32.00' y='44.00' style='font-size: 26.50px;fill: #2D2E2D; font-family: "Helvetica";' textLength='431.55px' lengthAdjust='spacingAndGlyphs'>Which pathogens are responsible for</text>
+<text x='32.00' y='75.00' style='font-size: 26.50px;fill: #2D2E2D; font-family: "Helvetica";' textLength='332.89px' lengthAdjust='spacingAndGlyphs'>diarrheal deaths in children?</text>
+<text x='32.00' y='106.00' style='font-size: 16.30px;fill: #5B5B5B; font-family: "Helvetica";' textLength='457.89px' lengthAdjust='spacingAndGlyphs'>Globally, it’s estimated that 580,000 children under five die from</text>
+<text x='32.00' y='127.50' style='font-size: 16.30px;fill: #5B5B5B; font-family: "Helvetica";' textLength='518.92px' lengthAdjust='spacingAndGlyphs'>diarrheal diseases each year. The size of each box is proportional to the</text>
+<text x='32.00' y='149.00' style='font-size: 16.30px;fill: #5B5B5B; font-family: "Helvetica";' textLength='427.72px' lengthAdjust='spacingAndGlyphs'>estimated share of these deaths caused by each pathogen.</text>
+<text x='32.00' y='177.00' style='font-size: 15.00px;fill: #88303A; font-family: "Noto Sans Syriac";' textLength='49.75px' lengthAdjust='spacingAndGlyphs'>Viruses</text>
+<text x='103.00' y='177.00' style='font-size: 15.00px;fill: #4B6A9D; font-family: "Noto Sans Syriac";' textLength='55.03px' lengthAdjust='spacingAndGlyphs'>Bacteria</text>
+<text x='183.00' y='177.00' style='font-size: 15.00px;fill: #BD8E5A; font-family: "Noto Sans Syriac";' textLength='50.02px' lengthAdjust='spacingAndGlyphs'>Protists</text>
+<text x='32.00' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Noto Sans Syriac";' textLength='29.56px' lengthAdjust='spacingAndGlyphs'>Data</text>
+<text x='65.20' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Noto Sans Syriac";' textLength='45.59px' lengthAdjust='spacingAndGlyphs'>source:</text>
+<text x='114.69' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Helvetica";' textLength='36.56px' lengthAdjust='spacingAndGlyphs'>Adam</text>
+<text x='155.14' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Helvetica";' textLength='41.23px' lengthAdjust='spacingAndGlyphs'>Cohen</text>
+<text x='200.27' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Helvetica";' textLength='11.67px' lengthAdjust='spacingAndGlyphs'>et</text>
+<text x='215.83' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Helvetica";' textLength='14.78px' lengthAdjust='spacingAndGlyphs'>al.</text>
+<text x='234.50' y='860.90' style='font-size: 14.00px;fill: #767676; font-family: "Helvetica";' textLength='40.44px' lengthAdjust='spacingAndGlyphs'>(2022)</text>
+<text x='593.00' y='864.00' text-anchor='end' style='font-size: 14.00px;fill: #767676; font-family: "Helvetica";' textLength='42.80px' lengthAdjust='spacingAndGlyphs'>CC BY</text>
+</g>
+</g>
+</svg>

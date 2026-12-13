@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Country with highest female life expectancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#dfe6ef; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:933px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .dot { transition: opacity .12s; } .legend-item { cursor:pointer; }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font-size:13px; color:#333; opacity:0; transition:opacity .1s; min-width:210px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:12px; font-variant-numeric:tabular-nums; font-weight:700; }
+  .tip .k { color:#777; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; border-radius:50%; }
+  .bar { margin-top:8px; text-align:right; }
+  .bar button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+const DATA = [{"year": 1840, "life_expectancy": 46.2, "country": "Sweden"}, {"year": 1841, "life_expectancy": 47.2, "country": "Sweden"}, {"year": 1842, "life_expectancy": 47.3, "country": "Iceland"}, {"year": 1843, "life_expectancy": 46.9, "country": "Sweden"}, {"year": 1844, "life_expectancy": 46.9, "country": "Sweden"}, {"year": 1845, "life_expectancy": 48.5, "country": "Sweden"}, {"year": 1846, "life_expectancy": 49.8, "country": "Norway"}, {"year": 1847, "life_expectancy": 46.1, "country": "Norway"}, {"year": 1848, "life_expectancy": 47.4, "country": "Sweden"}, {"year": 1849, "life_expectancy": 49.9, "country": "Norway"}, {"year": 1850, "life_expectancy": 51.4, "country": "Norway"}, {"year": 1851, "life_expectancy": 51.5, "country": "Norway"}, {"year": 1852, "life_expectancy": 52.4, "country": "Iceland"}, {"year": 1853, "life_expectancy": 52.3, "country": "Iceland"}, {"year": 1854, "life_expectancy": 53.3, "country": "Norway"}, {"year": 1855, "life_expectancy": 52.3, "country": "Norway"}, {"year": 1856, "life_expectancy": 51.8, "country": "Norway"}, {"year": 1857, "life_expectancy": 51.7, "country": "Norway"}, {"year": 1858, "life_expectancy": 53.2, "country": "Norway"}, {"year": 1859, "life_expectancy": 51.4, "country": "Norway"}, {"year": 1860, "life_expectancy": 51.4, "country": "Norway"}, {"year": 1861, "life_expectancy": 49.1, "country": "Denmark"}, {"year": 1862, "life_expectancy": 48.5, "country": "Denmark"}, {"year": 1863, "life_expectancy": 48.5, "country": "Denmark"}, {"year": 1864, "life_expectancy": 50.0, "country": "Norway"}, {"year": 1865, "life_expectancy": 51.8, "country": "Norway"}, {"year": 1866, "life_expectancy": 51.5, "country": "Norway"}, {"year": 1867, "life_expectancy": 49.7, "country": "Norway"}, {"year": 1868, "life_expectancy": 49.0, "country": "Norway"}, {"year": 1869, "life_expectancy": 51.1, "country": "Norway"}, {"year": 1870, "life_expectancy": 52.6, "country": "Norway"}, {"year": 1871, "life_expectancy": 51.7, "country": "Netherlands"}, {"year": 1872, "life_expectancy": 51.9, "country": "Sweden"}, {"year": 1873, "life_expectancy": 51.2, "country": "Norway"}, {"year": 1874, "life_expectancy": 49.3, "country": "Norway"}, {"year": 1875, "life_expectancy": 49.2, "country": "Norway"}, {"year": 1876, "life_expectancy": 48.3, "country": "Norway"}, {"year": 1877, "life_expectancy": 51.2, "country": "Norway"}, {"year": 1878, "life_expectancy": 53.2, "country": "Norway"}, {"year": 1879, "life_expectancy": 54.4, "country": "Norway"}, {"year": 1880, "life_expectancy": 53.3, "country": "Norway"}, {"year": 1881, "life_expectancy": 51.8, "country": "Norway"}, {"year": 1882, "life_expectancy": 50.1, "country": "Sweden"}, {"year": 1883, "life_expectancy": 50.8, "country": "Norway"}, {"year": 1884, "life_expectancy": 51.9, "country": "Norway"}, {"year": 1885, "life_expectancy": 52.4, "country": "Norway"}, {"year": 1886, "life_expectancy": 53.0, "country": "Norway"}, {"year": 1887, "life_expectancy": 52.8, "country": "Sweden"}, {"year": 1888, "life_expectancy": 53.5, "country": "Sweden"}, {"year": 1889, "life_expectancy": 54.4, "country": "Iceland"}, {"year": 1890, "life_expectancy": 51.8, "country": "Sweden"}, {"year": 1891, "life_expectancy": 52.5, "country": "Sweden"}, {"year": 1892, "life_expectancy": 55.7, "country": "Iceland"}, {"year": 1893, "life_expectancy": 57.2, "country": "Iceland"}, {"year": 1894, "life_expectancy": 53.1, "country": "Sweden"}, {"year": 1895, "life_expectancy": 55.4, "country": "Sweden"}, {"year": 1896, "life_expectancy": 56.0, "country": "Iceland"}, {"year": 1897, "life_expectancy": 55.6, "country": "Norway"}, {"year": 1898, "life_expectancy": 56.1, "country": "Sweden"}, {"year": 1899, "life_expectancy": 53.5, "country": "Iceland"}, {"year": 1900, "life_expectancy": 55.2, "country": "Norway"}, {"year": 1901, "life_expectancy": 56.5, "country": "Norway"}, {"year": 1902, "life_expectancy": 58.0, "country": "Norway"}, {"year": 1903, "life_expectancy": 56.5, "country": "Norway"}, {"year": 1904, "life_expectancy": 57.5, "country": "Denmark"}, {"year": 1905, "life_expectancy": 56.2, "country": "Norway"}, {"year": 1906, "life_expectancy": 59.1, "country": "Iceland"}, {"year": 1907, "life_expectancy": 58.1, "country": "Sweden"}, {"year": 1908, "life_expectancy": 57.6, "country": "Norway"}, {"year": 1909, "life_expectancy": 59.5, "country": "Sweden"}, {"year": 1910, "life_expectancy": 59.7, "country": "Denmark"}, {"year": 1911, "life_expectancy": 59.6, "country": "Norway"}, {"year": 1912, "life_expectancy": 59.4, "country": "Iceland"}, {"year": 1913, "life_expectancy": 61.3, "country": "Iceland"}, {"year": 1914, "life_expectancy": 60.1, "country": "Denmark"}, {"year": 1915, "life_expectancy": 60.0, "country": "Denmark"}, {"year": 1916, "life_expectancy": 59.4, "country": "Sweden"}, {"year": 1917, "life_expectancy": 61.6, "country": "Iceland"}, {"year": 1918, "life_expectancy": 57.3, "country": "Denmark"}, {"year": 1919, "life_expectancy": 60.4, "country": "Iceland"}, {"year": 1920, "life_expectancy": 60.3, "country": "Sweden"}, {"year": 1921, "life_expectancy": 63.2, "country": "Australia"}, {"year": 1922, "life_expectancy": 65.2, "country": "Australia"}, {"year": 1923, "life_expectancy": 64.0, "country": "Sweden"}, {"year": 1924, "life_expectancy": 64.6, "country": "Australia"}, {"year": 1925, "life_expectancy": 65.5, "country": "Australia"}, {"year": 1926, "life_expectancy": 65.2, "country": "Australia"}, {"year": 1927, "life_expectancy": 64.9, "country": "Australia"}, {"year": 1928, "life_expectancy": 64.9, "country": "Australia"}, {"year": 1929, "life_expectancy": 65.5, "country": "Australia"}, {"year": 1930, "life_expectancy": 67.0, "country": "Australia"}, {"year": 1931, "life_expectancy": 67.4, "country": "Australia"}, {"year": 1932, "life_expectancy": 67.6, "country": "Australia"}, {"year": 1933, "life_expectancy": 67.5, "country": "Australia"}, {"year": 1934, "life_expectancy": 67.7, "country": "Norway"}, {"year": 1935, "life_expectancy": 67.4, "country": "Netherlands"}, {"year": 1936, "life_expectancy": 67.5, "country": "Netherlands"}, {"year": 1937, "life_expectancy": 68.0, "country": "Australia"}, {"year": 1938, "life_expectancy": 69.0, "country": "Norway"}, {"year": 1939, "life_expectancy": 69.1, "country": "Norway"}, {"year": 1940, "life_expectancy": 68.8, "country": "Iceland"}, {"year": 1941, "life_expectancy": 68.3, "country": "Sweden"}, {"year": 1942, "life_expectancy": 70.3, "country": "Sweden"}, {"year": 1943, "life_expectancy": 70.1, "country": "Sweden"}, {"year": 1944, "life_expectancy": 69.9, "country": "Australia"}, {"year": 1945, "life_expectancy": 70.6, "country": "Norway"}, {"year": 1946, "life_expectancy": 71.7, "country": "Iceland"}, {"year": 1947, "life_expectancy": 71.7, "country": "Norway"}, {"year": 1948, "life_expectancy": 72.9, "country": "Norway"}, {"year": 1949, "life_expectancy": 73.4, "country": "Iceland"}, {"year": 1950, "life_expectancy": 73.6, "country": "Iceland"}, {"year": 1951, "life_expectancy": 74.6, "country": "Australia"}, {"year": 1952, "life_expectancy": 74.9, "country": "Iceland"}, {"year": 1953, "life_expectancy": 75.4, "country": "Australia"}, {"year": 1954, "life_expectancy": 75.7, "country": "Iceland"}, {"year": 1955, "life_expectancy": 75.9, "country": "Iceland"}, {"year": 1956, "life_expectancy": 75.5, "country": "Norway"}, {"year": 1957, "life_expectancy": 75.5, "country": "Norway"}, {"year": 1958, "life_expectancy": 76.0, "country": "Iceland"}, {"year": 1959, "life_expectancy": 75.9, "country": "Norway"}, {"year": 1960, "life_expectancy": 76.0, "country": "Australia"}, {"year": 1961, "life_expectancy": 76.2, "country": "Iceland"}, {"year": 1962, "life_expectancy": 76.1, "country": "Iceland"}, {"year": 1963, "life_expectancy": 76.0, "country": "Iceland"}, {"year": 1964, "life_expectancy": 76.3, "country": "Iceland"}, {"year": 1965, "life_expectancy": 76.7, "country": "Norway"}, {"year": 1966, "life_expectancy": 76.8, "country": "Norway"}, {"year": 1967, "life_expectancy": 77.0, "country": "Norway"}, {"year": 1968, "life_expectancy": 76.9, "country": "Norway"}, {"year": 1969, "life_expectancy": 76.8, "country": "Norway"}, {"year": 1970, "life_expectancy": 77.4, "country": "Norway"}, {"year": 1971, "life_expectancy": 77.4, "country": "Sweden"}, {"year": 1972, "life_expectancy": 77.7, "country": "Sweden"}, {"year": 1973, "life_expectancy": 77.9, "country": "Sweden"}, {"year": 1974, "life_expectancy": 78.7, "country": "Iceland"}, {"year": 1975, "life_expectancy": 78.7, "country": "Iceland"}, {"year": 1976, "life_expectancy": 79.2, "country": "Australia"}, {"year": 1977, "life_expectancy": 79.2, "country": "Iceland"}, {"year": 1978, "life_expectancy": 79.4, "country": "Iceland"}, {"year": 1979, "life_expectancy": 79.4, "country": "Iceland"}, {"year": 1980, "life_expectancy": 80.1, "country": "Iceland"}, {"year": 1981, "life_expectancy": 79.4, "country": "Iceland"}, {"year": 1982, "life_expectancy": 79.8, "country": "Japan"}, {"year": 1983, "life_expectancy": 80.2, "country": "Iceland"}, {"year": 1984, "life_expectancy": 80.4, "country": "Japan"}, {"year": 1985, "life_expectancy": 80.6, "country": "Japan"}, {"year": 1986, "life_expectancy": 81.2, "country": "Japan"}, {"year": 1987, "life_expectancy": 81.5, "country": "Japan"}, {"year": 1988, "life_expectancy": 81.5, "country": "Japan"}, {"year": 1989, "life_expectancy": 81.8, "country": "Japan"}, {"year": 1990, "life_expectancy": 82.1, "country": "Japan"}, {"year": 1991, "life_expectancy": 82.2, "country": "Japan"}, {"year": 1992, "life_expectancy": 82.4, "country": "Japan"}, {"year": 1993, "life_expectancy": 82.5, "country": "Japan"}, {"year": 1994, "life_expectancy": 83.0, "country": "Japan"}, {"year": 1995, "life_expectancy": 82.8, "country": "Japan"}, {"year": 1996, "life_expectancy": 83.6, "country": "Japan"}, {"year": 1997, "life_expectancy": 83.8, "country": "Japan"}, {"year": 1998, "life_expectancy": 84.0, "country": "Japan"}, {"year": 1999, "life_expectancy": 84.0, "country": "Japan"}, {"year": 2000, "life_expectancy": 84.7, "country": "Japan"}, {"year": 2001, "life_expectancy": 84.9, "country": "Japan"}, {"year": 2002, "life_expectancy": 85.1, "country": "Japan"}, {"year": 2003, "life_expectancy": 85.4, "country": "Japan"}, {"year": 2004, "life_expectancy": 85.6, "country": "Japan"}, {"year": 2005, "life_expectancy": 85.5, "country": "Japan"}, {"year": 2006, "life_expectancy": 85.8, "country": "Japan"}, {"year": 2007, "life_expectancy": 85.9, "country": "Japan"}, {"year": 2008, "life_expectancy": 86.1, "country": "Japan"}, {"year": 2009, "life_expectancy": 86.4, "country": "Japan"}, {"year": 2010, "life_expectancy": 86.4, "country": "Japan"}, {"year": 2011, "life_expectancy": 86.3, "country": "Japan"}, {"year": 2012, "life_expectancy": 86.4, "country": "Japan"}, {"year": 2013, "life_expectancy": 86.7, "country": "Hong Kong"}, {"year": 2014, "life_expectancy": 86.8, "country": "Hong Kong"}, {"year": 2015, "life_expectancy": 87.1, "country": "Hong Kong"}, {"year": 2016, "life_expectancy": 87.3, "country": "Hong Kong"}, {"year": 2017, "life_expectancy": 87.7, "country": "Hong Kong"}, {"year": 2018, "life_expectancy": 88.1, "country": "Hong Kong"}, {"year": 2019, "life_expectancy": 88.3, "country": "Hong Kong"}, {"year": 2020, "life_expectancy": 87.7, "country": "Japan"}, {"year": 2021, "life_expectancy": 87.7, "country": "Japan"}, {"year": 2022, "life_expectancy": 88.1, "country": "Japan"}, {"year": 2023, "life_expectancy": 88.1, "country": "Hong Kong"}];   // [{year, life_expectancy, country}] — the record holder in each year
+
+// Drawn in the original's coordinates (622 × 430 page, shifted by (−15, −8)) and displayed at 1.5×.
+const W = 622, H = 430, OFF = [-15, -8], DISPLAY = 1.5;
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif", SERIF = "'Playfair Display', Georgia, serif";
+const INK = "#2d2e2d", GREY = "#5b5b5b", MUTED = "#767676";
+const COUNTRIES = { "Australia": "#55ac8e", "Denmark": "#f6c021", "Hong Kong": "#4c699d", "Iceland": "#e46e5b",
+                    "Japan": "#38aaba", "Netherlands": "#882e38", "Norway": "#18460a", "Sweden": "#cc0b64" };
+// axes calibrated on the original: 1860 at x = 124, 2.4357 px per year; 50 years at y = 321.5, 6.5167 px per year
+const x = d3.scaleLinear().domain([1860, 2000]).range([124, 124 + 140 * 2.4357]);
+const y = d3.scaleLinear().domain([50, 80]).range([321.5, 321.5 - 30 * 6.5167]);
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+  .attr("width", W * DISPLAY).attr("height", H * DISPLAY).attr("viewBox", [0, 0, W, H]).attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", "Dot chart of the highest female life expectancy in any country each year, 1840–2023. It rises from about 46 years in 1840 to 88.1 years in Hong Kong in 2023; Japan and Hong Kong have held the record since the mid-1980s.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap);");
+svg.append("defs").append("marker").attr("id", "ah").attr("viewBox", "0 0 10 10").attr("refX", 8).attr("refY", 5).attr("markerWidth", 6)
+  .attr("markerHeight", 6).attr("orient", "auto").append("path").attr("d", "M1,1 L8,5 L1,9").attr("fill", "none").attr("stroke", "#999").attr("stroke-width", 1.3);
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+const g = svg.append("g").attr("transform", `translate(${OFF})`);
+
+// ---- header ----
+g.append("text").attr("x", 37).attr("y", 39).attr("font-family", SERIF).attr("font-size", 17.4).attr("font-weight", 600).attr("fill", INK)
+  .text("Country with highest female life expectancy");
+g.append("text").attr("x", 37).attr("y", 55).attr("font-size", 10.6).attr("fill", GREY).text("Female life expectancy at birth.");
+
+// ---- grid & axes ----
+const yt = [50, 60, 70, 80];
+g.append("g").selectAll("line").data(yt).join("line").attr("x1", 76).attr("x2", 525).attr("y1", y).attr("y2", y)
+  .attr("stroke", "#dddddd").attr("stroke-dasharray", "3,3");
+g.append("g").selectAll("line").data(d3.range(1840, 2021, 20)).join("line").attr("x1", x).attr("x2", x).attr("y1", 68).attr("y2", 345)
+  .attr("stroke", "#eeeeee").attr("stroke-dasharray", "3,3");
+g.append("g").selectAll("text").data(yt).join("text").attr("x", 72).attr("y", y).attr("dy", ".35em").attr("text-anchor", "end")
+  .attr("font-size", 10.2).attr("fill", GREY).text(d => `${d} years`);
+g.append("g").selectAll("line").data(d3.range(1840, 2021, 20)).join("line").attr("x1", x).attr("x2", x).attr("y1", 347).attr("y2", 352).attr("stroke", "#999");   // tick marks only, as in the original
+g.append("g").selectAll("text").data(d3.range(1840, 2021, 20)).join("text").attr("x", x).attr("y", 364).attr("text-anchor", "middle")
+  .attr("font-size", 10.2).attr("fill", GREY).text(d => d);
+g.append("text").attr("x", 298).attr("y", 381).attr("text-anchor", "middle").attr("font-size", 9.8).attr("fill", GREY).text("Year");
+
+// ---- dots ----
+const dots = g.append("g").selectAll("circle").data(DATA).join("circle").attr("class", "dot")
+  .attr("cx", d => x(d.year)).attr("cy", d => y(d.life_expectancy)).attr("r", 2.6)
+  .attr("fill", d => COUNTRIES[d.country]).attr("fill-opacity", 0.9);
+
+// ---- annotations ----
+const rich = (x0, y0, lines, size, colour, anchor = "start", lh = 15) => {
+  const t = g.append("text").attr("font-size", size).attr("fill", colour).attr("text-anchor", anchor);
+  lines.forEach((ln, i) => { const s = t.append("tspan").attr("x", x0).attr("y", y0 + i * lh);
+    ln.forEach(([txt, c, bold]) => s.append("tspan").attr("fill", c || null).attr("font-weight", bold ? 700 : null).text(txt)); });
+};
+const last = DATA.find(d => d.year === 2023), au = DATA.find(d => d.year === 1921);
+rich(525, 92, [[["Hong Kong", COUNTRIES["Hong Kong"]], [`: ${last.life_expectancy} years`]], [["in 2023"]]], 8.8, "#8c8c8c", "start", 10);
+g.append("path").attr("d", `M${x(2023) + 6},${y(last.life_expectancy) + 2} L${x(2023) + 13},${y(last.life_expectancy) + 2}`).attr("stroke", "#aaa");
+rich(445, 131, [[["Hong Kong", COUNTRIES["Hong Kong"], 1], [" and "], ["Japan", COUNTRIES["Japan"], 1], [" have held"]],
+                [["the records for the last 40 years."]]], 10.9, INK, "start", 15.5);
+rich(380, 179, [[["Before that, "], ["Iceland", COUNTRIES["Iceland"], 1], [", "], ["Norway", COUNTRIES["Norway"], 1], [", "], ["Australia", COUNTRIES["Australia"], 1], [","]],
+                [["and "], ["Sweden", COUNTRIES["Sweden"], 1], [" competed for the top."]]], 10.9, INK, "start", 15.5);
+rich(292, 258, [[["Australia", COUNTRIES["Australia"]], [`: ${au.life_expectancy} years`]], [["in 1921"]]], 8.8, "#8c8c8c", "start", 10);
+g.append("path").attr("d", `M296,250 Q296,240 ${x(1921) + 4},${y(au.life_expectancy) + 2}`).attr("fill", "none").attr("stroke", "#999").attr("marker-end", "url(#ah)");
+rich(258, 313, [[["Life expectancy fluctuated greatly"]], [["in the past due to the impact of"]], [["frequent epidemics and famines."]]], 10.6, GREY, "start", 13.5);
+g.append("path").attr("d", "M254,322 Q235,329 209,320").attr("fill", "none").attr("stroke", "#999").attr("marker-end", "url(#ah)");
+
+// ---- legend ----
+const legend = g.append("g").selectAll("g").data(Object.entries(COUNTRIES)).join("g").attr("class", "legend-item")
+  .attr("transform", (d, i) => `translate(534,${290 + i * 12.4})`);
+legend.append("rect").attr("x", 0).attr("y", -4).attr("width", 8).attr("height", 8).attr("fill", d => d[1]);
+legend.append("text").attr("x", 12).attr("dy", ".35em").attr("font-size", 9).attr("fill", INK).text(d => d[0]);
+
+// ---- footer ----
+const f1 = g.append("text").attr("x", 37).attr("y", 402).attr("font-size", 9.2).attr("fill", MUTED);
+f1.append("tspan").attr("font-weight", 700).text("Data source:"); f1.append("tspan").text(" Human Mortality Database (2024); UN, World Population Prospects (2024)");
+g.append("text").attr("x", 609).attr("y", 402).attr("text-anchor", "end").attr("font-size", 9.2).attr("fill", MUTED).text("OurWorldinData.org/life-expectancy | CC BY");
+const f2 = g.append("text").attr("x", 37).attr("y", 415).attr("font-size", 9.2).attr("fill", MUTED);
+f2.append("tspan").attr("font-weight", 700).text("Note:"); f2.append("tspan").text(" Records shown for countries in the Human Mortality Database, where high quality mortality data is available.");
+
+// ---- hover: on a dot → highlighted dot, tooltip (not exported) ----
+const hov = g.append("g").attr("class", "hover").style("display", "none").attr("pointer-events", "none");
+const hdot = hov.append("circle").attr("r", 4.5).attr("stroke", "#fff").attr("stroke-width", 1.2);
+const tip = d3.select("#tip"), byYear = new Map(DATA.map(d => [d.year, d]));
+let active = null;
+const focus = c => { dots.attr("opacity", d => !c || d.country === c ? 1 : 0.2); legend.attr("opacity", d => !c || d[0] === c ? 1 : 0.35); };
+// invisible hit circles slightly larger than the dots, so the small dots are easy to hover
+g.append("g").attr("class", "hover").selectAll("circle").data(DATA).join("circle")
+  .attr("cx", d => x(d.year)).attr("cy", d => y(d.life_expectancy)).attr("r", 4).attr("fill", "transparent")
+  .style("cursor", "pointer")
+  .on("mouseenter", (ev, d) => {
+    const yr = d.year;
+    hov.style("display", null);
+    hdot.attr("cx", x(yr)).attr("cy", y(d.life_expectancy)).attr("fill", COUNTRIES[d.country]);
+    if (d.country !== active) { active = d.country; focus(active); }
+    // how long this country had held the record so far
+    let start = yr; while (byYear.get(start - 1) && byYear.get(start - 1).country === d.country) start--;
+    tip.html(`<h4>${yr} <small>highest female life expectancy</small></h4><table>
+        <tr><td><span class="sw" style="background:${COUNTRIES[d.country]}"></span>${d.country}</td><td class="v">${d.life_expectancy.toFixed(1)} years</td></tr>
+        <tr><td class="k">Record holder since</td><td class="v">${start}</td></tr></table>`);
+    // beside the dot (right, or left near the edge), vertically centred on it and kept inside the chart
+    const px = (x(yr) + OFF[0]) * DISPLAY, py = (y(d.life_expectancy) + OFF[1]) * DISPLAY;
+    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight, GAP = 10;
+    tip.style("opacity", 1)
+      .style("left", (px + GAP + tw > W * DISPLAY ? px - tw - GAP : px + GAP) + "px")
+      .style("top", Math.max(0, Math.min(H * DISPLAY - th, py - th / 2)) + "px");
+  })
+  .on("mouseleave", () => { hov.style("display", "none"); tip.style("opacity", 0); active = null; focus(null); });
+legend.on("mouseenter", (ev, d) => focus(d[0])).on("mouseleave", () => focus(null));
+
+// ---- export (original size, no hover layer) ----
+window.exportSVG = () => {
+  const node = svg.node().cloneNode(true);
+  node.querySelectorAll(".hover").forEach(n => n.remove());
+  node.setAttribute("width", W); node.setAttribute("height", H);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(node);
+};
+document.getElementById("dl").onclick = () => {
+  focus(null);
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "highest-female-life-expectancy.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

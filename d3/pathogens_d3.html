@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which pathogens are responsible for diarrheal deaths in children?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#dfe6ef; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:622px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .leaf, .legend-item { transition: opacity .12s; }
+  .legend-item { cursor:pointer; }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font-size:13px; color:#333; opacity:0; transition:opacity .1s; min-width:230px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:12px; font-variant-numeric:tabular-nums; font-weight:700; }
+  .tip .k { color:#777; } .tip .note { color:#888; font-size:12px; margin-top:5px; max-width:240px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; }
+  .bar { margin-top:8px; text-align:right; }
+  .bar button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// ---- data: share of diarrheal deaths in children under five (Cohen et al. 2022) ----
+const TOTAL_DEATHS = 580000;
+const GROUPS = { Viruses: "#88303a", Bacteria: "#4b6a9d", Protists: "#bd8e5a", Other: "#6e7581" };
+const P = (name, group, share, extra = {}) => ({ name, group, share, ...extra });
+// Layout tree, as in the original: "rows" stacks children top-to-bottom, "cols" places them left-to-right.
+const TREE = { split: "rows", children: [
+  { split: "cols", children: [
+    { split: "rows", children: [P("Adenovirus", "Viruses", 6.3), P("Norovirus", "Viruses", 6.2),
+                                P("Sapovirus", "Viruses", 3.9), P("Astrovirus", "Viruses", 3.0)] },
+    P("Rotavirus", "Viruses", 35.7, { deaths: true }) ] },
+  { split: "cols", children: [
+    P("Others & unidentified", "Other", 24.1, { note: ["includes cholera, E. coli (enteropathogenic),", "aeromonas, other pathogens, and other", "non-infectious causes"] }),
+    { split: "rows", children: [
+      { split: "rows", children: [
+        P("Shigella", "Bacteria", 10.8, { deaths: true }),
+        { split: "cols", children: [P("Salmonella", "Bacteria", 1.0, { short: ["Salm-", "onella"] }),
+                                    P("Campylobacter", "Bacteria", 1.7, { short: ["Campylo-", "bacter"] }),
+                                    P("E. coli", "Bacteria", 3.9, { sub: "(enterotoxigenic)" })] } ] },
+      P("Cryptosporidium", "Protists", 3.4) ] } ] } ] };
+
+// ---- slice-and-dice layout: split each box in proportion to its children's totals, then inset by half the gap ----
+const GAP = 7;
+const total = n => n.children ? d3.sum(n.children, total) : n.share;
+function layout(n, x0, y0, x1, y1, out = []) {
+  if (!n.children) { out.push({ ...n, x0: x0 + GAP / 2, y0: y0 + GAP / 2, x1: x1 - GAP / 2, y1: y1 - GAP / 2 }); return out; }
+  const T = total(n); let pos = n.split === "rows" ? y0 : x0;
+  n.children.forEach(c => {
+    const len = (total(c) / T) * (n.split === "rows" ? y1 - y0 : x1 - x0);
+    if (n.split === "rows") layout(c, x0, pos, x1, pos + len, out); else layout(c, pos, y0, pos + len, y1, out);
+    pos += len;
+  });
+  return out;
+}
+// page is 622 × 880; positions are the original screenshot's, shifted by (−15, −13)
+const W = 622, H = 880, OFF = [-15, -13];
+const leaves = layout(TREE, 47 - GAP / 2, 200 - GAP / 2, 608 + GAP / 2, 852 + GAP / 2);
+const deaths = s => { const v = s / 100 * TOTAL_DEATHS; const m = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / m) * m; };
+
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif", SERIF = "'Playfair Display', Georgia, serif";
+const INK = "#2d2e2d", GREY = "#5b5b5b", MUTED = "#767676";
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+  .attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H]).attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", "Treemap of the pathogens responsible for diarrheal deaths in children under five. Rotavirus causes the largest share, 35.7%; other and unidentified causes 24.1%; Shigella 10.8%.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+const g = svg.append("g").attr("transform", `translate(${OFF})`);
+
+// ---- header ----
+["Which pathogens are responsible for", "diarrheal deaths in children?"].forEach((t, i) => g.append("text").attr("x", 47).attr("y", 57 + i * 31)
+  .attr("font-family", SERIF).attr("font-size", 26.5).attr("font-weight", 600).attr("fill", INK).text(t));
+["Globally, it’s estimated that 580,000 children under five die from",
+ "diarrheal diseases each year. The size of each box is proportional to the",
+ "estimated share of these deaths caused by each pathogen."]
+  .forEach((t, i) => g.append("text").attr("x", 47).attr("y", 119 + i * 21.5).attr("font-size", 16.3).attr("fill", GREY).text(t));
+const legend = g.append("text").attr("x", 47).attr("y", 190).attr("font-size", 15).attr("font-weight", 700);
+const LEG = ["Viruses", "Bacteria", "Protists"];
+LEG.forEach((k, i) => legend.append("tspan").attr("class", "legend-item").datum(k).attr("dx", i ? 8 : 0).attr("fill", GROUPS[k]).text(k));
+
+// ---- boxes ----
+const boxes = g.append("g").selectAll("g").data(leaves).join("g").attr("class", "leaf");
+boxes.append("rect").attr("x", d => d.x0).attr("y", d => d.y0).attr("width", d => d.x1 - d.x0).attr("height", d => d.y1 - d.y0)
+  .attr("fill", d => GROUPS[d.group]);
+boxes.each(function (d) {
+  const b = d3.select(this), x = d.x0 + 9, light = "rgba(255,255,255,0.82)";
+  if (d.short) {                                       // narrow boxes: hyphenated small labels
+    d.short.forEach((s, i) => b.append("text").attr("x", d.x0 + 3).attr("y", d.y0 + 15 + i * 12).attr("font-size", 10.5).attr("fill", "#fff").text(s));
+    b.append("text").attr("x", d.x0 + 3).attr("y", d.y0 + 39).attr("font-size", 11).attr("fill", light).text(`${d.share.toFixed(1)}%`);
+    return;
+  }
+  const big = d.name !== "Cryptosporidium";
+  let y = d.y0 + (big ? 24 : 19);
+  b.append("text").attr("x", x).attr("y", y).attr("font-size", big ? 18.5 : 16).attr("fill", "#fff").text(d.name);
+  const line = (t, size, gap, col = light) => { y += gap; b.append("text").attr("x", x).attr("y", y).attr("font-size", size).attr("fill", col).text(t); };
+  if (d.sub) line(d.sub, 13, 21, "#fff");
+  if (d.deaths) line(`${d3.format(",")(deaths(d.share))} annual deaths`, 15, 21);
+  if (d.note) d.note.forEach((t, i) => line(t, 12.3, i ? 15.5 : 20, "#fff"));
+  line(`${d.share.toFixed(1)}%`, big ? 15 : 12.5, d.note ? 22 : big ? (d.deaths || d.sub ? 21 : 20) : 15);
+});
+
+// ---- footer ----
+const f = g.append("text").attr("x", 47).attr("y", 877).attr("font-size", 14).attr("fill", MUTED);
+f.append("tspan").attr("font-weight", 700).text("Data source:"); f.append("tspan").text(" Adam Cohen et al. (2022)");
+g.append("text").attr("x", 608).attr("y", 877).attr("text-anchor", "end").attr("font-size", 14).attr("fill", MUTED).text("CC BY");
+
+// ---- interaction (not exported) ----
+const tip = d3.select("#tip"), fmt = d3.format(",");
+const focus = fn => boxes.attr("opacity", d => !fn || fn(d) ? 1 : 0.3);
+boxes.on("mousemove", function (ev, d) {
+    focus(o => o === d);
+    const groupShare = d3.sum(leaves.filter(o => o.group === d.group), o => o.share);
+    const [mx, my] = d3.pointer(ev, svg.node());
+    tip.html(`<h4>${d.name}${d.sub ? ` <small>${d.sub}</small>` : ""}</h4><table>
+        <tr><td><span class="sw" style="background:${GROUPS[d.group]}"></span>Share of deaths</td><td class="v">${d.share.toFixed(1)}%</td></tr>
+        <tr><td class="k">Estimated annual deaths</td><td class="v">${fmt(deaths(d.share))}</td></tr>
+        <tr><td class="k">${d.group === "Other" ? "Other causes" : d.group} in total</td><td class="v">${groupShare.toFixed(1)}%</td></tr></table>
+        ${d.note ? `<div class="note">${d.note.join(" ")}</div>` : ""}`);
+    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+    tip.style("opacity", 1).style("left", (mx + 16 + tw > W ? mx - tw - 16 : mx + 16) + "px")
+       .style("top", (my + 14 + th > H ? my - th - 10 : my + 14) + "px");
+  })
+  .on("mouseleave", () => { focus(null); tip.style("opacity", 0); });
+g.selectAll(".legend-item").on("mouseenter", (ev, k) => focus(d => d.group === k)).on("mouseleave", () => focus(null));
+
+// ---- export ----
+window.exportSVG = () => '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg.node());
+document.getElementById("dl").onclick = () => {
+  focus(null);
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "diarrheal-deaths-by-pathogen.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

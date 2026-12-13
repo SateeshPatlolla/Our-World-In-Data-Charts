@@ -1,0 +1,146 @@
+country,code,year,region,life_satisfaction,gdp_per_capita
+Afghanistan,AFG,2024,Asia,1.364,1964.4523
+Albania,ALB,2024,Europe,5.411,21640.984
+Algeria,DZA,2024,Africa,5.571,15501.92
+Argentina,ARG,2024,South America,6.397,26771.965
+Armenia,ARM,2024,Asia,5.494,20078.785
+Australia,AUS,2024,Oceania,6.974,60309.582
+Austria,AUT,2024,Europe,6.81,63787.99
+Azerbaijan,AZE,2024,Asia,4.875,22090.53
+Bahrain,BHR,2024,Asia,6.03,59060.184
+Bangladesh,BGD,2024,Asia,3.851,8486.785
+Belgium,BEL,2024,Europe,6.91,63311.277
+Belize,BLZ,2024,North America,6.711,12621.408
+Benin,BEN,2024,Africa,4.357,3901.326
+Bhutan,BTN,2018,Asia,5.082,13854.8545
+Bolivia,BOL,2024,South America,5.868,11329.151
+Bosnia and Herzegovina,BIH,2024,Europe,6.136,20578.5
+Botswana,BWA,2024,Africa,3.438,18107.615
+Brazil,BRA,2024,South America,6.494,19652.365
+Bulgaria,BGR,2024,Europe,5.554,34221.387
+Burkina Faso,BFA,2024,Africa,4.383,2548.5024
+Cambodia,KHM,2024,Asia,4.341,7011.5815
+Cameroon,CMR,2024,Africa,4.887,4916.9336
+Canada,CAN,2024,North America,6.803,57534.09
+Chad,TCD,2024,Africa,4.384,2430.733
+Chile,CHL,2024,South America,6.361,30267.645
+China,CHN,2024,Asia,5.921,23841.477
+Colombia,COL,2024,South America,6.004,18481.838
+Comoros,COM,2024,Africa,3.754,3556.0383
+Congo,COG,2024,Africa,5.03,6152.565
+Costa Rica,CRI,2024,North America,7.274,27325.047
+Cote d'Ivoire,CIV,2024,Africa,5.102,6747.038
+Croatia,HRV,2024,Europe,5.87,42828.8
+Cyprus,CYP,2024,Europe,5.942,52861.836
+Czechia,CZE,2024,Europe,6.775,47972.53
+Democratic Republic of Congo,COD,2024,Africa,3.469,1601.7092
+Denmark,DNK,2024,Europe,7.521,71034.58
+Dominican Republic,DOM,2024,North America,5.846,24229.889
+Ecuador,ECU,2024,South America,5.965,13922.422
+Egypt,EGY,2024,Africa,3.817,16798.152
+El Salvador,SLV,2024,North America,6.492,11647.023
+Estonia,EST,2024,Europe,6.417,41185.836
+Eswatini,SWZ,2024,Africa,3.774,10386.215
+Ethiopia,ETH,2024,Africa,3.898,2892.2222
+Finland,FIN,2024,Europe,7.736,55901.32
+France,FRA,2024,Europe,6.593,54799.348
+Gabon,GAB,2024,Africa,5.12,18923.662
+Gambia,GMB,2024,Africa,4.423,3057.684
+Georgia,GEO,2024,Asia,5.4,24146.623
+Germany,DEU,2024,Europe,6.753,62654.6
+Ghana,GHA,2024,Africa,4.34,7072.799
+Greece,GRC,2024,Europe,5.776,37474.28
+Guatemala,GTM,2024,North America,6.362,12643.984
+Guinea,GIN,2024,Africa,4.929,4016.3418
+Honduras,HND,2024,North America,5.964,6590.8438
+Hong Kong,HKG,2024,Asia,5.491,66186.05
+Hungary,HUN,2024,Europe,5.915,40747.2
+Iceland,ISL,2024,Europe,7.515,68230.36
+India,IND,2024,Asia,4.389,9416.052
+Indonesia,IDN,2024,Asia,5.617,14470.718
+Iran,IRN,2024,Asia,5.093,17484.133
+Iraq,IRQ,2024,Asia,4.976,12725.043
+Ireland,IRL,2024,Europe,6.889,118833.31
+Israel,ISR,2024,Asia,7.234,47388.723
+Italy,ITA,2024,Europe,6.415,53284.875
+Jamaica,JAM,2024,North America,5.87,11340.264
+Japan,JPN,2024,Asia,6.147,47479.844
+Jordan,JOR,2024,Asia,4.31,10468.266
+Kazakhstan,KAZ,2024,Asia,6.378,35973.965
+Kenya,KEN,2024,Africa,4.51,5841.5986
+Kosovo,OWID_KOS,2024,Europe,6.659,15716.293
+Kuwait,KWT,2024,Asia,6.629,46664.22
+Kyrgyzstan,KGZ,2024,Asia,5.858,7210.5767
+Laos,LAO,2024,Asia,5.301,8600.324
+Latvia,LVA,2024,Europe,6.207,37615.08
+Lebanon,LBN,2024,Asia,3.188,10469.221
+Lesotho,LSO,2024,Africa,3.757,2697.6274
+Liberia,LBR,2024,Africa,4.277,1646.0586
+Libya,LBY,2024,Africa,5.82,12583.834
+Lithuania,LTU,2024,Europe,6.829,47462.004
+Luxembourg,LUX,2024,Europe,7.122,128475.28
+Madagascar,MDG,2024,Africa,4.157,1659.1503
+Malawi,MWI,2024,Africa,3.26,1634.2466
+Malaysia,MYS,2024,Asia,5.955,34116.23
+Mali,MLI,2024,Africa,4.345,2917.9324
+Malta,MLT,2024,Europe,6.316,62398.49
+Mauritania,MRT,2024,Africa,4.542,6482.69
+Mauritius,MUS,2024,Africa,5.832,27844.896
+Mexico,MEX,2024,North America,6.979,21970.352
+Moldova,MDA,2024,Europe,5.819,16393.863
+Mongolia,MNG,2024,Asia,5.833,16842.65
+Montenegro,MNE,2024,Europe,5.877,28105.592
+Morocco,MAR,2024,Africa,4.622,9162.747
+Mozambique,MOZ,2024,Africa,5.19,1500.7076
+Myanmar,MMR,2024,Asia,4.321,5276.2944
+Namibia,NAM,2024,Africa,4.911,10276.368
+Nepal,NPL,2024,Asia,5.311,5047.4243
+Netherlands,NLD,2024,Europe,7.306,70493.91
+New Zealand,NZL,2024,Oceania,6.952,48325.363
+Nicaragua,NIC,2024,North America,6.33,7661.094
+Niger,NER,2024,Africa,4.725,1795.6527
+Nigeria,NGA,2024,Africa,4.885,7994.0376
+North Macedonia,MKD,2024,Europe,5.503,24203.186
+Norway,NOR,2024,Europe,7.262,94803.67
+Oman,OMN,2024,Asia,6.197,36721.082
+Pakistan,PAK,2024,Asia,4.768,5502.0737
+Palestine,PSE,2024,Asia,4.78,4190.909
+Panama,PAN,2024,North America,6.407,36394.92
+Paraguay,PRY,2024,South America,6.172,16367.494
+Peru,PER,2024,South America,5.947,15708.833
+Philippines,PHL,2024,Asia,6.107,10378.172
+Poland,POL,2024,Europe,6.673,45153.043
+Portugal,PRT,2024,Europe,6.013,42228.156
+Romania,ROU,2024,Europe,6.563,40503.832
+Russia,RUS,2024,Europe,5.945,41891.17
+Saudi Arabia,SAU,2024,Asia,6.6,63194.434
+Senegal,SEN,2024,Africa,4.856,4477.8174
+Serbia,SRB,2024,Europe,6.606,26900.742
+Sierra Leone,SLE,2024,Africa,2.998,3098.763
+Singapore,SGP,2024,Asia,6.565,134548.77
+Slovakia,SVK,2024,Europe,6.221,40302.453
+Slovenia,SVN,2024,Europe,6.792,48658.027
+Somalia,SOM,2024,Africa,4.347,1409.335
+South Africa,ZAF,2024,Africa,5.213,13597.654
+South Korea,KOR,2024,Asia,6.038,55070.938
+Spain,ESP,2024,Europe,6.466,48460.293
+Sri Lanka,LKA,2024,Asia,3.891,13793.067
+Sweden,SWE,2024,Europe,7.345,62558.406
+Switzerland,CHE,2024,Europe,6.935,85448.055
+Tajikistan,TJK,2024,Asia,5.411,4755.933
+Tanzania,TZA,2024,Africa,3.8,3713.263
+Thailand,THA,2024,Asia,6.222,21882.215
+Togo,TGO,2024,Africa,4.315,3351.25
+Trinidad and Tobago,TTO,2024,North America,5.905,31960.156
+Tunisia,TUN,2024,Africa,4.552,12774.916
+Turkey,TUR,2024,Asia,5.262,36154.492
+Uganda,UGA,2024,Africa,4.461,2879.6702
+Ukraine,UKR,2024,Europe,4.68,16371.441
+United Arab Emirates,ARE,2024,Asia,6.759,69701.79
+United Kingdom,GBR,2024,Europe,6.728,53412.066
+United States,USA,2024,North America,6.724,75698.18
+Uruguay,URY,2024,South America,6.661,32149.48
+Uzbekistan,UZB,2024,Asia,6.193,10997.171
+Vietnam,VNM,2024,Asia,6.352,14396.422
+Zambia,ZMB,2024,Africa,3.912,3708.069
+Zimbabwe,ZWE,2024,Africa,3.396,5211.8975

@@ -28,7 +28,8 @@ required_packages <- c(
   'Guerry',
   'ggpattern',
   'slider',
-  'svglite'
+  'svglite',
+  'shadowtext'
   )
 
 # these packages are utilized in this project and must be installed ----
