@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The income gap between the US and other countries, before and after adjusting for living costs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#e9e7e0; font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wrap { width:1106px; margin:20px auto; position:relative; }
+  #chart svg { display:block; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .bar { cursor:pointer; transition:opacity .12s; }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font-size:13px; color:#333; opacity:0; transition:opacity .1s; min-width:250px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#888; font-weight:400; } .tip tr.dim td.v { font-weight:400; }
+  .tip tr.sep td { border-top:1px solid #eee; padding-top:4px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Lato, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// GDP per capita in 2023 (constant 2021 prices): international-$ (PPP) and market US$. Values as published in the OWID chart
+// by Bertha Rohenkohl and Pablo Arriagada (World Bank, 2025).
+const DATA = [{"country": "United States", "year": 2023, "gdp_per_capita_int_dollars": 74578, "gdp_per_capita_market_dollars": 74578}, {"country": "Spain", "year": 2023, "gdp_per_capita_int_dollars": 47142, "gdp_per_capita_market_dollars": 32950}, {"country": "Brazil", "year": 2023, "gdp_per_capita_int_dollars": 19018, "gdp_per_capita_market_dollars": 8388}, {"country": "India", "year": 2023, "gdp_per_capita_int_dollars": 9160, "gdp_per_capita_market_dollars": 2548}, {"country": "Burkina Faso", "year": 2023, "gdp_per_capita_int_dollars": 2482, "gdp_per_capita_market_dollars": 894}];
+
+const W = 1106, H = 830;
+const FONT = "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif", SERIF = "'Playfair Display', Georgia, serif";
+const BG = "#fbf9f3", INK = "#2d2e2d", GREY = "#5b5b5b", LABEL = "#58595b", MUTED = "#858585", GRID = "#dddddd";
+const GREEN = "#456b3d", BLUE = "#5287c6", GREEN_TXT = "#466c3f", BLUE_TXT = "#5389c9", GREEN_DARK = "#18470f", BLUE_DARK = "#286bbb";
+const GREEN_LINE = "#a0b299", BLUE_LINE = "#a7c1de", US_LINE = "#ab3269";
+
+const x = d3.scaleLinear().domain([0, 80000]).range([96.1, 1056.4]);
+const fmt = d3.format(",");
+const US = DATA.find(d => d.country === "United States");
+const usX = x(US.gdp_per_capita_int_dollars);
+const ROW0 = 161.3, STEP = 98.9, BH = 30.6, GAP = 33.2;            // bar layout measured from the original
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+  .attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H]).attr("font-family", FONT).attr("role", "img")
+  .attr("aria-label", "Bar chart of GDP per capita in 2023 in international dollars and market dollars for the United States, Spain, Brazil, India and Burkina Faso. Gaps to the US are much smaller after adjusting for living costs: Brazil is 4 times poorer in int-$ but 9 times in US$, India 8 vs 29 times, Burkina Faso 30 vs 83 times.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", BG);
+
+function draw() {
+  // text made of styled pieces; returns its total width
+  const rich = (sel, xx, yy, parts, size, anchor = "start", dy = null) => {
+    const t = sel.append("text").attr("x", xx).attr("y", yy).attr("font-size", size);
+    if (dy) t.attr("dy", dy);
+    parts.forEach(([s, c, b]) => t.append("tspan").attr("fill", c).attr("font-weight", b ? 700 : 400).text(s));
+    const w = t.node().getComputedTextLength();
+    if (anchor === "end") t.attr("x", xx - w);
+    return { node: t, w, x0: anchor === "end" ? xx - w : xx };
+  };
+  const arrowHead = (sel, tipX, tipY, dir, colour) =>   // open chevron; dir −1 points left, +1 points right
+    sel.append("path").attr("d", `M${tipX - dir * 5.5},${tipY - 3.6} L${tipX},${tipY} L${tipX - dir * 5.5},${tipY + 3.6}`)
+      .attr("fill", "none").attr("stroke", colour).attr("stroke-width", 1);
+
+  // ---- header ----
+  ["The income gap between the US and other countries, before and after", "adjusting for living costs"].forEach((t, i) =>
+    svg.append("text").attr("x", 20.5).attr("y", 48.5 + i * 33.8).attr("font-family", SERIF).attr("font-weight", 600)
+      .attr("font-size", 30).attr("fill", INK).attr("letter-spacing", -0.15).text(t));
+  rich(svg, 20.5, 115, [["GDP per capita in 2023, adjusted for inflation. ", GREY], ["International dollars (int-$)", GREEN_DARK, 1],
+                        [" account for differences in living costs", GREY]], 19.5);
+  rich(svg, 20.5, 138, [["across countries. ", GREY], ["Market dollars (US$)", BLUE_DARK, 1],
+                        [" are local currency values converted using market exchange rates.", GREY]], 19.5);
+
+  // ---- grid + axis ----
+  const grid = svg.append("g");
+  d3.range(10000, 80001, 10000).forEach(v => grid.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", 141.5).attr("y2", 637.5)
+    .attr("stroke", GRID).attr("stroke-dasharray", "4,3"));
+  grid.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 141.5).attr("y2", 637.5).attr("stroke", "#bebebe");
+  d3.range(0, 80001, 10000).forEach(v => grid.append("text").attr("x", x(v)).attr("y", 660).attr("text-anchor", "middle")
+    .attr("font-size", 18.5).attr("fill", MUTED).text("$" + fmt(v)));
+  svg.append("text").attr("x", 580).attr("y", 693.5).attr("text-anchor", "middle").attr("font-size", 18.5).attr("font-weight", 700)
+    .attr("fill", "#7f7f7f").text("GDP per capita");
+
+  // ---- country labels ----
+  const NAMES = { "United States": ["United", "States"], "Burkina Faso": ["Burkina", "Faso"] };
+  DATA.forEach((d, i) => {
+    const lines = NAMES[d.country] || [d.country], mid = ROW0 + i * STEP + (GAP + BH) / 2;
+    lines.forEach((l, j) => svg.append("text").attr("x", 85.5).attr("y", mid + (j - (lines.length - 1) / 2) * 22.3).attr("dy", "0.35em")
+      .attr("text-anchor", "end").attr("font-size", 18.5).attr("font-weight", 700).attr("fill", LABEL).text(l));
+  });
+
+  // ---- bars, value labels, and "N times poorer" connectors ----
+  const bars = svg.append("g"), ann = svg.append("g");
+  const SERIES = [
+    { key: "gdp_per_capita_int_dollars", fill: GREEN, txt: GREEN_TXT, line: GREEN_LINE, unit: "int-$", dy: 0 },
+    { key: "gdp_per_capita_market_dollars", fill: BLUE, txt: BLUE_TXT, line: BLUE_LINE, unit: "US$", dy: GAP }];
+  const items = [];
+  DATA.forEach((d, i) => SERIES.forEach(s => items.push({ d, s, i, v: d[s.key], y: ROW0 + i * STEP + s.dy })));
+  bars.selectAll("rect").data(items).join("rect").attr("class", "bar")
+    .attr("x", x(0)).attr("y", it => it.y).attr("width", it => x(it.v) - x(0)).attr("height", BH).attr("fill", it => it.s.fill);
+
+  items.forEach(it => {
+    const { d, s, v, y } = it, cy = y + BH / 2, end = x(v), isUS = d.country === "United States";
+    const label = (isUS && s.unit === "int-$" ? "international-$" : s.unit) + " " + fmt(v);
+    const probe = svg.append("text").attr("font-size", 18.5).text(label), lw = probe.node().getComputedTextLength(); probe.remove();
+    const inside = lw + 16 < end - x(0);
+    let lineStart;
+    if (inside) {
+      ann.append("text").attr("x", end - 10.5).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end").attr("font-size", 18.5)
+        .attr("fill", "#fff").attr("pointer-events", "none").text(label);
+      lineStart = end + 2.5;                                   // connector starts with an arrowhead at the bar's end
+    } else {
+      ann.append("line").attr("x1", end + 2.5).attr("x2", end + 16).attr("y1", cy).attr("y2", cy).attr("stroke", s.line);
+      arrowHead(ann, end + 2.5, cy, -1, s.line);
+      const t = ann.append("text").attr("x", end + 20).attr("y", cy).attr("dy", "0.35em").attr("font-size", 18.5).attr("fill", LABEL).text(label);
+      lineStart = end + 20 + lw + 4;
+    }
+    if (isUS || d.country === "Spain") return;
+    const r = Math.round(US[s.key] / v);
+    const parts = d.country === "Brazil"
+      ? [[`${r} times poorer`, s.txt, 1], [" than the US ", GREY], [`in ${s.unit}`, s.txt, 1]]
+      : [[`${r} times poorer in ${s.unit}`, s.txt, 1]];
+    const t = rich(ann, 959, cy, parts, 18.5, "end", "0.35em");
+    ann.append("line").attr("x1", lineStart).attr("x2", t.x0 - 4).attr("y1", cy).attr("y2", cy).attr("stroke", s.line);
+    if (inside) arrowHead(ann, lineStart, cy, -1, s.line);
+    ann.append("line").attr("x1", 963).attr("x2", usX - 2.5).attr("y1", cy).attr("y2", cy).attr("stroke", s.line);
+    arrowHead(ann, usX - 2.5, cy, 1, s.line);
+  });
+
+  // US reference line + note
+  svg.append("line").attr("x1", usX).attr("x2", usX).attr("y1", 141.5).attr("y2", 637.5).attr("stroke", US_LINE).attr("stroke-width", 1)
+    .attr("stroke-dasharray", "1.6,2.2");
+  rich(svg, 772, 251.5, [["For the US, the", GREY]], 18.5);
+  rich(svg, 772, 273.8, [["benchmark, ", GREY], ["the two", GREY, 1]], 18.5);
+  rich(svg, 772, 296, [["values are the same", GREY, 1]], 18.5);
+  svg.append("path").attr("d", `M940,257.5 C962,258 974,248 983,234`).attr("fill", "none").attr("stroke", "#444").attr("stroke-width", 1);
+  const a = Math.atan2(234 - 248, 983 - 974);
+  svg.append("path").attr("d", `M${983 - 6 * Math.cos(a + 0.45)},${234 - 6 * Math.sin(a + 0.45)} L983,234 L${983 - 6 * Math.cos(a - 0.45)},${234 - 6 * Math.sin(a - 0.45)}`)
+    .attr("fill", "none").attr("stroke", "#444").attr("stroke-width", 1);
+
+  // ---- footer ----
+  rich(svg, 20.5, 717, [["Data source: ", MUTED, 1], ["World Bank (2025).", MUTED]], 15.8);
+  rich(svg, 20.5, 740.5, [["Note: ", MUTED, 1], ["Data expressed in constant 2021 prices. We estimated GDP per capita in market dollars at 2021 prices using the World Bank’s methodology.", MUTED]], 15.8);
+  rich(svg, 20.5, 758.8, [["This was done by applying annual GDP per capita growth rates in local currency units (LCU) to the World Bank’s current US dollar series.", MUTED]], 15.8);
+  rich(svg, 20.5, 786.8, [["OurWorldinData.org", MUTED, 1], [" — Research and data to make progress against the world’s largest problems.", MUTED]], 15.8);
+  rich(svg, 20.5, 806.3, [["Licensed under ", MUTED], ["CC-BY", MUTED, 1], [" by the authors ", MUTED], ["Bertha Rohenkohl", MUTED, 1], [" and ", MUTED], ["Pablo Arriagada", MUTED, 1]], 15.8);
+
+  // ---- interaction (OWID-style: hovered bar stays solid, the rest fade) ----
+  const tip = d3.select("#tip");
+  bars.selectAll("rect.bar").on("mousemove", function (ev, it) {
+      bars.selectAll("rect.bar").attr("opacity", o => o === it ? 1 : 0.3);
+      const d = it.d, ri = US.gdp_per_capita_int_dollars / d.gdp_per_capita_int_dollars, rm = US.gdp_per_capita_market_dollars / d.gdp_per_capita_market_dollars;
+      const row = (s, v, on) => `<tr class="${on ? "" : "dim"}"><td><span class="sw" style="background:${s.fill}"></span>${s.unit === "int-$" ? "International dollars" : "Market dollars"}</td><td class="v">${s.unit} ${fmt(v)}</td></tr>`;
+      tip.html(`<h4>${d.country}<small>${d.year}</small></h4><table>
+        ${row(SERIES[0], d.gdp_per_capita_int_dollars, it.s === SERIES[0])}${row(SERIES[1], d.gdp_per_capita_market_dollars, it.s === SERIES[1])}
+        ${d.country === "United States" ? `<tr class="sep dim"><td colspan="2">The US is the benchmark: both values are the same.</td></tr>`
+          : `<tr class="sep"><td>US is richer by (int-$)</td><td class="v">${ri.toFixed(1)}×</td></tr><tr><td>US is richer by (US$)</td><td class="v">${rm.toFixed(1)}×</td></tr>
+             <tr class="dim"><td>Living-cost adjustment (int-$ ÷ US$)</td><td class="v">${(d.gdp_per_capita_int_dollars / d.gdp_per_capita_market_dollars).toFixed(2)}×</td></tr>`}</table>`);
+      const [mx, my] = d3.pointer(ev, document.querySelector(".wrap")), tw = tip.node().offsetWidth;
+      tip.style("opacity", 1).style("left", (mx + 16 + tw > W ? mx - tw - 16 : mx + 16) + "px").style("top", (my + 14) + "px");
+    })
+    .on("mouseleave", () => { bars.selectAll("rect.bar").attr("opacity", 1); tip.style("opacity", 0); });
+}
+
+// text widths drive the connector layout, so draw once the web fonts are ready
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { draw(); document.body.dataset.ready = "1"; });
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll(".hover").forEach(e => e.remove());
+  n.querySelectorAll("rect.bar").forEach(e => e.removeAttribute("opacity"));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "income-gap-us-vs-other-countries.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
