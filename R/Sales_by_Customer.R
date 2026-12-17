@@ -14,7 +14,7 @@ suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2
 # ---------------------------------------------------------------------------------------------------------------
 # 1. The dataframe
 # ---------------------------------------------------------------------------------------------------------------
-df <- read.csv("sales_revenue.csv")
+df <- read.csv("data/sales_revenue.csv")
 ORDER <- c("Andrews", "Jardine", "Jones", "Sorvino", "Parent", "Morgan", "Kivell", "Smith", "Gill", "Howard", "Thompson")
 COLOURS <- setNames(c("#4680b9", "#d23a38", "#50ad41", "#de9148", "#9e73c1", "#cdcc4b", "#57ccd6", "#8b8b8b", "#b8d2eb", "#faafaa", "#afe5a0"), ORDER)
 df <- df |> mutate(salesperson = factor(salesperson, levels = ORDER))
@@ -90,7 +90,7 @@ p <- ggplot() +
   theme_void() +
   theme(plot.background = element_rect(fill = "white", colour = NA), plot.margin = margin(0, 0, 0, 0))
 
-out <- "revenue-by-salesperson_ggplot.svg"
+out <- "plots/revenue-by-salesperson_ggplot.svg"
 svglite(out, width = W / 72, height = H / 72); print(p); invisible(dev.off())
 svg <- readLines(out, warn = FALSE)
 writeLines(sub("width='[0-9.]+pt' height='[0-9.]+pt'", sprintf("width='%d' height='%d'", W, H), svg), out)

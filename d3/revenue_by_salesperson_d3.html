@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revenue by Salesperson</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#f2f2f2; font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; }
+  .wrap { width:1136px; margin:20px auto; position:relative; }
+  #chart svg { display:block; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .box, .dot { cursor:pointer; }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font-size:13px; color:#333; opacity:0; transition:opacity .1s; min-width:190px; font-family: Lato, Arial, sans-serif; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#888; } .tip tr.dim td.v { font-weight:400; }
+  .tip tr.sep td { border-top:1px solid #eee; padding-top:4px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// ---------------------------------------------------------------------------------------------------------------
+// 1. The dataframe: one row per sale (order_id, salesperson, revenue) — the same sales_revenue.csv the R script reads.
+// ---------------------------------------------------------------------------------------------------------------
+const CSV = `order_id,salesperson,revenue
+1001,Andrews,519
+1002,Andrews,793
+1003,Andrews,268
+1004,Andrews,712
+1005,Andrews,865
+1006,Andrews,929
+1007,Andrews,131
+1008,Andrews,796
+1009,Andrews,1122
+1010,Andrews,220
+1011,Andrews,1220
+1012,Andrews,791
+1013,Andrews,1370
+1014,Andrews,1035
+1015,Andrews,1125
+1016,Andrews,296
+1017,Andrews,182
+1018,Andrews,1428
+1019,Andrews,1252
+1020,Andrews,82
+1021,Andrews,428
+1022,Andrews,1137
+1023,Andrews,70
+1024,Andrews,270
+1025,Jardine,2700
+1026,Jardine,2444
+1027,Jardine,2216
+1028,Jardine,1622
+1029,Jardine,461
+1030,Jardine,755
+1031,Jardine,199
+1032,Jardine,1127
+1033,Jardine,311
+1034,Jardine,2085
+1035,Jardine,251
+1036,Jardine,837
+1037,Jardine,943
+1038,Jardine,257
+1039,Jardine,99
+1040,Jardine,776
+1041,Jardine,635
+1042,Jardine,561
+1043,Jardine,900
+1044,Jardine,162
+1045,Jardine,687
+1046,Jardine,1078
+1047,Jardine,366
+1048,Jardine,177
+1049,Jardine,1166
+1050,Jardine,525
+1051,Jardine,2339
+1052,Jardine,1464
+1053,Jardine,218
+1054,Jardine,737
+1055,Jardine,1035
+1056,Jardine,123
+1057,Jardine,1186
+1058,Jardine,1328
+1059,Jardine,1182
+1060,Jardine,992
+1061,Jardine,229
+1062,Jardine,421
+1063,Jardine,757
+1064,Jardine,145
+1065,Jardine,1945
+1066,Jardine,255
+1067,Jardine,1790
+1068,Jardine,115
+1069,Jones,1940
+1070,Jones,1458
+1071,Jones,2470
+1072,Jones,314
+1073,Jones,839
+1074,Jones,878
+1075,Jones,38
+1076,Jones,1787
+1077,Jones,1087
+1078,Jones,230
+1079,Jones,52
+1080,Jones,997
+1081,Jones,2071
+1082,Jones,555
+1083,Jones,853
+1084,Jones,134
+1085,Jones,336
+1086,Jones,466
+1087,Jones,67
+1088,Jones,504
+1089,Jones,912
+1090,Jones,82
+1091,Jones,155
+1092,Jones,762
+1093,Jones,356
+1094,Jones,936
+1095,Jones,389
+1096,Jones,966
+1097,Jones,811
+1098,Jones,1200
+1099,Jones,172
+1100,Jones,1110
+1101,Jones,1032
+1102,Jones,318
+1103,Jones,780
+1104,Jones,36
+1105,Jones,693
+1106,Jones,1089
+1107,Jones,2100
+1108,Jones,1284
+1109,Jones,800
+1110,Jones,591
+1111,Jones,316
+1112,Jones,1541
+1113,Jones,210
+1114,Jones,97
+1115,Jones,786
+1116,Jones,265
+1117,Jones,1143
+1118,Jones,1688
+1119,Jones,1060
+1120,Jones,631
+1121,Jones,1338
+1122,Jones,306
+1123,Jones,420
+1124,Sorvino,3000
+1125,Sorvino,2408
+1126,Sorvino,266
+1127,Sorvino,1103
+1128,Sorvino,1099
+1129,Sorvino,812
+1130,Sorvino,881
+1131,Sorvino,460
+1132,Sorvino,1602
+1133,Sorvino,82
+1134,Sorvino,16
+1135,Sorvino,52
+1136,Sorvino,2262
+1137,Sorvino,922
+1138,Sorvino,80
+1139,Sorvino,76
+1140,Sorvino,614
+1141,Sorvino,755
+1142,Sorvino,15
+1143,Sorvino,45
+1144,Sorvino,115
+1145,Sorvino,1016
+1146,Sorvino,767
+1147,Sorvino,1158
+1148,Sorvino,1796
+1149,Sorvino,757
+1150,Sorvino,25
+1151,Sorvino,1309
+1152,Sorvino,31
+1153,Sorvino,177
+1154,Parent,1370
+1155,Parent,961
+1156,Parent,477
+1157,Parent,627
+1158,Parent,1310
+1159,Parent,232
+1160,Parent,2835
+1161,Parent,1312
+1162,Parent,598
+1163,Parent,1139
+1164,Parent,963
+1165,Parent,1062
+1166,Parent,594
+1167,Parent,896
+1168,Parent,1561
+1169,Parent,120
+1170,Parent,376
+1171,Parent,741
+1172,Parent,146
+1173,Parent,2268
+1174,Parent,1202
+1175,Parent,685
+1176,Parent,2143
+1177,Parent,983
+1178,Morgan,696
+1179,Morgan,1154
+1180,Morgan,2520
+1181,Morgan,359
+1182,Morgan,363
+1183,Morgan,771
+1184,Morgan,270
+1185,Morgan,312
+1186,Morgan,802
+1187,Morgan,932
+1188,Morgan,862
+1189,Morgan,769
+1190,Morgan,595
+1191,Morgan,987
+1192,Morgan,1051
+1193,Morgan,1170
+1194,Morgan,243
+1195,Morgan,224
+1196,Morgan,441
+1197,Morgan,924
+1198,Morgan,936
+1199,Morgan,340
+1200,Kivell,47
+1201,Kivell,155
+1202,Kivell,818
+1203,Kivell,40
+1204,Kivell,465
+1205,Kivell,1051
+1206,Kivell,251
+1207,Kivell,123
+1208,Kivell,1371
+1209,Kivell,1824
+1210,Kivell,1801
+1211,Kivell,1000
+1212,Kivell,1559
+1213,Kivell,575
+1214,Kivell,62
+1215,Kivell,286
+1216,Kivell,352
+1217,Kivell,1049
+1218,Kivell,1438
+1219,Kivell,249
+1220,Kivell,671
+1221,Kivell,1142
+1222,Kivell,1221
+1223,Kivell,888
+1224,Kivell,1059
+1225,Kivell,625
+1226,Kivell,550
+1227,Kivell,535
+1228,Kivell,91
+1229,Kivell,333
+1230,Kivell,256
+1231,Kivell,180
+1232,Kivell,735
+1233,Kivell,243
+1234,Kivell,406
+1235,Smith,1966
+1236,Smith,21
+1237,Smith,27
+1238,Smith,1169
+1239,Smith,16
+1240,Smith,624
+1241,Smith,2010
+1242,Smith,1651
+1243,Smith,1066
+1244,Smith,32
+1245,Smith,71
+1246,Smith,671
+1247,Smith,19
+1248,Smith,17
+1249,Smith,265
+1250,Smith,1330
+1251,Smith,397
+1252,Smith,145
+1253,Smith,25
+1254,Smith,916
+1255,Smith,669
+1256,Smith,842
+1257,Smith,690
+1258,Smith,1065
+1259,Smith,28
+1260,Smith,1040
+1261,Smith,729
+1262,Smith,1105
+1263,Smith,18
+1264,Smith,1476
+1265,Gill,704
+1266,Gill,775
+1267,Gill,598
+1268,Gill,676
+1269,Gill,534
+1270,Gill,467
+1271,Gill,127
+1272,Gill,570
+1273,Gill,1257
+1274,Gill,1360
+1275,Gill,340
+1276,Gill,836
+1277,Gill,993
+1278,Gill,362
+1279,Gill,840
+1280,Gill,78
+1281,Gill,60
+1282,Gill,334
+1283,Gill,838
+1284,Gill,1600
+1285,Gill,883
+1286,Gill,338
+1287,Gill,296
+1288,Gill,568
+1289,Gill,1620
+1290,Gill,184
+1291,Gill,1095
+1292,Gill,108
+1293,Gill,229
+1294,Gill,392
+1295,Gill,56
+1296,Gill,567
+1297,Gill,432
+1298,Gill,624
+1299,Howard,787
+1300,Howard,580
+1301,Howard,232
+1302,Howard,1536
+1303,Howard,1490
+1304,Howard,238
+1305,Howard,339
+1306,Howard,1421
+1307,Howard,290
+1308,Howard,526
+1309,Howard,1221
+1310,Howard,267
+1311,Howard,1344
+1312,Thompson,550
+1313,Thompson,833
+1314,Thompson,656
+1315,Thompson,256
+1316,Thompson,635
+1317,Thompson,772
+1318,Thompson,514
+1319,Thompson,441
+1320,Thompson,912
+1321,Thompson,674
+1322,Thompson,1480
+1323,Thompson,359
+1324,Thompson,831
+1325,Thompson,512
+1326,Thompson,1600`;
+const df = d3.csvParse(CSV, d3.autoType);                       // [{order_id, salesperson, revenue}, …]
+
+// ---------------------------------------------------------------------------------------------------------------
+// 2. Box-plot statistics per salesperson, computed from the dataframe (quartiles: linear interpolation = R type 7)
+// ---------------------------------------------------------------------------------------------------------------
+const ORDER = ["Andrews", "Jardine", "Jones", "Sorvino", "Parent", "Morgan", "Kivell", "Smith", "Gill", "Howard", "Thompson"];
+const COLOURS = ["#4680b9", "#d23a38", "#50ad41", "#de9148", "#9e73c1", "#cdcc4b", "#57ccd6", "#8b8b8b", "#b8d2eb", "#faafaa", "#afe5a0"];
+const colour = d3.scaleOrdinal(ORDER, COLOURS);
+
+const stats = d3.rollups(df, rows => {
+  const v = rows.map(d => d.revenue).sort(d3.ascending);
+  const q1 = d3.quantileSorted(v, 0.25), median = d3.quantileSorted(v, 0.5), q3 = d3.quantileSorted(v, 0.75), iqr = q3 - q1;
+  const inside = v.filter(x => x >= q1 - 1.5 * iqr && x <= q3 + 1.5 * iqr);
+  return { n: v.length, q1, median, q3, iqr, lo: d3.min(inside), hi: d3.max(inside), mean: d3.mean(v), sd: d3.deviation(v),
+           outliers: v.filter(x => x < q1 - 1.5 * iqr || x > q3 + 1.5 * iqr) };
+}, d => d.salesperson).map(([salesperson, s]) => ({ salesperson, ...s }))
+  .sort((a, b) => ORDER.indexOf(a.salesperson) - ORDER.indexOf(b.salesperson));
+
+// ---------------------------------------------------------------------------------------------------------------
+// 3. Chart (layout measured from the original Tableau view)
+// ---------------------------------------------------------------------------------------------------------------
+const W = 1136, H = 956, PLOT = { left: 74, right: 857, top: 27, bottom: 898 };
+const x = d3.scaleBand(ORDER, [PLOT.left, PLOT.right]).paddingInner(0).paddingOuter(0.02);
+const y = d3.scaleLinear([-148, 3212], [PLOT.bottom, PLOT.top]);
+const BW = 46, fmt = v => d3.format(",")(+v.toFixed(2)), label = v => String(+v.toFixed(2));
+const jitter = d => (((d.order_id * 2654435761) % 4294967296) / 4294967296 - 0.5) * BW * 0.8;   // deterministic, same in R
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+  .attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H]).attr("font-family", "Arial, Helvetica, sans-serif")
+  .attr("role", "img").attr("aria-label", "Box plots of revenue per sale for eleven salespeople, with each sale shown as a dot.");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+
+// frame + axes
+const frame = svg.append("g").attr("stroke", "#e3e3e3").attr("stroke-width", 1);
+frame.append("line").attr("x1", 0).attr("x2", W).attr("y1", PLOT.top + 0.5).attr("y2", PLOT.top + 0.5);
+frame.append("line").attr("x1", 0).attr("x2", PLOT.right).attr("y1", PLOT.bottom + 0.5).attr("y2", PLOT.bottom + 0.5);
+frame.append("line").attr("x1", PLOT.left + 0.5).attr("x2", PLOT.left + 0.5).attr("y1", PLOT.top).attr("y2", H);
+frame.append("line").attr("x1", PLOT.right + 0.5).attr("x2", PLOT.right + 0.5).attr("y1", PLOT.top).attr("y2", PLOT.bottom);
+svg.append("text").attr("x", 556).attr("y", 17).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 700).attr("fill", "#666").text("Revenue by Salesperson");
+d3.range(500, 3001, 500).forEach(v => svg.append("text").attr("x", 66).attr("y", y(v)).attr("dy", "0.35em").attr("text-anchor", "end")
+  .attr("font-size", 12).attr("fill", "#666").text(d3.format(",")(v)));
+svg.append("text").attr("transform", `translate(17,${(PLOT.top + PLOT.bottom) / 2}) rotate(-90)`).attr("text-anchor", "middle")
+  .attr("font-size", 14.5).attr("font-weight", 700).attr("fill", "#666").text("Revenue");
+ORDER.forEach(n => svg.append("text").attr("x", x(n) + x.bandwidth() / 2).attr("y", 916).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", "#555").text(n));
+svg.append("text").attr("x", (PLOT.left + PLOT.right) / 2).attr("y", 945).attr("text-anchor", "middle").attr("font-size", 14.5).attr("font-weight", 700).attr("fill", "#666").text("Salesperson");
+
+// boxes
+const g = svg.append("g");
+const box = g.selectAll("g.box").data(stats).join("g").attr("class", "box")
+  .attr("transform", d => `translate(${x(d.salesperson) + x.bandwidth() / 2},0)`);
+box.each(function (d) {
+  const s = d3.select(this), c = colour(d.salesperson), half = BW / 2;
+  s.append("line").attr("y1", y(d.hi)).attr("y2", y(d.q3)).attr("stroke", c).attr("stroke-width", 2);            // whiskers
+  s.append("line").attr("y1", y(d.q1)).attr("y2", y(d.lo)).attr("stroke", c).attr("stroke-width", 2);
+  [d.hi, d.lo].forEach(v => s.append("line").attr("x1", -7).attr("x2", 7).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", c).attr("stroke-width", 2));
+  s.append("rect").attr("x", -half).attr("width", BW).attr("y", y(d.q3)).attr("height", y(d.q1) - y(d.q3))           // IQR box
+    .attr("fill", c).attr("fill-opacity", 0.6).attr("stroke", c).attr("stroke-width", 1.6);
+  s.append("line").attr("x1", -half).attr("x2", half).attr("y1", y(d.median)).attr("y2", y(d.median)).attr("stroke", c).attr("stroke-width", 1.6);
+  // mean (dashed line) and mean ± 1 SD diamond
+  const dash = sel => sel.attr("fill", "none").attr("stroke", c).attr("stroke-width", 1.5).attr("stroke-dasharray", "3,2");
+  s.append("line").attr("x1", -half).attr("x2", half).attr("y1", y(d.mean)).attr("y2", y(d.mean)).call(dash);
+  s.append("path").attr("d", `M0,${y(d.mean + d.sd)} L${half},${y(d.mean)} L0,${y(d.mean - d.sd)} L${-half},${y(d.mean)} Z`).call(dash);
+  // labels
+  const t = (v, yy, size = 12) => s.append("text").attr("y", yy).attr("text-anchor", "middle").attr("font-size", size).attr("fill", "#444")
+    .attr("stroke", "#fff").attr("stroke-width", 0).text(label(v));
+  const sz = v => label(v).length > 5 ? 9 : 12;
+  t(d.hi, y(d.hi) - 5); t(d.lo, y(d.lo) + 15);
+  t(d.q3, y(d.q3) + 13, sz(d.q3)); t(d.median, y(d.median) + 14, sz(d.median)); t(d.q1, y(d.q1) - 4, sz(d.q1));
+});
+
+// dots (one per row of the dataframe)
+const dots = g.selectAll("circle.dot").data(df).join("circle").attr("class", "dot")
+  .attr("cx", d => x(d.salesperson) + x.bandwidth() / 2 + jitter(d)).attr("cy", d => y(d.revenue)).attr("r", 3.2)
+  .attr("fill", d => colour(d.salesperson)).attr("fill-opacity", 0.9);
+
+// legend
+const lg = svg.append("g").attr("transform", "translate(1025,396)");
+ORDER.forEach((n, i) => {
+  const r = lg.append("g").attr("transform", `translate(0,${i * 18.4})`);
+  r.append("rect").attr("width", 12).attr("height", 12).attr("fill", colour(n)).attr("fill-opacity", 0.6).attr("stroke", colour(n)).attr("stroke-width", 1.2);
+  r.append("text").attr("x", 25).attr("y", 6).attr("dy", "0.35em").attr("font-size", 10).attr("fill", "#555").text(n);
+});
+
+// ---- interaction (not exported) ----
+const tip = d3.select("#tip");
+const place = ev => { const [mx, my] = d3.pointer(ev, document.querySelector(".wrap")), tw = tip.node().offsetWidth;
+  tip.style("opacity", 1).style("left", (mx + 16 + tw > W ? mx - tw - 16 : mx + 16) + "px").style("top", (my + 14) + "px"); };
+box.on("mousemove", function (ev, d) {
+    box.attr("opacity", o => o === d ? 1 : 0.25); dots.attr("opacity", o => o.salesperson === d.salesperson ? 1 : 0.15);
+    const row = (k, v, dim) => `<tr class="${dim ? "dim" : ""}"><td>${k}</td><td class="v">${v}</td></tr>`;
+    tip.html(`<h4><span class="sw" style="background:${colour(d.salesperson)}"></span>${d.salesperson}<small>${d.n} sales</small></h4><table>
+      ${row("Upper whisker", fmt(d.hi))}${row("Q3", fmt(d.q3))}${row("Median", fmt(d.median))}${row("Q1", fmt(d.q1))}${row("Lower whisker", fmt(d.lo))}
+      <tr class="sep dim"><td>Mean ± SD</td><td class="v">${fmt(Math.round(d.mean))} ± ${fmt(Math.round(d.sd))}</td></tr>
+      ${row("Outliers", d.outliers.length ? d.outliers.map(fmt).join(", ") : "none", true)}</table>`);
+    place(ev);
+  })
+  .on("mouseleave", () => { box.attr("opacity", 1); dots.attr("opacity", 1); tip.style("opacity", 0); });
+dots.on("mousemove", function (ev, d) {
+    d3.select(this).attr("r", 5).attr("stroke", "#333").attr("stroke-width", 1);
+    tip.html(`<h4>Order ${d.order_id}<small>${d.salesperson}</small></h4><table>
+      <tr><td><span class="sw" style="background:${colour(d.salesperson)}"></span>Revenue</td><td class="v">${fmt(d.revenue)}</td></tr></table>`);
+    place(ev);
+  })
+  .on("mouseleave", function () { d3.select(this).attr("r", 3.2).attr("stroke", null); tip.style("opacity", 0); });
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true);
+  n.querySelectorAll("[opacity]").forEach(e => e.removeAttribute("opacity"));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "revenue-by-salesperson.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

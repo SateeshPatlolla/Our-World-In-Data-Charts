@@ -96,7 +96,7 @@ p <- ggplot() +
   theme_void() +
   theme(plot.background = element_rect(fill = "white", colour = NA), plot.margin = margin(0, 0, 0, 0))
 
-out <- "diarrheal-deaths-by-pathogen_ggplot.svg"
+out <- "plots/diarrheal-deaths-by-pathogen_ggplot.svg"
 svglite(out, width = W / 72, height = H / 72); print(p); invisible(dev.off())
 svg <- readLines(out, warn = FALSE)
 writeLines(sub("width='[0-9.]+pt' height='[0-9.]+pt'", sprintf("width='%d' height='%d'", W, H), svg), out)   # pt -> px page size

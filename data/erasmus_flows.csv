@@ -1,0 +1,257 @@
+"origin","origin_order","destination","destination_order","participants"
+"United Kingdom",1,"France",1,131
+"United Kingdom",1,"Belgium",2,63
+"United Kingdom",1,"Spain",3,67
+"United Kingdom",1,"Germany",4,91
+"United Kingdom",1,"Italy",5,33
+"United Kingdom",1,"Netherlands",6,49
+"United Kingdom",1,"Luxembourg",7,21
+"United Kingdom",1,"Austria",8,8
+"United Kingdom",1,"Estonia",9,20
+"United Kingdom",1,"Greece",10,21
+"United Kingdom",1,"Czechia",11,31
+"United Kingdom",1,"United Kingdom",12,0
+"United Kingdom",1,"Lithuania",13,40
+"United Kingdom",1,"Denmark",14,6
+"United Kingdom",1,"Romania",15,1
+"United Kingdom",1,"Other",16,179
+"Netherlands",2,"France",1,109
+"Netherlands",2,"Belgium",2,97
+"Netherlands",2,"Spain",3,62
+"Netherlands",2,"Germany",4,84
+"Netherlands",2,"Italy",5,0
+"Netherlands",2,"Netherlands",6,0
+"Netherlands",2,"Luxembourg",7,29
+"Netherlands",2,"Austria",8,5
+"Netherlands",2,"Estonia",9,8
+"Netherlands",2,"Greece",10,16
+"Netherlands",2,"Czechia",11,19
+"Netherlands",2,"United Kingdom",12,31
+"Netherlands",2,"Lithuania",13,9
+"Netherlands",2,"Denmark",14,25
+"Netherlands",2,"Romania",15,0
+"Netherlands",2,"Other",16,140
+"Belgium",3,"France",1,200
+"Belgium",3,"Belgium",2,0
+"Belgium",3,"Spain",3,37
+"Belgium",3,"Germany",4,68
+"Belgium",3,"Italy",5,11
+"Belgium",3,"Netherlands",6,96
+"Belgium",3,"Luxembourg",7,66
+"Belgium",3,"Austria",8,18
+"Belgium",3,"Estonia",9,30
+"Belgium",3,"Greece",10,13
+"Belgium",3,"Czechia",11,14
+"Belgium",3,"United Kingdom",12,6
+"Belgium",3,"Lithuania",13,2
+"Belgium",3,"Denmark",14,19
+"Belgium",3,"Romania",15,9
+"Belgium",3,"Other",16,111
+"Germany",4,"France",1,306
+"Germany",4,"Belgium",2,235
+"Germany",4,"Spain",3,75
+"Germany",4,"Germany",4,0
+"Germany",4,"Italy",5,51
+"Germany",4,"Netherlands",6,86
+"Germany",4,"Luxembourg",7,24
+"Germany",4,"Austria",8,50
+"Germany",4,"Estonia",9,81
+"Germany",4,"Greece",10,35
+"Germany",4,"Czechia",11,33
+"Germany",4,"United Kingdom",12,58
+"Germany",4,"Lithuania",13,23
+"Germany",4,"Denmark",14,36
+"Germany",4,"Romania",15,13
+"Germany",4,"Other",16,212
+"Sweden",5,"France",1,52
+"Sweden",5,"Belgium",2,20
+"Sweden",5,"Spain",3,25
+"Sweden",5,"Germany",4,41
+"Sweden",5,"Italy",5,20
+"Sweden",5,"Netherlands",6,37
+"Sweden",5,"Luxembourg",7,25
+"Sweden",5,"Austria",8,8
+"Sweden",5,"Estonia",9,16
+"Sweden",5,"Greece",10,1
+"Sweden",5,"Czechia",11,12
+"Sweden",5,"United Kingdom",12,15
+"Sweden",5,"Lithuania",13,52
+"Sweden",5,"Denmark",14,66
+"Sweden",5,"Romania",15,12
+"Sweden",5,"Other",16,93
+"Poland",6,"France",1,125
+"Poland",6,"Belgium",2,87
+"Poland",6,"Spain",3,89
+"Poland",6,"Germany",4,65
+"Poland",6,"Italy",5,48
+"Poland",6,"Netherlands",6,45
+"Poland",6,"Luxembourg",7,33
+"Poland",6,"Austria",8,32
+"Poland",6,"Estonia",9,26
+"Poland",6,"Greece",10,23
+"Poland",6,"Czechia",11,55
+"Poland",6,"United Kingdom",12,8
+"Poland",6,"Lithuania",13,31
+"Poland",6,"Denmark",14,41
+"Poland",6,"Romania",15,10
+"Poland",6,"Other",16,122
+"Czechia",7,"France",1,90
+"Czechia",7,"Belgium",2,31
+"Czechia",7,"Spain",3,42
+"Czechia",7,"Germany",4,19
+"Czechia",7,"Italy",5,0
+"Czechia",7,"Netherlands",6,15
+"Czechia",7,"Luxembourg",7,11
+"Czechia",7,"Austria",8,42
+"Czechia",7,"Estonia",9,13
+"Czechia",7,"Greece",10,4
+"Czechia",7,"Czechia",11,0
+"Czechia",7,"United Kingdom",12,21
+"Czechia",7,"Lithuania",13,2
+"Czechia",7,"Denmark",14,7
+"Czechia",7,"Romania",15,31
+"Czechia",7,"Other",16,203
+"Austria",8,"France",1,71
+"Austria",8,"Belgium",2,98
+"Austria",8,"Spain",3,18
+"Austria",8,"Germany",4,92
+"Austria",8,"Italy",5,5
+"Austria",8,"Netherlands",6,37
+"Austria",8,"Luxembourg",7,26
+"Austria",8,"Austria",8,0
+"Austria",8,"Estonia",9,21
+"Austria",8,"Greece",10,19
+"Austria",8,"Czechia",11,43
+"Austria",8,"United Kingdom",12,10
+"Austria",8,"Lithuania",13,2
+"Austria",8,"Denmark",14,6
+"Austria",8,"Romania",15,12
+"Austria",8,"Other",16,108
+"Hungary",9,"France",1,79
+"Hungary",9,"Belgium",2,19
+"Hungary",9,"Spain",3,27
+"Hungary",9,"Germany",4,36
+"Hungary",9,"Italy",5,83
+"Hungary",9,"Netherlands",6,13
+"Hungary",9,"Luxembourg",7,12
+"Hungary",9,"Austria",8,63
+"Hungary",9,"Estonia",9,6
+"Hungary",9,"Greece",10,6
+"Hungary",9,"Czechia",11,8
+"Hungary",9,"United Kingdom",12,0
+"Hungary",9,"Lithuania",13,0
+"Hungary",9,"Denmark",14,6
+"Hungary",9,"Romania",15,54
+"Hungary",9,"Other",16,61
+"Romania",10,"France",1,113
+"Romania",10,"Belgium",2,55
+"Romania",10,"Spain",3,87
+"Romania",10,"Germany",4,28
+"Romania",10,"Italy",5,67
+"Romania",10,"Netherlands",6,28
+"Romania",10,"Luxembourg",7,22
+"Romania",10,"Austria",8,48
+"Romania",10,"Estonia",9,22
+"Romania",10,"Greece",10,29
+"Romania",10,"Czechia",11,16
+"Romania",10,"United Kingdom",12,23
+"Romania",10,"Lithuania",13,38
+"Romania",10,"Denmark",14,12
+"Romania",10,"Romania",15,0
+"Romania",10,"Other",16,157
+"Bulgaria",11,"France",1,90
+"Bulgaria",11,"Belgium",2,13
+"Bulgaria",11,"Spain",3,28
+"Bulgaria",11,"Germany",4,16
+"Bulgaria",11,"Italy",5,62
+"Bulgaria",11,"Netherlands",6,13
+"Bulgaria",11,"Luxembourg",7,5
+"Bulgaria",11,"Austria",8,37
+"Bulgaria",11,"Estonia",9,16
+"Bulgaria",11,"Greece",10,30
+"Bulgaria",11,"Czechia",11,13
+"Bulgaria",11,"United Kingdom",12,30
+"Bulgaria",11,"Lithuania",13,14
+"Bulgaria",11,"Denmark",14,3
+"Bulgaria",11,"Romania",15,20
+"Bulgaria",11,"Other",16,136
+"Turkey",12,"France",1,88
+"Turkey",12,"Belgium",2,21
+"Turkey",12,"Spain",3,39
+"Turkey",12,"Germany",4,61
+"Turkey",12,"Italy",5,19
+"Turkey",12,"Netherlands",6,19
+"Turkey",12,"Luxembourg",7,25
+"Turkey",12,"Austria",8,25
+"Turkey",12,"Estonia",9,18
+"Turkey",12,"Greece",10,30
+"Turkey",12,"Czechia",11,18
+"Turkey",12,"United Kingdom",12,17
+"Turkey",12,"Lithuania",13,36
+"Turkey",12,"Denmark",14,6
+"Turkey",12,"Romania",15,41
+"Turkey",12,"Other",16,90
+"Greece",13,"France",1,59
+"Greece",13,"Belgium",2,24
+"Greece",13,"Spain",3,43
+"Greece",13,"Germany",4,35
+"Greece",13,"Italy",5,84
+"Greece",13,"Netherlands",6,19
+"Greece",13,"Luxembourg",7,22
+"Greece",13,"Austria",8,14
+"Greece",13,"Estonia",9,14
+"Greece",13,"Greece",10,0
+"Greece",13,"Czechia",11,10
+"Greece",13,"United Kingdom",12,19
+"Greece",13,"Lithuania",13,2
+"Greece",13,"Denmark",14,17
+"Greece",13,"Romania",15,5
+"Greece",13,"Other",16,116
+"Italy",14,"France",1,268
+"Italy",14,"Belgium",2,110
+"Italy",14,"Spain",3,170
+"Italy",14,"Germany",4,55
+"Italy",14,"Italy",5,0
+"Italy",14,"Netherlands",6,18
+"Italy",14,"Luxembourg",7,34
+"Italy",14,"Austria",8,34
+"Italy",14,"Estonia",9,31
+"Italy",14,"Greece",10,57
+"Italy",14,"Czechia",11,17
+"Italy",14,"United Kingdom",12,23
+"Italy",14,"Lithuania",13,23
+"Italy",14,"Denmark",14,16
+"Italy",14,"Romania",15,21
+"Italy",14,"Other",16,221
+"Spain",15,"France",1,152
+"Spain",15,"Belgium",2,92
+"Spain",15,"Spain",3,0
+"Spain",15,"Germany",4,53
+"Spain",15,"Italy",5,123
+"Spain",15,"Netherlands",6,34
+"Spain",15,"Luxembourg",7,23
+"Spain",15,"Austria",8,22
+"Spain",15,"Estonia",9,6
+"Spain",15,"Greece",10,36
+"Spain",15,"Czechia",11,18
+"Spain",15,"United Kingdom",12,31
+"Spain",15,"Lithuania",13,16
+"Spain",15,"Denmark",14,0
+"Spain",15,"Romania",15,7
+"Spain",15,"Other",16,228
+"France",16,"France",1,0
+"France",16,"Belgium",2,190
+"France",16,"Spain",3,67
+"France",16,"Germany",4,56
+"France",16,"Italy",5,59
+"France",16,"Netherlands",6,29
+"France",16,"Luxembourg",7,58
+"France",16,"Austria",8,8
+"France",16,"Estonia",9,17
+"France",16,"Greece",10,14
+"France",16,"Czechia",11,14
+"France",16,"United Kingdom",12,21
+"France",16,"Lithuania",13,9
+"France",16,"Denmark",14,18
+"France",16,"Romania",15,30
+"France",16,"Other",16,103
