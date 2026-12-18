@@ -1,0 +1,618 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='1500' height='1050' viewBox='0 0 1500.00 1050.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwxNTAwLjAwfDAuMDB8MTA1MC4wMA=='>
+    <rect x='0.00' y='0.00' width='1500.00' height='1050.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwxNTAwLjAwfDAuMDB8MTA1MC4wMA==)'>
+<rect x='0.00' y='0.00' width='1500.00' height='1050.00' style='stroke-width: 0.00; stroke: none; fill: #FFFFFF;' />
+<line x1='99.00' y1='823.66' x2='1487.00' y2='823.66' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='722.81' x2='1487.00' y2='722.81' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='621.97' x2='1487.00' y2='621.97' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='521.12' x2='1487.00' y2='521.12' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='420.28' x2='1487.00' y2='420.28' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='319.44' x2='1487.00' y2='319.44' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='218.59' x2='1487.00' y2='218.59' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.00' y1='117.75' x2='1487.00' y2='117.75' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='172.00' y1='117.75' x2='172.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='245.00' y1='117.75' x2='245.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='318.00' y1='117.75' x2='318.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='391.00' y1='117.75' x2='391.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='464.00' y1='117.75' x2='464.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='537.00' y1='117.75' x2='537.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='610.00' y1='117.75' x2='610.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='683.00' y1='117.75' x2='683.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='756.00' y1='117.75' x2='756.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='829.00' y1='117.75' x2='829.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='902.00' y1='117.75' x2='902.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='975.00' y1='117.75' x2='975.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1048.00' y1='117.75' x2='1048.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1121.00' y1='117.75' x2='1121.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1194.00' y1='117.75' x2='1194.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1267.00' y1='117.75' x2='1267.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1340.00' y1='117.75' x2='1340.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1413.00' y1='117.75' x2='1413.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='1486.00' y1='117.75' x2='1486.00' y2='924.50' style='stroke-width: 1.00; stroke: #DDDDDD; stroke-dasharray: 5.33,4.00; stroke-linecap: butt;' />
+<line x1='99.50' y1='117.75' x2='99.50' y2='924.50' style='stroke-width: 1.00; stroke: #CCCCCC; stroke-linecap: butt;' />
+<line x1='99.00' y1='924.50' x2='1487.00' y2='924.50' style='stroke-width: 1.00; stroke: #555555; stroke-linecap: butt;' />
+<text x='95.00' y='932.03' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='30.34px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='95.00' y='831.19' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>10%</text>
+<text x='95.00' y='730.35' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='95.00' y='629.50' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>30%</text>
+<text x='95.00' y='528.66' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>40%</text>
+<text x='95.00' y='427.82' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>50%</text>
+<text x='95.00' y='326.97' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>60%</text>
+<text x='95.00' y='226.13' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>70%</text>
+<text x='95.00' y='125.28' text-anchor='end' style='font-size: 21.00px;fill: #8A8A8A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>80%</text>
+<text x='105.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='19.25px' lengthAdjust='spacingAndGlyphs'>$0</text>
+<text x='247.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='62.56px' lengthAdjust='spacingAndGlyphs'>$10,000</text>
+<text x='393.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 20,000</text>
+<text x='539.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 30,000</text>
+<text x='685.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 40,000</text>
+<text x='831.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 50,000</text>
+<text x='977.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 60,000</text>
+<text x='1123.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 70,000</text>
+<text x='1269.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 80,000</text>
+<text x='1415.00' y='946.00' text-anchor='middle' style='font-size: 17.30px;fill: #8A8A8A; font-family: "Helvetica";' textLength='67.38px' lengthAdjust='spacingAndGlyphs'>$ 90,000</text>
+<text transform='translate(41.00,488.00) rotate(-90)' text-anchor='middle' style='font-size: 19.50px;fill: #555555; font-family: "Helvetica";' textLength='478.03px' lengthAdjust='spacingAndGlyphs'>Share reporting to be dissatisfied with standard of living</text>
+<text x='837.00' y='968.00' text-anchor='middle' style='font-size: 21.50px;fill: #444444; font-family: "Helvetica";' textLength='146.58px' lengthAdjust='spacingAndGlyphs'>GDP per capita</text>
+<text x='837.00' y='989.50' text-anchor='middle' style='font-size: 17.30px;fill: #444444; font-family: "Helvetica";' textLength='292.14px' lengthAdjust='spacingAndGlyphs'>(PPP-adjusted in 2011 international-$)</text>
+<text x='214.95' y='362.27' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='41.33px' lengthAdjust='spacingAndGlyphs'>Albania</text>
+<text x='279.97' y='669.42' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='38.56px' lengthAdjust='spacingAndGlyphs'>Algeria</text>
+<text x='348.91' y='578.65' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='53.03px' lengthAdjust='spacingAndGlyphs'>Argentina</text>
+<text x='189.96' y='296.09' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.14px' lengthAdjust='spacingAndGlyphs'>Armenia</text>
+<text x='689.75' y='803.20' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='48.20px' lengthAdjust='spacingAndGlyphs'>Australia</text>
+<text x='754.21' y='797.52' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='38.56px' lengthAdjust='spacingAndGlyphs'>Austria</text>
+<text x='312.02' y='538.13' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='58.55px' lengthAdjust='spacingAndGlyphs'>Azerbaijan</text>
+<text x='746.55' y='738.98' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='42.70px' lengthAdjust='spacingAndGlyphs'>Bahrain</text>
+<text x='104.08' y='758.18' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='65.45px' lengthAdjust='spacingAndGlyphs'>Bangladesh</text>
+<text x='321.00' y='447.56' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>Belarus</text>
+<text x='670.72' y='779.35' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='44.77px' lengthAdjust='spacingAndGlyphs'>Belgium</text>
+<text x='127.21' y='224.09' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='31.69px' lengthAdjust='spacingAndGlyphs'>Benin</text>
+<text x='167.65' y='716.44' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='36.50px' lengthAdjust='spacingAndGlyphs'>Bolivia</text>
+<text x='288.01' y='174.28' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='54.42px' lengthAdjust='spacingAndGlyphs'>Botswana</text>
+<text x='318.48' y='604.80' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='30.98px' lengthAdjust='spacingAndGlyphs'>Brazil</text>
+<text x='323.96' y='496.98' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='45.45px' lengthAdjust='spacingAndGlyphs'>Bulgaria</text>
+<text x='129.78' y='312.54' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='73.00px' lengthAdjust='spacingAndGlyphs'>Burkina Faso</text>
+<text x='119.24' y='733.60' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='56.48px' lengthAdjust='spacingAndGlyphs'>Cambodia</text>
+<text x='127.08' y='448.26' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='57.86px' lengthAdjust='spacingAndGlyphs'>Cameroon</text>
+<text x='741.76' y='780.03' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='43.41px' lengthAdjust='spacingAndGlyphs'>Canada</text>
+<text x='97.54' y='189.45' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='132.92px' lengthAdjust='spacingAndGlyphs'>Central African Republic</text>
+<text x='100.28' y='340.51' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='29.62px' lengthAdjust='spacingAndGlyphs'>Chad</text>
+<text x='412.18' y='654.30' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='28.23px' lengthAdjust='spacingAndGlyphs'>Chile</text>
+<text x='282.18' y='704.35' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='32.38px' lengthAdjust='spacingAndGlyphs'>China</text>
+<text x='168.55' y='396.94' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='36.52px' lengthAdjust='spacingAndGlyphs'>Congo</text>
+<text x='320.74' y='724.80' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='60.61px' lengthAdjust='spacingAndGlyphs'>Costa Rica</text>
+<text x='379.98' y='529.03' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.94px' lengthAdjust='spacingAndGlyphs'>Croatia</text>
+<text x='526.56' y='678.50' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.27px' lengthAdjust='spacingAndGlyphs'>Cyprus</text>
+<text x='500.49' y='728.92' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='86.80px' lengthAdjust='spacingAndGlyphs'>Czech Republic</text>
+<text x='716.69' y='880.99' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.28px' lengthAdjust='spacingAndGlyphs'>Denmark</text>
+<text x='244.80' y='675.30' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='31.69px' lengthAdjust='spacingAndGlyphs'>Egypt</text>
+<text x='475.93' y='477.81' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='41.33px' lengthAdjust='spacingAndGlyphs'>Estonia</text>
+<text x='675.32' y='729.90' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='40.62px' lengthAdjust='spacingAndGlyphs'>Finland</text>
+<text x='631.93' y='709.55' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='38.56px' lengthAdjust='spacingAndGlyphs'>France</text>
+<text x='356.97' y='407.62' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.20px' lengthAdjust='spacingAndGlyphs'>Gabon</text>
+<text x='233.49' y='190.05' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='44.08px' lengthAdjust='spacingAndGlyphs'>Georgia</text>
+<text x='713.89' y='813.00' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.97px' lengthAdjust='spacingAndGlyphs'>Germany</text>
+<text x='164.82' y='332.71' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.20px' lengthAdjust='spacingAndGlyphs'>Ghana</text>
+<text x='429.51' y='386.66' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='40.64px' lengthAdjust='spacingAndGlyphs'>Greece</text>
+<text x='203.70' y='707.35' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='60.61px' lengthAdjust='spacingAndGlyphs'>Guatemala</text>
+<text x='121.24' y='250.72' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.95px' lengthAdjust='spacingAndGlyphs'>Guinea</text>
+<text x='93.61' y='138.93' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='24.78px' lengthAdjust='spacingAndGlyphs'>Haiti</text>
+<text x='120.29' y='629.76' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='53.73px' lengthAdjust='spacingAndGlyphs'>Honduras</text>
+<text x='849.81' y='750.10' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='62.00px' lengthAdjust='spacingAndGlyphs'>Hong Kong</text>
+<text x='437.61' y='538.92' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.84px' lengthAdjust='spacingAndGlyphs'>Hungary</text>
+<text x='694.93' y='790.73' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.95px' lengthAdjust='spacingAndGlyphs'>Iceland</text>
+<text x='185.40' y='645.14' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='26.86px' lengthAdjust='spacingAndGlyphs'>India</text>
+<text x='226.89' y='635.13' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='53.73px' lengthAdjust='spacingAndGlyphs'>Indonesia</text>
+<text x='287.56' y='613.46' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='21.34px' lengthAdjust='spacingAndGlyphs'>Iraq</text>
+<text x='975.91' y='741.00' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.88px' lengthAdjust='spacingAndGlyphs'>Ireland</text>
+<text x='549.96' y='648.24' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='30.30px' lengthAdjust='spacingAndGlyphs'>Israel</text>
+<text x='604.96' y='586.71' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='22.72px' lengthAdjust='spacingAndGlyphs'>Italy</text>
+<text x='635.26' y='669.42' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='33.77px' lengthAdjust='spacingAndGlyphs'>Japan</text>
+<text x='229.27' y='597.82' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.89px' lengthAdjust='spacingAndGlyphs'>Jordan</text>
+<text x='413.81' y='685.58' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='64.77px' lengthAdjust='spacingAndGlyphs'>Kazakhstan</text>
+<text x='212.91' y='568.58' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='41.34px' lengthAdjust='spacingAndGlyphs'>Kosovo</text>
+<text x='1102.75' y='830.37' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.19px' lengthAdjust='spacingAndGlyphs'>Kuwait</text>
+<text x='419.32' y='529.03' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='33.06px' lengthAdjust='spacingAndGlyphs'>Latvia</text>
+<text x='267.02' y='507.86' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='48.23px' lengthAdjust='spacingAndGlyphs'>Lebanon</text>
+<text x='99.55' y='300.68' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.19px' lengthAdjust='spacingAndGlyphs'>Liberia</text>
+<text x='463.90' y='397.14' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.28px' lengthAdjust='spacingAndGlyphs'>Lithuania</text>
+<text x='1417.97' y='843.45' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='68.89px' lengthAdjust='spacingAndGlyphs'>Luxembourg</text>
+<text x='254.91' y='477.81' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='60.62px' lengthAdjust='spacingAndGlyphs'>Macedonia</text>
+<text x='132.00' y='134.63' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='68.20px' lengthAdjust='spacingAndGlyphs'>Madagascar</text>
+<text x='560.91' y='780.15' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='30.30px' lengthAdjust='spacingAndGlyphs'>Malta</text>
+<text x='346.97' y='648.24' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.27px' lengthAdjust='spacingAndGlyphs'>Mauritius</text>
+<text x='322.55' y='665.02' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.27px' lengthAdjust='spacingAndGlyphs'>Mexico</text>
+<text x='143.97' y='487.70' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.84px' lengthAdjust='spacingAndGlyphs'>Moldova</text>
+<text x='274.95' y='567.34' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.28px' lengthAdjust='spacingAndGlyphs'>Mongolia</text>
+<text x='287.00' y='416.10' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='66.12px' lengthAdjust='spacingAndGlyphs'>Montenegro</text>
+<text x='182.75' y='755.48' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='47.53px' lengthAdjust='spacingAndGlyphs'>Morocco</text>
+<text x='116.93' y='669.42' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='32.38px' lengthAdjust='spacingAndGlyphs'>Nepal</text>
+<text x='784.51' y='816.45' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='66.81px' lengthAdjust='spacingAndGlyphs'>Netherlands</text>
+<text x='575.95' y='810.40' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='73.00px' lengthAdjust='spacingAndGlyphs'>New Zealand</text>
+<text x='148.01' y='654.33' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='56.48px' lengthAdjust='spacingAndGlyphs'>Nicaragua</text>
+<text x='97.50' y='453.44' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='29.61px' lengthAdjust='spacingAndGlyphs'>Niger</text>
+<text x='160.76' y='427.39' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.25px' lengthAdjust='spacingAndGlyphs'>Nigeria</text>
+<text x='1005.71' y='880.99' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='42.02px' lengthAdjust='spacingAndGlyphs'>Norway</text>
+<text x='145.78' y='614.60' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='47.53px' lengthAdjust='spacingAndGlyphs'>Pakistan</text>
+<text x='141.77' y='528.23' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.97px' lengthAdjust='spacingAndGlyphs'>Palestine</text>
+<text x='412.70' y='724.00' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.16px' lengthAdjust='spacingAndGlyphs'>Panama</text>
+<text x='228.71' y='745.70' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='53.05px' lengthAdjust='spacingAndGlyphs'>Paraguay</text>
+<text x='247.50' y='695.18' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='26.17px' lengthAdjust='spacingAndGlyphs'>Peru</text>
+<text x='450.02' y='653.50' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='38.58px' lengthAdjust='spacingAndGlyphs'>Poland</text>
+<text x='461.95' y='568.58' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.14px' lengthAdjust='spacingAndGlyphs'>Portugal</text>
+<text x='373.92' y='477.81' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='49.59px' lengthAdjust='spacingAndGlyphs'>Romania</text>
+<text x='429.79' y='427.39' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.89px' lengthAdjust='spacingAndGlyphs'>Russia</text>
+<text x='118.21' y='282.51' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='45.47px' lengthAdjust='spacingAndGlyphs'>Rwanda</text>
+<text x='797.60' y='860.83' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='70.27px' lengthAdjust='spacingAndGlyphs'>Saudi Arabia</text>
+<text x='300.54' y='362.27' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='35.81px' lengthAdjust='spacingAndGlyphs'>Serbia</text>
+<text x='1240.27' y='840.65' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='56.48px' lengthAdjust='spacingAndGlyphs'>Singapore</text>
+<text x='487.54' y='597.82' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.84px' lengthAdjust='spacingAndGlyphs'>Slovakia</text>
+<text x='499.51' y='648.24' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='47.53px' lengthAdjust='spacingAndGlyphs'>Slovenia</text>
+<text x='244.55' y='326.34' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='66.81px' lengthAdjust='spacingAndGlyphs'>South Africa</text>
+<text x='566.60' y='629.08' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='68.88px' lengthAdjust='spacingAndGlyphs'>South Korea</text>
+<text x='100.32' y='150.41' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='71.64px' lengthAdjust='spacingAndGlyphs'>South Sudan</text>
+<text x='555.53' y='709.55' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='31.69px' lengthAdjust='spacingAndGlyphs'>Spain</text>
+<text x='712.92' y='846.83' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='44.78px' lengthAdjust='spacingAndGlyphs'>Sweden</text>
+<text x='889.55' y='871.10' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='64.05px' lengthAdjust='spacingAndGlyphs'>Switzerland</text>
+<text x='109.89' y='707.55' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='50.95px' lengthAdjust='spacingAndGlyphs'>Tajikistan</text>
+<text x='304.62' y='686.18' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='47.52px' lengthAdjust='spacingAndGlyphs'>Thailand</text>
+<text x='85.89' y='236.55' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='26.86px' lengthAdjust='spacingAndGlyphs'>Togo</text>
+<text x='224.75' y='507.86' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='39.48px' lengthAdjust='spacingAndGlyphs'>Tunisia</text>
+<text x='362.88' y='659.13' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='37.42px' lengthAdjust='spacingAndGlyphs'>Turkey</text>
+<text x='294.54' y='817.15' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='74.61px' lengthAdjust='spacingAndGlyphs'>Turkmenistan</text>
+<text x='97.60' y='428.78' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='43.41px' lengthAdjust='spacingAndGlyphs'>Uganda</text>
+<text x='185.97' y='225.70' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='42.70px' lengthAdjust='spacingAndGlyphs'>Ukraine</text>
+<text x='1063.78' y='856.33' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='117.08px' lengthAdjust='spacingAndGlyphs'>United Arab Emirates</text>
+<text x='617.01' y='766.26' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='88.16px' lengthAdjust='spacingAndGlyphs'>United Kingdom</text>
+<text x='829.69' y='709.55' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='74.38px' lengthAdjust='spacingAndGlyphs'>United States</text>
+<text x='364.89' y='619.00' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='46.84px' lengthAdjust='spacingAndGlyphs'>Uruguay</text>
+<text x='147.58' y='694.68' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='45.23px' lengthAdjust='spacingAndGlyphs'>Vietnam</text>
+<text x='100.20' y='380.66' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='38.12px' lengthAdjust='spacingAndGlyphs'>Yemen</text>
+<text x='136.81' y='383.96' style='font-size: 12.40px;fill: #3A3A3A; font-family: "Helvetica";' textLength='41.31px' lengthAdjust='spacingAndGlyphs'>Zambia</text>
+<line x1='259.75' y1='354.17' x2='259.75' y2='363.37' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='255.75' y1='356.47' x2='263.75' y2='361.07' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='255.75' y1='361.07' x2='263.75' y2='356.47' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='300.77' y1='647.62' x2='300.77' y2='656.82' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='296.77' y1='649.92' x2='304.77' y2='654.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='296.77' y1='654.52' x2='304.77' y2='649.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='377.71' y1='555.85' x2='377.71' y2='565.05' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='373.71' y1='558.15' x2='381.71' y2='562.75' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='373.71' y1='562.75' x2='381.71' y2='558.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='213.76' y1='273.49' x2='213.76' y2='282.69' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='209.76' y1='275.79' x2='217.76' y2='280.39' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='209.76' y1='280.39' x2='217.76' y2='275.79' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='737.75' y1='788.80' x2='737.75' y2='798.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='733.75' y1='791.10' x2='741.75' y2='795.70' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='733.75' y1='795.70' x2='741.75' y2='791.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='735.71' y1='778.72' x2='735.71' y2='787.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='731.71' y1='781.02' x2='739.71' y2='785.62' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='731.71' y1='785.62' x2='739.71' y2='781.02' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='342.82' y1='516.52' x2='342.82' y2='525.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='338.82' y1='518.83' x2='346.82' y2='523.42' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='338.82' y1='523.42' x2='346.82' y2='518.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='737.75' y1='738.38' x2='737.75' y2='747.58' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='733.75' y1='740.68' x2='741.75' y2='745.28' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='733.75' y1='745.28' x2='741.75' y2='740.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='145.28' y1='738.38' x2='145.28' y2='747.58' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='141.28' y1='740.68' x2='149.28' y2='745.28' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='141.28' y1='745.28' x2='149.28' y2='740.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='341.80' y1='424.76' x2='341.80' y2='433.96' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='337.80' y1='427.06' x2='345.80' y2='431.66' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='337.80' y1='431.66' x2='345.80' y2='427.06' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='709.72' y1='758.55' x2='709.72' y2='767.75' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='705.72' y1='760.85' x2='713.72' y2='765.45' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='705.72' y1='765.45' x2='713.72' y2='760.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.71' y1='212.99' x2='118.71' y2='222.19' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='114.71' y1='215.29' x2='122.71' y2='219.89' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='114.71' y1='219.89' x2='122.71' y2='215.29' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='193.75' y1='697.04' x2='193.75' y2='706.24' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='189.75' y1='699.34' x2='197.75' y2='703.94' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='189.75' y1='703.94' x2='197.75' y2='699.34' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='315.81' y1='152.48' x2='315.81' y2='161.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='311.81' y1='154.78' x2='319.81' y2='159.38' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='311.81' y1='159.38' x2='319.81' y2='154.78' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='309.68' y1='597.20' x2='309.68' y2='606.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='305.68' y1='599.50' x2='313.68' y2='604.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='305.68' y1='604.10' x2='313.68' y2='599.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='346.76' y1='475.18' x2='346.76' y2='484.38' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='342.76' y1='477.48' x2='350.76' y2='482.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='342.76' y1='482.08' x2='350.76' y2='477.48' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='121.78' y1='303.74' x2='121.78' y2='312.94' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='117.78' y1='306.04' x2='125.78' y2='310.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='117.78' y1='310.64' x2='125.78' y2='306.04' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='146.74' y1='717.20' x2='146.74' y2='726.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='142.74' y1='719.50' x2='150.74' y2='724.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='142.74' y1='724.10' x2='150.74' y2='719.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='141.78' y1='424.76' x2='141.78' y2='433.96' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='137.78' y1='427.06' x2='145.78' y2='431.66' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='137.78' y1='431.66' x2='145.78' y2='427.06' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='724.76' y1='767.63' x2='724.76' y2='776.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='720.76' y1='769.93' x2='728.76' y2='774.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='720.76' y1='774.53' x2='728.76' y2='769.93' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='106.74' y1='172.65' x2='106.74' y2='181.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='102.74' y1='174.95' x2='110.74' y2='179.55' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='102.74' y1='179.55' x2='110.74' y2='174.95' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='128.78' y1='323.91' x2='128.78' y2='333.11' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='124.78' y1='326.21' x2='132.78' y2='330.81' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='124.78' y1='330.81' x2='132.78' y2='326.21' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='422.68' y1='656.70' x2='422.68' y2='665.90' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='418.68' y1='659.00' x2='426.68' y2='663.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='418.68' y1='663.60' x2='426.68' y2='659.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='296.68' y1='686.95' x2='296.68' y2='696.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='292.68' y1='689.25' x2='300.68' y2='693.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='292.68' y1='693.85' x2='300.68' y2='689.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='186.75' y1='374.34' x2='186.75' y2='383.54' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='182.75' y1='376.64' x2='190.75' y2='381.24' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='182.75' y1='381.24' x2='190.75' y2='376.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='312.74' y1='717.20' x2='312.74' y2='726.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='308.74' y1='719.50' x2='316.74' y2='724.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='308.74' y1='724.10' x2='316.74' y2='719.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='400.78' y1='505.43' x2='400.78' y2='514.63' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='396.78' y1='507.73' x2='404.78' y2='512.33' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='396.78' y1='512.33' x2='404.78' y2='507.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='545.76' y1='656.70' x2='545.76' y2='665.90' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='541.76' y1='659.00' x2='549.76' y2='663.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='541.76' y1='663.60' x2='549.76' y2='659.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='542.69' y1='707.12' x2='542.69' y2='716.32' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='538.69' y1='709.42' x2='546.69' y2='714.02' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='538.69' y1='714.02' x2='546.69' y2='709.42' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='741.69' y1='859.39' x2='741.69' y2='868.59' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='737.69' y1='861.69' x2='745.69' y2='866.29' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='737.69' y1='866.29' x2='745.69' y2='861.69' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='248.80' y1='656.70' x2='248.80' y2='665.90' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='244.80' y1='659.00' x2='252.80' y2='663.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='244.80' y1='663.60' x2='252.80' y2='659.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='497.73' y1='455.01' x2='497.73' y2='464.21' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='493.73' y1='457.31' x2='501.73' y2='461.91' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='493.73' y1='461.91' x2='501.73' y2='457.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='667.82' y1='728.30' x2='667.82' y2='737.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='663.82' y1='730.60' x2='671.82' y2='735.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='663.82' y1='735.20' x2='671.82' y2='730.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='650.73' y1='686.95' x2='650.73' y2='696.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='646.73' y1='689.25' x2='654.73' y2='693.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='646.73' y1='693.85' x2='654.73' y2='689.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='373.77' y1='384.42' x2='373.77' y2='393.62' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='369.77' y1='386.72' x2='377.77' y2='391.32' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='369.77' y1='391.32' x2='377.77' y2='386.72' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='230.69' y1='172.65' x2='230.69' y2='181.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='226.69' y1='174.95' x2='234.69' y2='179.55' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='226.69' y1='179.55' x2='234.69' y2='174.95' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='741.69' y1='788.80' x2='741.69' y2='798.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='737.69' y1='791.10' x2='745.69' y2='795.70' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='737.69' y1='795.70' x2='745.69' y2='791.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='156.82' y1='323.91' x2='156.82' y2='333.11' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='152.82' y1='326.21' x2='160.82' y2='330.81' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='152.82' y1='330.81' x2='160.82' y2='326.21' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='450.71' y1='365.26' x2='450.71' y2='374.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='446.71' y1='367.56' x2='454.71' y2='372.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='446.71' y1='372.16' x2='454.71' y2='367.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='204.70' y1='686.95' x2='204.70' y2='696.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='200.70' y1='689.25' x2='208.70' y2='693.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='200.70' y1='693.85' x2='208.70' y2='689.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='126.74' y1='253.32' x2='126.74' y2='262.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.74' y1='255.62' x2='130.74' y2='260.22' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.74' y1='260.22' x2='130.74' y2='255.62' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.71' y1='122.23' x2='118.71' y2='131.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='114.71' y1='124.53' x2='122.71' y2='129.13' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='114.71' y1='129.13' x2='122.71' y2='124.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='168.79' y1='616.36' x2='168.79' y2='625.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='164.79' y1='618.66' x2='172.79' y2='623.26' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='164.79' y1='623.26' x2='172.79' y2='618.66' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='879.81' y1='728.30' x2='879.81' y2='737.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='875.81' y1='730.60' x2='883.81' y2='735.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='875.81' y1='735.20' x2='883.81' y2='730.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='461.81' y1='516.52' x2='461.81' y2='525.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='457.81' y1='518.83' x2='465.81' y2='523.42' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='457.81' y1='523.42' x2='465.81' y2='518.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='716.73' y1='767.63' x2='716.73' y2='776.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='712.73' y1='769.93' x2='720.73' y2='774.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='712.73' y1='774.53' x2='720.73' y2='769.93' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='182.80' y1='626.44' x2='182.80' y2='635.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='178.80' y1='628.74' x2='186.80' y2='633.34' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='178.80' y1='633.34' x2='186.80' y2='628.74' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='250.69' y1='636.53' x2='250.69' y2='645.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='246.69' y1='638.83' x2='254.69' y2='643.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='246.69' y1='643.43' x2='254.69' y2='638.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='293.76' y1='616.36' x2='293.76' y2='625.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='289.76' y1='618.66' x2='297.76' y2='623.26' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='289.76' y1='623.26' x2='297.76' y2='618.66' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='994.71' y1='717.20' x2='994.71' y2='726.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='990.71' y1='719.50' x2='998.71' y2='724.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='990.71' y1='724.10' x2='998.71' y2='719.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='565.76' y1='626.44' x2='565.76' y2='635.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='561.76' y1='628.74' x2='569.76' y2='633.34' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='561.76' y1='633.34' x2='569.76' y2='628.74' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='598.76' y1='586.11' x2='598.76' y2='595.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='594.76' y1='588.41' x2='602.76' y2='593.01' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='594.76' y1='593.01' x2='602.76' y2='588.41' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='651.76' y1='647.62' x2='651.76' y2='656.82' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='647.76' y1='649.92' x2='655.76' y2='654.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='647.76' y1='654.52' x2='655.76' y2='649.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='247.77' y1='576.02' x2='247.77' y2='585.22' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='243.77' y1='578.32' x2='251.77' y2='582.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='243.77' y1='582.92' x2='251.77' y2='578.32' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='441.81' y1='666.78' x2='441.81' y2='675.98' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='437.81' y1='669.08' x2='445.81' y2='673.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='437.81' y1='673.68' x2='445.81' y2='669.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='231.71' y1='546.78' x2='231.71' y2='555.98' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='227.71' y1='549.08' x2='235.71' y2='553.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='227.71' y1='553.68' x2='235.71' y2='549.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1122.75' y1='808.97' x2='1122.75' y2='818.17' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1118.75' y1='811.27' x2='1126.75' y2='815.87' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1118.75' y1='815.87' x2='1126.75' y2='811.27' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='435.82' y1='505.43' x2='435.82' y2='514.63' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='431.82' y1='507.73' x2='439.82' y2='512.33' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='431.82' y1='512.33' x2='439.82' y2='507.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='289.82' y1='485.26' x2='289.82' y2='494.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='285.82' y1='487.56' x2='293.82' y2='492.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='285.82' y1='492.16' x2='293.82' y2='487.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='120.75' y1='283.58' x2='120.75' y2='292.78' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='116.75' y1='285.88' x2='124.75' y2='290.48' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='116.75' y1='290.48' x2='124.75' y2='285.88' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='489.70' y1='374.34' x2='489.70' y2='383.54' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='485.70' y1='376.64' x2='493.70' y2='381.24' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='485.70' y1='381.24' x2='493.70' y2='376.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1448.77' y1='818.05' x2='1448.77' y2='827.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1444.77' y1='820.35' x2='1452.77' y2='824.95' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1444.77' y1='824.95' x2='1452.77' y2='820.35' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='284.71' y1='455.01' x2='284.71' y2='464.21' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='280.71' y1='457.31' x2='288.71' y2='461.91' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='280.71' y1='461.91' x2='288.71' y2='457.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.80' y1='122.23' x2='122.80' y2='131.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.80' y1='124.53' x2='126.80' y2='129.13' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.80' y1='129.13' x2='126.80' y2='124.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='576.71' y1='758.55' x2='576.71' y2='767.75' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='572.71' y1='760.85' x2='580.71' y2='765.45' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='572.71' y1='765.45' x2='580.71' y2='760.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='373.77' y1='626.44' x2='373.77' y2='635.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='369.77' y1='628.74' x2='377.77' y2='633.34' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='369.77' y1='633.34' x2='377.77' y2='628.74' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='339.75' y1='647.62' x2='339.75' y2='656.82' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='335.75' y1='649.92' x2='343.75' y2='654.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='335.75' y1='654.52' x2='343.75' y2='649.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='167.77' y1='466.10' x2='167.77' y2='475.30' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='163.77' y1='468.40' x2='171.77' y2='473.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='163.77' y1='473.00' x2='171.77' y2='468.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='266.75' y1='565.94' x2='266.75' y2='575.14' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='262.75' y1='568.24' x2='270.75' y2='572.84' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='262.75' y1='572.84' x2='270.75' y2='568.24' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='321.80' y1='394.50' x2='321.80' y2='403.70' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='317.80' y1='396.80' x2='325.80' y2='401.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='317.80' y1='401.40' x2='325.80' y2='396.80' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='206.75' y1='738.38' x2='206.75' y2='747.58' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='202.75' y1='740.68' x2='210.75' y2='745.28' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='202.75' y1='745.28' x2='210.75' y2='740.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='132.73' y1='647.62' x2='132.73' y2='656.82' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='128.73' y1='649.92' x2='136.73' y2='654.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='128.73' y1='654.52' x2='136.73' y2='649.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='775.71' y1='818.05' x2='775.71' y2='827.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='771.71' y1='820.35' x2='779.71' y2='824.95' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='771.71' y1='824.95' x2='779.71' y2='820.35' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='611.75' y1='788.80' x2='611.75' y2='798.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='607.75' y1='791.10' x2='615.75' y2='795.70' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='607.75' y1='795.70' x2='615.75' y2='791.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='169.81' y1='636.53' x2='169.81' y2='645.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='165.81' y1='638.83' x2='173.81' y2='643.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='165.81' y1='643.43' x2='173.81' y2='638.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='111.70' y1='434.84' x2='111.70' y2='444.04' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='107.70' y1='437.14' x2='115.70' y2='441.74' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='107.70' y1='441.74' x2='115.70' y2='437.14' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='180.76' y1='404.59' x2='180.76' y2='413.79' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='176.76' y1='406.89' x2='184.76' y2='411.49' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='176.76' y1='411.49' x2='184.76' y2='406.89' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1027.71' y1='859.39' x2='1027.71' y2='868.59' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1023.71' y1='861.69' x2='1031.71' y2='866.29' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1023.71' y1='866.29' x2='1031.71' y2='861.69' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='181.78' y1='597.20' x2='181.78' y2='606.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='177.78' y1='599.50' x2='185.78' y2='604.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='177.78' y1='604.10' x2='185.78' y2='599.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='167.77' y1='505.43' x2='167.77' y2='514.63' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='163.77' y1='507.73' x2='171.77' y2='512.33' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='163.77' y1='512.33' x2='171.77' y2='507.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='403.70' y1='717.20' x2='403.70' y2='726.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='399.70' y1='719.50' x2='407.70' y2='724.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='399.70' y1='724.10' x2='407.70' y2='719.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='224.71' y1='728.30' x2='224.71' y2='737.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='220.71' y1='730.60' x2='228.71' y2='735.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='220.71' y1='735.20' x2='228.71' y2='730.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='270.70' y1='677.88' x2='270.70' y2='687.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='266.70' y1='680.18' x2='274.70' y2='684.77' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='266.70' y1='684.77' x2='274.70' y2='680.18' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='468.82' y1='656.70' x2='468.82' y2='665.90' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='464.82' y1='659.00' x2='472.82' y2='663.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='464.82' y1='663.60' x2='472.82' y2='659.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='485.75' y1='546.78' x2='485.75' y2='555.98' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='481.75' y1='549.08' x2='489.75' y2='553.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='481.75' y1='553.68' x2='489.75' y2='549.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='397.72' y1='455.01' x2='397.72' y2='464.21' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='393.72' y1='457.31' x2='401.72' y2='461.91' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='393.72' y1='461.91' x2='401.72' y2='457.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='447.79' y1='404.59' x2='447.79' y2='413.79' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='443.79' y1='406.89' x2='451.79' y2='411.49' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='443.79' y1='411.49' x2='451.79' y2='406.89' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='138.71' y1='263.41' x2='138.71' y2='272.61' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='134.71' y1='265.71' x2='142.71' y2='270.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='134.71' y1='270.31' x2='142.71' y2='265.71' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='832.80' y1='839.23' x2='832.80' y2='848.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='828.80' y1='841.53' x2='836.80' y2='846.12' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='828.80' y1='846.12' x2='836.80' y2='841.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='292.74' y1='354.17' x2='292.74' y2='363.37' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='288.74' y1='356.47' x2='296.74' y2='361.07' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='288.74' y1='361.07' x2='296.74' y2='356.47' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1269.77' y1='818.05' x2='1269.77' y2='827.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1265.77' y1='820.35' x2='1273.77' y2='824.95' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1265.77' y1='824.95' x2='1273.77' y2='820.35' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='511.74' y1='576.02' x2='511.74' y2='585.22' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='507.74' y1='578.32' x2='515.74' y2='582.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='507.74' y1='582.92' x2='515.74' y2='578.32' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='523.71' y1='626.44' x2='523.71' y2='635.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='519.71' y1='628.74' x2='527.71' y2='633.34' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='519.71' y1='633.34' x2='527.71' y2='628.74' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='279.75' y1='303.74' x2='279.75' y2='312.94' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='275.75' y1='306.04' x2='283.75' y2='310.64' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='275.75' y1='310.64' x2='283.75' y2='306.04' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='600.80' y1='606.28' x2='600.80' y2='615.48' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='596.80' y1='608.58' x2='604.80' y2='613.18' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='596.80' y1='613.18' x2='604.80' y2='608.58' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='123.82' y1='132.31' x2='123.82' y2='141.51' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='119.82' y1='134.61' x2='127.82' y2='139.21' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='119.82' y1='139.21' x2='127.82' y2='134.61' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='570.73' y1='686.95' x2='570.73' y2='696.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='566.73' y1='689.25' x2='574.73' y2='693.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='566.73' y1='693.85' x2='574.73' y2='689.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='762.72' y1='839.23' x2='762.72' y2='848.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='758.72' y1='841.53' x2='766.72' y2='846.12' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='758.72' y1='846.12' x2='766.72' y2='841.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='923.75' y1='848.30' x2='923.75' y2='857.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='919.75' y1='850.60' x2='927.75' y2='855.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='919.75' y1='855.20' x2='927.75' y2='850.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='137.69' y1='686.95' x2='137.69' y2='696.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='133.69' y1='689.25' x2='141.69' y2='693.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='133.69' y1='693.85' x2='141.69' y2='689.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='322.82' y1='666.78' x2='322.82' y2='675.98' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='318.82' y1='669.08' x2='326.82' y2='673.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='318.82' y1='673.68' x2='326.82' y2='669.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='115.79' y1='233.15' x2='115.79' y2='242.35' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='111.79' y1='235.45' x2='119.79' y2='240.05' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='111.79' y1='240.05' x2='119.79' y2='235.45' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='246.75' y1='485.26' x2='246.75' y2='494.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='242.75' y1='487.56' x2='250.75' y2='492.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='242.75' y1='492.16' x2='250.75' y2='487.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='382.68' y1='636.53' x2='382.68' y2='645.73' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='378.68' y1='638.83' x2='386.68' y2='643.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='378.68' y1='643.43' x2='386.68' y2='638.83' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='325.74' y1='818.05' x2='325.74' y2='827.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='321.74' y1='820.35' x2='329.74' y2='824.95' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='321.74' y1='824.95' x2='329.74' y2='820.35' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.80' y1='415.68' x2='122.80' y2='424.88' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.80' y1='417.98' x2='126.80' y2='422.58' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.80' y1='422.58' x2='126.80' y2='417.98' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='207.77' y1='202.90' x2='207.77' y2='212.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='203.77' y1='205.20' x2='211.77' y2='209.80' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='203.77' y1='209.80' x2='211.77' y2='205.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1057.78' y1='839.23' x2='1057.78' y2='848.43' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1053.78' y1='841.53' x2='1061.78' y2='846.12' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='1053.78' y1='846.12' x2='1061.78' y2='841.53' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='660.81' y1='747.46' x2='660.81' y2='756.66' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='656.81' y1='749.76' x2='664.81' y2='754.36' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='656.81' y1='754.36' x2='664.81' y2='749.76' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='867.69' y1='686.95' x2='867.69' y2='696.15' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='863.69' y1='689.25' x2='871.69' y2='693.85' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='863.69' y1='693.85' x2='871.69' y2='689.25' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='389.69' y1='597.20' x2='389.69' y2='606.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='385.69' y1='599.50' x2='393.69' y2='604.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='385.69' y1='604.10' x2='393.69' y2='599.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='181.78' y1='677.88' x2='181.78' y2='687.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='177.78' y1='680.18' x2='185.78' y2='684.77' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='177.78' y1='684.77' x2='185.78' y2='680.18' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='131.70' y1='365.26' x2='131.70' y2='374.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='127.70' y1='367.56' x2='135.70' y2='372.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='127.70' y1='372.16' x2='135.70' y2='367.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='151.71' y1='365.26' x2='151.71' y2='374.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='147.71' y1='367.56' x2='155.71' y2='372.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='147.71' y1='372.16' x2='155.71' y2='367.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='109.80' y1='273.49' x2='109.80' y2='282.69' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='105.80' y1='275.79' x2='113.80' y2='280.39' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='105.80' y1='280.39' x2='113.80' y2='275.79' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='109.80' y1='263.41' x2='109.80' y2='272.61' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='105.80' y1='265.71' x2='113.80' y2='270.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='105.80' y1='270.31' x2='113.80' y2='265.71' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='114.77' y1='253.32' x2='114.77' y2='262.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='110.77' y1='255.62' x2='118.77' y2='260.22' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='110.77' y1='260.22' x2='118.77' y2='255.62' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='120.75' y1='394.50' x2='120.75' y2='403.70' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='116.75' y1='396.80' x2='124.75' y2='401.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='116.75' y1='401.40' x2='124.75' y2='396.80' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.80' y1='263.41' x2='122.80' y2='272.61' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.80' y1='265.71' x2='126.80' y2='270.31' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='118.80' y1='270.31' x2='126.80' y2='265.71' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='123.82' y1='404.59' x2='123.82' y2='413.79' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='119.82' y1='406.89' x2='127.82' y2='411.49' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='119.82' y1='411.49' x2='127.82' y2='406.89' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='126.74' y1='202.90' x2='126.74' y2='212.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.74' y1='205.20' x2='130.74' y2='209.80' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='122.74' y1='209.80' x2='130.74' y2='205.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='135.79' y1='202.90' x2='135.79' y2='212.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='131.79' y1='205.20' x2='139.79' y2='209.80' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='131.79' y1='209.80' x2='139.79' y2='205.20' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='137.69' y1='354.17' x2='137.69' y2='363.37' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='133.69' y1='356.47' x2='141.69' y2='361.07' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='133.69' y1='361.07' x2='141.69' y2='356.47' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='140.76' y1='365.26' x2='140.76' y2='374.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='136.76' y1='367.56' x2='144.76' y2='372.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='136.76' y1='372.16' x2='144.76' y2='367.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='146.74' y1='354.17' x2='146.74' y2='363.37' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='142.74' y1='356.47' x2='150.74' y2='361.07' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='142.74' y1='361.07' x2='150.74' y2='356.47' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='170.69' y1='597.20' x2='170.69' y2='606.40' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='166.69' y1='599.50' x2='174.69' y2='604.10' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='166.69' y1='604.10' x2='174.69' y2='599.50' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='199.74' y1='666.78' x2='199.74' y2='675.98' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='195.74' y1='669.08' x2='203.74' y2='673.68' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='195.74' y1='673.68' x2='203.74' y2='669.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='216.82' y1='656.70' x2='216.82' y2='665.90' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='212.82' y1='659.00' x2='220.82' y2='663.60' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='212.82' y1='663.60' x2='220.82' y2='659.00' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='255.80' y1='647.62' x2='255.80' y2='656.82' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='251.80' y1='649.92' x2='259.80' y2='654.52' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='251.80' y1='654.52' x2='259.80' y2='649.92' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='255.80' y1='485.26' x2='255.80' y2='494.46' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='251.80' y1='487.56' x2='259.80' y2='492.16' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='251.80' y1='492.16' x2='259.80' y2='487.56' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='288.80' y1='677.88' x2='288.80' y2='687.08' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='284.80' y1='680.18' x2='292.80' y2='684.77' style='stroke-width: 2.10; stroke: #BE1522;' />
+<line x1='284.80' y1='684.77' x2='292.80' y2='680.18' style='stroke-width: 2.10; stroke: #BE1522;' />
+<text x='11.00' y='38.00' style='font-size: 36.50px;fill: #3B3B3B; font-family: "Helvetica";' textLength='902.06px' lengthAdjust='spacingAndGlyphs'>Dissatisfaction with standard of living vs GDP per capita</text>
+<text x='12.00' y='65.50' style='font-size: 21.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='1126.53px' lengthAdjust='spacingAndGlyphs'>Shown on the y-axis is the share that answered ‘dissatisfied’ to the question “Are you satisfied or dissatisfied with your</text>
+<text x='12.00' y='93.70' style='font-size: 21.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='516.34px' lengthAdjust='spacingAndGlyphs'>standard of living, all the things you can buy and do?”.</text>
+<text x='11.00' y='1026.50' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='994.56px' lengthAdjust='spacingAndGlyphs'>Data source: GDP per capita data from the World Bank; survey data on the satisfaction with living standards from the Gallup World Poll.</text>
+<text x='11.00' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='28.61px' lengthAdjust='spacingAndGlyphs'>The</text>
+<text x='44.22' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='90.42px' lengthAdjust='spacingAndGlyphs'>visualization</text>
+<text x='139.25' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='11.98px' lengthAdjust='spacingAndGlyphs'>is</text>
+<text x='155.84' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='65.53px' lengthAdjust='spacingAndGlyphs'>available</text>
+<text x='225.98' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='13.84px' lengthAdjust='spacingAndGlyphs'>at</text>
+<text x='244.44' y='1043.83' style='font-size: 16.60px;fill: #3C4BA6; font-family: "Helvetica";' textLength='147.31px' lengthAdjust='spacingAndGlyphs'>OurWorldinData.org</text>
+<text x='396.36' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='45.22px' lengthAdjust='spacingAndGlyphs'>where</text>
+<text x='446.19' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='26.77px' lengthAdjust='spacingAndGlyphs'>you</text>
+<text x='477.56' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='26.77px' lengthAdjust='spacingAndGlyphs'>find</text>
+<text x='508.94' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='37.83px' lengthAdjust='spacingAndGlyphs'>more</text>
+<text x='551.37' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='98.72px' lengthAdjust='spacingAndGlyphs'>visualizations</text>
+<text x='654.70' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>and</text>
+<text x='687.02' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='64.59px' lengthAdjust='spacingAndGlyphs'>research</text>
+<text x='756.22' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='18.47px' lengthAdjust='spacingAndGlyphs'>on</text>
+<text x='779.30' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='44.31px' lengthAdjust='spacingAndGlyphs'>global</text>
+<text x='828.22' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='99.67px' lengthAdjust='spacingAndGlyphs'>development.</text>
+<text x='1108.02' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='66.45px' lengthAdjust='spacingAndGlyphs'>Licensed</text>
+<text x='1179.08' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='42.47px' lengthAdjust='spacingAndGlyphs'>under</text>
+<text x='1226.16' y='1043.83' style='font-size: 16.60px;fill: #3C4BA6; font-family: "Helvetica";' textLength='77.77px' lengthAdjust='spacingAndGlyphs'>CC-BY-SA</text>
+<text x='1308.53' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>by</text>
+<text x='1330.67' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='23.08px' lengthAdjust='spacingAndGlyphs'>the</text>
+<text x='1358.36' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='47.08px' lengthAdjust='spacingAndGlyphs'>author</text>
+<text x='1410.05' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='31.36px' lengthAdjust='spacingAndGlyphs'>Max</text>
+<text x='1446.02' y='1043.83' style='font-size: 16.60px;fill: #6D6D6D; font-family: "Helvetica";' textLength='47.98px' lengthAdjust='spacingAndGlyphs'>Roser.</text>
+</g>
+</g>
+</svg>

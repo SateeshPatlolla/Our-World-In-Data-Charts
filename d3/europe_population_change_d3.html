@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Population change in Europe, 2022–2023 — D3 recreation</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #fff; font-family: "Lato", "Helvetica Neue", Arial, sans-serif; color: #5b5b5b; }
+  #chart { max-width: 760px; margin: 0 auto; }
+  svg { width: 100%; height: auto; display: block; }
+  .pf { font-family: "Playfair Display", Georgia, serif; }
+  .lbl { font-size: 15.5px; fill: #333; paint-order: stroke; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+  .tooltip { position: absolute; pointer-events: none; background: #fff; color: #333; border: 1px solid #ccc;
+             font-size: 13px; padding: 7px 9px; border-radius: 3px; opacity: 0; line-height: 1.5; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+</style>
+</head>
+<body>
+<div id="chart"></div>
+<div class="tooltip" id="tip"></div>
+<script>
+// ---------------------------------------------------------------------------
+// DATA — whether each country's population rose or fell between 2022 and 2023 (UN WPP 2024),
+// read country-by-country from the OWID map after fitting these outlines to it. Projection settings
+// were fitted to the same map (Lambert conformal conic).
+// ---------------------------------------------------------------------------
+const D = {"projection":{"type":"conicConformal","rotate":[-13.877,0],"parallels":[26.037,63.0],"anchors_lonlat_px":[[-1.957,54.351,176.9,345.0],[31.059,48.788,419.6,382.2],[8.423,46.794,254.4,419.0],[14.917,62.189,276.1,273.7],[-3.486,39.907,155.3,475.5],[19.64,48.681,336.9,397.3],[14.613,46.149,303.9,423.7],[21.005,44.207,359.1,436.8],[12.458,43.944,290.2,444.7],[24.252,45.957,379.5,417.4],[-8.306,39.594,112.3,472.0],[19.158,51.931,325.3,367.9],[12.33,64.546,258.0,251.4],[5.492,52.089,228.6,369.7],[19.281,42.709,348.9,452.1],[28.823,46.972,410.5,402.0],[21.733,41.59,372.2,459.9],[6.082,49.807,234.2,390.9],[24.165,55.15,349.8,333.9],[9.525,47.165,262.6,415.5],[24.39,56.86,345.7,317.9],[20.898,42.576,362.6,451.8],[12.67,42.521,294.2,457.7],[-8.114,53.429,133.9,347.6],[-18.443,64.978,98.2,228.1],[19.119,47.184,336.7,411.4],[21.807,39.084,379.9,482.6],[10.474,51.076,265.2,379.4],[2.194,46.72,205.4,417.8],[20.052,60.247,309.8,289.8],[27.439,64.934,334.2,239.1],[25.502,58.617,346.6,300.6],[9.264,56.264,251.0,331.2],[15.515,49.809,303.9,389.6],[33.456,35.314,495.8,496.7],[32.977,34.88,493.5,501.6],[15.34,44.736,312.3,436.3],[25.159,42.733,397.0,445.3],[17.923,43.928,334.9,442.0],[4.798,50.504,224.3,384.1],[27.939,53.738,379.1,342.5],[14.752,47.701,302.2,409.3],[1.573,42.54,200.2,455.8],[20.005,41.182,358.8,465.4]],"source_frame_px":[25,96,585,548]},"classes":{"Jersey":"Not legible in source","Guernsey":"Not legible in source","Isle of Man":"Not legible in source","United Kingdom":"Increase","Ukraine":"Decrease","Switzerland":"Increase","Sweden":"Increase","Spain":"Increase","Slovakia":"Increase","Slovenia":"Increase","Serbia":"Decrease","San Marino":"Decrease","Russia":"Decrease","Romania":"Decrease","Portugal":"Increase","Poland":"Increase","Norway":"Increase","Netherlands":"Increase","Montenegro":"Increase","Moldova":"Increase","Monaco":"Not legible in source","Malta":"Not legible in source","Macedonia":"Decrease","Luxembourg":"Increase","Lithuania":"Increase","Liechtenstein":"Increase","Latvia":"Increase","Kosovo":"Decrease","Italy":"Decrease","Ireland":"Increase","Iceland":"Increase","Hungary":"Increase","Greece":"Decrease","Germany":"Increase","France":"Increase","Åland":"Increase","Finland":"Increase","Estonia":"Increase","Faeroe Is.":"Not legible in source","Denmark":"Increase","Czechia":"Increase","Cyprus":"Increase","Croatia":"Decrease","Bulgaria":"Decrease","Bosnia and Herz.":"Decrease","Belgium":"Increase","Belarus":"Decrease","Austria":"Increase","Andorra":"Increase","Albania":"Decrease","N. Cyprus":"Increase"}};
+const color = { "Increase": "#5bb9c2", "Decrease": "#e78a78" };
+
+const W = 760, H = 760;
+const svg = d3.select("#chart").append("svg").attr("viewBox", [0, 0, W, H]);
+const tip = d3.select("#tip");
+
+svg.append("text").attr("class", "pf").attr("x", 28).attr("y", 52).attr("font-size", 33).attr("fill", "#4a4a4a").text("Population change in Europe");
+svg.append("text").attr("x", 28).attr("y", 86).attr("font-size", 19.5).text("Population difference between 2022 and 2023.");
+const logo = svg.append("g").attr("transform", `translate(${W - 112},22)`);
+logo.append("rect").attr("width", 92).attr("height", 56).attr("fill", "#002147");
+logo.append("rect").attr("y", 52).attr("width", 92).attr("height", 4).attr("fill", "#ce261e");
+["Our World", "in Data"].forEach((t, i) => logo.append("text").attr("x", 46).attr("y", 23 + i * 18).attr("text-anchor", "middle")
+  .attr("font-size", 15).attr("font-weight", 700).attr("fill", "#fff").text(t));
+
+const frame = { x: 30, y: 118, w: W - 60, h: 565 };
+svg.append("defs").append("clipPath").attr("id", "clip").append("rect")
+  .attr("x", frame.x).attr("y", frame.y).attr("width", frame.w).attr("height", frame.h);
+const P = D.projection;
+// Solve scale + translate so the projection reproduces the original's framing: each anchor (a country centre)
+// must land where it sits on the source map, rescaled from the source frame to this frame.
+const [sx0, sy0, sx1] = P.source_frame_px, k = frame.w / (sx1 - sx0);
+const target = P.anchors_lonlat_px.map(([lon, lat, px, py]) => [frame.x + (px - sx0) * k, frame.y + (py - sy0) * k]);
+const base = d3.geoConicConformal().parallels(P.parallels).rotate(P.rotate).scale(1).translate([0, 0]);
+const B = P.anchors_lonlat_px.map(([lon, lat]) => base([lon, lat]));
+// least squares for target = s * B + t
+const n = B.length, mb = d3.mean(B, b => b[0]), nb = d3.mean(B, b => b[1]), mt = d3.mean(target, t => t[0]), nt = d3.mean(target, t => t[1]);
+const s = d3.sum(B, (b, i) => (b[0] - mb) * (target[i][0] - mt) + (b[1] - nb) * (target[i][1] - nt)) /
+          d3.sum(B, b => (b[0] - mb) ** 2 + (b[1] - nb) ** 2);
+const proj = d3.geoConicConformal().parallels(P.parallels).rotate(P.rotate).scale(s).translate([mt - s * mb, nt - s * nb]);
+const path = d3.geoPath(proj);
+
+d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(world => {
+  const countries = topojson.feature(world, world.objects.countries).features;
+  const g = svg.append("g").attr("clip-path", "url(#clip)");
+  g.append("rect").attr("x", frame.x).attr("y", frame.y).attr("width", frame.w).attr("height", frame.h).attr("fill", "#faf9f3");
+  g.selectAll("path").data(countries).join("path").attr("d", path)
+    .attr("fill", f => color[D.classes[f.properties.name]] || "#fff")
+    .attr("stroke", f => D.classes[f.properties.name] in color ? "#555" : "#ccc").attr("stroke-width", 0.6)
+    .on("mousemove", (ev, f) => {
+      const c = D.classes[f.properties.name]; if (!c) return;
+      tip.style("opacity", 1).style("left", ev.pageX + 12 + "px").style("top", ev.pageY - 28 + "px")
+        .html(`<b>${f.properties.name}</b><br>${c === "Increase" ? "Population increased ↑" : c === "Decrease" ? "Population decreased ↓" : c}`);
+    })
+    .on("mouseleave", () => tip.style("opacity", 0));
+  // re-stroke the classified countries on top so their borders aren't hidden by neighbours' light strokes
+  g.append("path").datum(topojson.mesh(world, world.objects.countries, (a, b) =>
+      (D.classes[a.properties.name] in color) || (D.classes[b.properties.name] in color)))
+    .attr("d", path).attr("fill", "none").attr("stroke", "#555").attr("stroke-width", 0.6);
+  svg.append("rect").attr("x", frame.x).attr("y", frame.y).attr("width", frame.w).attr("height", frame.h)
+    .attr("fill", "none").attr("stroke", "#ccc");
+
+  // Labels at the original's spots (lon/lat), white halo
+  [["Iceland", -18.5, 67.6, "#faf9f3"], ["Norway", 7.5, 63.8, "#faf9f3"], ["Finland", 26.5, 62.6, null], ["Russia", 46, 59, null],
+   ["Ireland", -10.8, 53.1, "#faf9f3"], ["UK", -1.9, 53.0, null], ["Poland", 19.3, 52.2, null], ["Belarus", 28, 53.3, null],
+   ["Ukraine", 31.5, 49.0, null], ["France", 2.4, 46.4, null], ["Romania", 24.8, 45.7, null], ["Italy", 11.8, 43.6, null],
+   ["Spain", -3.8, 39.7, null], ["Portugal", -11.3, 39.3, "#faf9f3"], ["Greece", 21.2, 36.3, "#faf9f3"], ["Cyprus", 33.3, 34.0, "#faf9f3"]]
+    .forEach(([t, lon, lat, halo]) => {
+      const [x, y] = proj([lon, lat]);
+      svg.append("text").attr("class", "lbl").attr("x", x).attr("y", y).attr("text-anchor", "middle")
+        .attr("stroke", halo || "none").text(t);
+    });
+
+  // Legend box
+  const lg = svg.append("g").attr("transform", `translate(${frame.x + 12},${frame.y + 12})`);
+  lg.append("rect").attr("width", 200).attr("height", 70).attr("fill", "#fff").attr("stroke", "#888");
+  [["Increase ↑", color.Increase, 12], ["Decrease ↓", color.Decrease, 104]].forEach(([t, c, dx]) => {
+    lg.append("text").attr("x", dx).attr("y", 24).attr("font-size", 15.5).attr("fill", "#333").text(t);
+    lg.append("rect").attr("x", dx).attr("y", 34).attr("width", 86).attr("height", 22).attr("fill", c).attr("stroke", "#555").attr("stroke-width", 0.6);
+  });
+});
+
+const src = svg.append("text").attr("x", 28).attr("y", H - 34).attr("font-size", 17);
+src.append("tspan").attr("font-weight", 700).attr("fill", "#333").text("Data source: ");
+src.append("tspan").text("UN World Population Prospects (2024)");
+svg.append("text").attr("x", W - 28).attr("y", H - 34).attr("text-anchor", "end").attr("font-size", 17).text("CC BY");
+svg.append("text").attr("x", 28).attr("y", H - 12).attr("font-size", 12.5).attr("fill", "#999")
+  .text("Increase/decrease read from the OWID map; very small countries not legible there are left uncoloured.");
+</script>
+</body>
+</html>
