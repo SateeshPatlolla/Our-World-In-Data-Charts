@@ -11,62 +11,180 @@ A few charts from other sources are included as extra practice (see [Beyond Our 
 
 ### Health
 
-| Chart | R / ggplot2 | D3 |
-|---|---|---|
-| Age of onset of mental disorders | [script](R/Age_onset.R) · [SVG](plots/age-of-onset-mental-health_ggplot.svg) | — |
-| Diarrheal deaths by pathogen | [script](R/Pathogens.R) · [SVG](plots/diarrheal-deaths-by-pathogen_ggplot.svg) | [page](d3/pathogens_d3.html) |
-| Influenza pandemics death toll | [script](R/Flu_Pandemics.R) · [SVG](plots/influenza-pandemics-death-toll_ggplot.svg) | — |
-| Smallpox elimination by country (map) | [script](R/SmallPox.R) · [SVG](plots/smallpox-elimination-by-country_ggplot.svg) | [page](d3/smallpox_d3.html) |
-| Death rate from road injuries | [script](R/Deaths_by_Road.R) · [SVG](plots/death-rate-from-road-injuries_ggplot.svg) | [page](d3/road_d3.html) |
-| Suicide rates, men vs women | [script](R/Suicide.R) · [SVG](plots/suicide-rates-men-vs-women_ggplot.svg) | [page](d3/suicide_d3.html) |
-| Highest female life expectancy | [script](R/female_life_expectancy.R) · [SVG](plots/highest-female-life-expectancy_ggplot.svg) | [page](d3/lifeexp_d3.html) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/age-of-onset-mental-health_ggplot.svg"><img src="plots/age-of-onset-mental-health_ggplot.svg" alt="Age of onset of mental disorders" width="100%"></a>
+<br><b>Age of onset of mental disorders</b><br><a href="R/Age_onset.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/diarrheal-deaths-by-pathogen_ggplot.svg"><img src="plots/diarrheal-deaths-by-pathogen_ggplot.svg" alt="Diarrheal deaths by pathogen" width="100%"></a>
+<br><b>Diarrheal deaths by pathogen</b><br><a href="R/Pathogens.R">R script</a> · <a href="d3/pathogens_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/influenza-pandemics-death-toll_ggplot.svg"><img src="plots/influenza-pandemics-death-toll_ggplot.svg" alt="Influenza pandemics death toll" width="100%"></a>
+<br><b>Influenza pandemics death toll</b><br><a href="R/Flu_Pandemics.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/smallpox-elimination-by-country_ggplot.svg"><img src="plots/smallpox-elimination-by-country_ggplot.svg" alt="Smallpox elimination by country" width="100%"></a>
+<br><b>Smallpox elimination by country</b><br><a href="R/SmallPox.R">R script</a> · <a href="d3/smallpox_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/death-rate-from-road-injuries_ggplot.svg"><img src="plots/death-rate-from-road-injuries_ggplot.svg" alt="Death rate from road injuries" width="100%"></a>
+<br><b>Death rate from road injuries</b><br><a href="R/Deaths_by_Road.R">R script</a> · <a href="d3/road_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/suicide-rates-men-vs-women_ggplot.svg"><img src="plots/suicide-rates-men-vs-women_ggplot.svg" alt="Suicide rates, men vs women" width="100%"></a>
+<br><b>Suicide rates, men vs women</b><br><a href="R/Suicide.R">R script</a> · <a href="d3/suicide_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/highest-female-life-expectancy_ggplot.svg"><img src="plots/highest-female-life-expectancy_ggplot.svg" alt="Highest female life expectancy" width="100%"></a>
+<br><b>Highest female life expectancy</b><br><a href="R/female_life_expectancy.R">R script</a> · <a href="d3/lifeexp_d3.html">D3 page</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ### Population and society
 
-| Chart | R / ggplot2 | D3 |
-|---|---|---|
-| Births by mother's age: UK | [script](R/UK_Births.R) · [SVG](plots/uk-births-by-mothers-age_ggplot.svg) | [page](d3/births_uk_d3.html) |
-| Births by mother's age: US | [script](R/Births_by_Mothers_Age.R) · [SVG](plots/us-births-by-mothers-age_ggplot.svg) | [page](d3/births_us_d3.html) |
-| Births by mother's age: India | [script](R/Births_by_Mothers_Age.R) · [SVG](plots/india-births-by-mothers-age_ggplot.svg) | [page](d3/births_india_d3.html) |
-| Population change in Europe, 2022–2023 (map) | [script](R/Population_change_Europe.R) · [PNG](plots/europe_population_change_r.png) | [page](d3/europe_population_change_d3.html) |
-| Who Americans spend time with | [script](R/Who_American_Spend_Time_With.R) · [SVG](plots/who-americans-spend-time-with_ggplot.svg) | [page](d3/Who_Americans_Spend_Time_With_d3.html) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/uk-births-by-mothers-age_ggplot.svg"><img src="plots/uk-births-by-mothers-age_ggplot.svg" alt="Births by mother's age: UK" width="100%"></a>
+<br><b>Births by mother's age: UK</b><br><a href="R/UK_Births.R">R script</a> · <a href="d3/births_uk_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/us-births-by-mothers-age_ggplot.svg"><img src="plots/us-births-by-mothers-age_ggplot.svg" alt="Births by mother's age: US" width="100%"></a>
+<br><b>Births by mother's age: US</b><br><a href="R/Births_by_Mothers_Age.R">R script</a> · <a href="d3/births_us_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/india-births-by-mothers-age_ggplot.svg"><img src="plots/india-births-by-mothers-age_ggplot.svg" alt="Births by mother's age: India" width="100%"></a>
+<br><b>Births by mother's age: India</b><br><a href="R/Births_by_Mothers_Age.R">R script</a> · <a href="d3/births_india_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/europe_population_change_r.png"><img src="plots/europe_population_change_r.png" alt="Population change in Europe, 2022–2023" width="100%"></a>
+<br><b>Population change in Europe, 2022–2023</b><br><a href="R/Population_change_Europe.R">R script</a> · <a href="d3/europe_population_change_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/who-americans-spend-time-with_ggplot.svg"><img src="plots/who-americans-spend-time-with_ggplot.svg" alt="Who Americans spend time with" width="100%"></a>
+<br><b>Who Americans spend time with</b><br><a href="R/Who_American_Spend_Time_With.R">R script</a> · <a href="d3/Who_Americans_Spend_Time_With_d3.html">D3 page</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ### Poverty, income and wellbeing
 
-| Chart | R / ggplot2 | D3 |
-|---|---|---|
-| Extreme poverty by region, 1990–2040 | [script](R/Poverty_by_Region.R) · [SVG](plots/extreme-poverty-by-region-1990-2040_ggplot.svg) | [page](d3/Poverty_by_Region_d3.html) |
-| Income gap: US vs other countries | [script](R/gdp_per_capita_2023.R) · [SVG](plots/income-gap-us-vs-other-countries_ggplot.svg) | [page](d3/income_gap_d3.html) |
-| Life satisfaction vs GDP per capita | [script](R/LIfe_Satisfaction.R) · [SVG](plots/life-satisfaction-vs-gdp_ggplot.svg) | [page](d3/life_satisfaction_vs_gdp_d3.html) |
-| Dissatisfaction with standard of living vs GDP per capita | [script](R/Dissatifaction_gdp.R) · [SVG](plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg) | — |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/extreme-poverty-by-region-1990-2040_ggplot.svg"><img src="plots/extreme-poverty-by-region-1990-2040_ggplot.svg" alt="Extreme poverty by region, 1990–2040" width="100%"></a>
+<br><b>Extreme poverty by region, 1990–2040</b><br><a href="R/Poverty_by_Region.R">R script</a> · <a href="d3/Poverty_by_Region_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/income-gap-us-vs-other-countries_ggplot.svg"><img src="plots/income-gap-us-vs-other-countries_ggplot.svg" alt="Income gap: US vs other countries" width="100%"></a>
+<br><b>Income gap: US vs other countries</b><br><a href="R/gdp_per_capita_2023.R">R script</a> · <a href="d3/income_gap_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/life-satisfaction-vs-gdp_ggplot.svg"><img src="plots/life-satisfaction-vs-gdp_ggplot.svg" alt="Life satisfaction vs GDP per capita" width="100%"></a>
+<br><b>Life satisfaction vs GDP per capita</b><br><a href="R/LIfe_Satisfaction.R">R script</a> · <a href="d3/life_satisfaction_vs_gdp_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg"><img src="plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg" alt="Dissatisfaction with standard of living vs GDP per capita" width="100%"></a>
+<br><b>Dissatisfaction with standard of living vs GDP per capita</b><br><a href="R/Dissatifaction_gdp.R">R script</a>
+</td>
+</tr>
+</table>
 
 ### Food and farming
 
-| Chart | R / ggplot2 | D3 |
-|---|---|---|
-| Sources of protein per capita, 2024 | [script](R/Protein_per_Capita.R) · [SVG](plots/per-capita-sources-of-protein-2024_ggplot.svg) | [page](d3/protein_d3.html) |
-| Meat and fish per capita, 2024 | [script](R/Meat_Per_Capita.R) · [SVG](plots/per-capita-meat-and-fish-2024_ggplot.svg) | [page](d3/meat_d3.html) |
-| Land animals killed for food (icons) | [script](R/Land_Animals.R) · [SVG](plots/land-animals-killed-for-food_ggplot.svg) | — |
-| Factory farms in the US (icons) | [script](R/Factory_Farms.R) · [SVG](plots/factory-farms-us_ggplot.svg) | — |
-| Environmental impacts: organic vs conventional | [script](R/Organic.R) · [SVG](plots/organic-vs-conventional-impacts_ggplot.svg) | — |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/per-capita-sources-of-protein-2024_ggplot.svg"><img src="plots/per-capita-sources-of-protein-2024_ggplot.svg" alt="Sources of protein per capita, 2024" width="100%"></a>
+<br><b>Sources of protein per capita, 2024</b><br><a href="R/Protein_per_Capita.R">R script</a> · <a href="d3/protein_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/per-capita-meat-and-fish-2024_ggplot.svg"><img src="plots/per-capita-meat-and-fish-2024_ggplot.svg" alt="Meat and fish per capita, 2024" width="100%"></a>
+<br><b>Meat and fish per capita, 2024</b><br><a href="R/Meat_Per_Capita.R">R script</a> · <a href="d3/meat_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/land-animals-killed-for-food_ggplot.svg"><img src="plots/land-animals-killed-for-food_ggplot.svg" alt="Land animals killed for food" width="100%"></a>
+<br><b>Land animals killed for food</b><br><a href="R/Land_Animals.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/factory-farms-us_ggplot.svg"><img src="plots/factory-farms-us_ggplot.svg" alt="Factory farms in the US" width="100%"></a>
+<br><b>Factory farms in the US</b><br><a href="R/Factory_Farms.R">R script</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/organic-vs-conventional-impacts_ggplot.svg"><img src="plots/organic-vs-conventional-impacts_ggplot.svg" alt="Environmental impacts: organic vs conventional" width="100%"></a>
+<br><b>Environmental impacts: organic vs conventional</b><br><a href="R/Organic.R">R script</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ### Environment
 
-| Chart | R / ggplot2 | D3 |
-|---|---|---|
-| Antarctic ozone hole area | [script](R/Ozone.R) · [SVG](plots/antarctic-ozone-hole-area_ggplot.svg) | [page](d3/ozone_d3.html) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/antarctic-ozone-hole-area_ggplot.svg"><img src="plots/antarctic-ozone-hole-area_ggplot.svg" alt="Antarctic ozone hole area" width="100%"></a>
+<br><b>Antarctic ozone hole area</b><br><a href="R/Ozone.R">R script</a> · <a href="d3/ozone_d3.html">D3 page</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ### Beyond Our World in Data
 
 Charts from other sources, rebuilt in the same way.
 
-| Chart | Original | R / ggplot2 | D3 |
-|---|---|---|---|
-| U.S. household types, 1976–2021 (ranked stacked area) | FlowingData-style chart, CPS / IPUMS data | [script](R/Household_Types_Ranked_Area.R) · [SVG](plots/household-types-ranked-area_ggplot.svg) | — |
-| People counted outside their province of birth, 1901 (polar area) | Italian census plate, 1901 | [script](R/Census_1901.R) · [SVG](plots/abitanti-censiti-fuori-provincia-1901_ggplot.svg) | [page](d3/census1901_d3.html) |
-| Erasmus+ youth meetings abroad (polar area) | Same style as the 1901 census plate, TidyTuesday data | [script](R/Erasmus_Mobility.R) · [SVG](plots/erasmus-youth-meetings-abroad_ggplot.svg) | — |
-| Revenue by salesperson (box plots) | Tableau chart | [script](R/Sales_by_Customer.R) · [SVG](plots/revenue-by-salesperson_ggplot.svg) | [page](d3/revenue_by_salesperson_d3.html) |
-| Negotiated charges by hospital (box plots) | Styled like Our World in Data | [script](R/Negotiated_Charges.R) · [SVG](plots/negotiated-charges-by-hospital_ggplot.svg) | — |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/household-types-ranked-area_ggplot.svg"><img src="plots/household-types-ranked-area_ggplot.svg" alt="U.S. household types, 1976–2021" width="100%"></a>
+<br><b>U.S. household types, 1976–2021</b><br><sub>FlowingData-style chart, CPS / IPUMS data</sub><br><a href="R/Household_Types_Ranked_Area.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/abitanti-censiti-fuori-provincia-1901_ggplot.svg"><img src="plots/abitanti-censiti-fuori-provincia-1901_ggplot.svg" alt="People counted outside their province of birth, 1901" width="100%"></a>
+<br><b>People counted outside their province of birth, 1901</b><br><sub>Italian census plate, 1901</sub><br><a href="R/Census_1901.R">R script</a> · <a href="d3/census1901_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/erasmus-youth-meetings-abroad_ggplot.svg"><img src="plots/erasmus-youth-meetings-abroad_ggplot.svg" alt="Erasmus+ youth meetings abroad" width="100%"></a>
+<br><b>Erasmus+ youth meetings abroad</b><br><sub>1901 census plate style, TidyTuesday data</sub><br><a href="R/Erasmus_Mobility.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/revenue-by-salesperson_ggplot.svg"><img src="plots/revenue-by-salesperson_ggplot.svg" alt="Revenue by salesperson" width="100%"></a>
+<br><b>Revenue by salesperson</b><br><sub>Tableau chart</sub><br><a href="R/Sales_by_Customer.R">R script</a> · <a href="d3/revenue_by_salesperson_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/negotiated-charges-by-hospital_ggplot.svg"><img src="plots/negotiated-charges-by-hospital_ggplot.svg" alt="Negotiated charges by hospital" width="100%"></a>
+<br><b>Negotiated charges by hospital</b><br><sub>Styled like Our World in Data</sub><br><a href="R/Negotiated_Charges.R">R script</a>
+</td>
+<td width="50%"></td>
+</tr>
+</table>
 
 ## Running the scripts
 
