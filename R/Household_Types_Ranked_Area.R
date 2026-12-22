@@ -178,10 +178,3 @@ svg <- sub("<svg ", "<svg xml:space='preserve' ", svg, fixed = TRUE)
 svg <- gsub(sprintf("font-family: \"?%s\"?;", MONO), "font-family: &quot;IBM Plex Mono&quot;, &quot;DejaVu Sans Mono&quot;, Menlo, monospace;", svg)
 svg <- gsub(sprintf("font-family: \"?%s\"?;", SERIF), "font-family: Lora, Georgia, serif;", svg)
 writeLines(svg, out)
-
-out_png <- sub("\\.svg$", ".png", out)
-if (requireNamespace("rsvg", quietly = TRUE)) {
-  rsvg::rsvg_png(out, out_png, width = W * 2, height = H * 2)
-} else {
-  ragg::agg_png(out_png, width = W * 2, height = H * 2, res = 144, background = "white"); print(p); invisible(dev.off())
-}

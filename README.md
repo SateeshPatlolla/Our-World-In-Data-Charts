@@ -79,9 +79,29 @@ A few charts from other sources are included as extra practice (see [Beyond Our 
 <a href="plots/who-americans-spend-time-with_ggplot.svg"><img src="plots/who-americans-spend-time-with_ggplot.svg" alt="Who Americans spend time with" width="100%"></a>
 <br><b>Who Americans spend time with</b><br><a href="R/Who_American_Spend_Time_With.R">R script</a> · <a href="d3/Who_Americans_Spend_Time_With_d3.html">D3 page</a>
 </td>
-<td width="50%"></td>
+<td width="50%" valign="top">
+<a href="plots/us-births-ranked-area_ggplot.svg"><img src="plots/us-births-ranked-area_ggplot.svg" alt="Births by mother's age: US, ranked" width="100%"></a>
+<br><b>Births by mother's age: US, ranked</b><br><sub>Same data, drawn in the style of the household types chart</sub><br><a href="R/US_Births_Ranked_Area.R">R script</a>
+</td>
 </tr>
 </table>
+
+### Population pyramids
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/world-population-pyramid-1950-2100_ggplot.svg"><img src="plots/world-population-pyramid-1950-2100_ggplot.svg" alt="The demography of the world, 1950–2100" width="100%"></a>
+<br><b>The demography of the world, 1950–2100</b><br><a href="R/World_Population_Pyramid.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/europe-population-pyramid-1950-2100_ggplot.svg"><img src="plots/europe-population-pyramid-1950-2100_ggplot.svg" alt="The demography of Europe, 1950–2100" width="100%"></a>
+<br><b>The demography of Europe, 1950–2100</b><br><sub>Same design for Europe; semi-transparent fills because Europe's pyramids cross</sub><br><a href="R/Europe_Population_Pyramid.R">R script</a> · <a href="R/Europe_Population_data.R">data script</a>
+</td>
+</tr>
+</table>
+
+The same chart for the five most populous European countries: <a href="plots/russia-population-pyramid-1950-2100_ggplot.svg">Russia</a> · <a href="plots/germany-population-pyramid-1950-2100_ggplot.svg">Germany</a> · <a href="plots/united-kingdom-population-pyramid-1950-2100_ggplot.svg">United Kingdom</a> · <a href="plots/france-population-pyramid-1950-2100_ggplot.svg">France</a> · <a href="plots/italy-population-pyramid-1950-2100_ggplot.svg">Italy</a>
 
 ### Poverty, income and wellbeing
 
@@ -182,7 +202,10 @@ Charts from other sources, rebuilt in the same way.
 <a href="plots/negotiated-charges-by-hospital_ggplot.svg"><img src="plots/negotiated-charges-by-hospital_ggplot.svg" alt="Negotiated charges by hospital" width="100%"></a>
 <br><b>Negotiated charges by hospital</b><br><sub>Styled like Our World in Data</sub><br><a href="R/Negotiated_Charges.R">R script</a>
 </td>
-<td width="50%"></td>
+<td width="50%" valign="top">
+<a href="plots/negotiated-charges-ranked_ggplot.svg"><img src="plots/negotiated-charges-ranked_ggplot.svg" alt="Negotiated charges by hospital, ranked by median" width="100%"></a>
+<br><b>Negotiated charges, ranked by median</b><br><sub>Horizontal version, built by a reusable function</sub><br><a href="R/Negotiated_Charges_chart.R">R script</a>
+</td>
 </tr>
 </table>
 

@@ -29,7 +29,8 @@ required_packages <- c(
   'ggpattern',
   'slider',
   'svglite',
-  'shadowtext'
+  'shadowtext',
+  'ipumsr'
   )
 
 # these packages are utilized in this project and must be installed ----

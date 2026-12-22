@@ -4,7 +4,7 @@ Notes for picking this project up again: what is here, the conventions the chart
 
 ## What this project is
 
-Rebuilds of Our World in Data (OWID) charts, each made twice:
+Rebuilds of Our World in Data (OWID) charts (plus a few from other sources), each made twice:
 
 - **R / ggplot2**: a static SVG written with `svglite` into `plots/`.
 - **D3**: a self-contained interactive HTML page in `d3/`, with a "Download SVG" button that exports the chart without the hover layer.
@@ -12,6 +12,8 @@ Rebuilds of Our World in Data (OWID) charts, each made twice:
 Both versions copy the OWID export's geometry (page size, margins, font sizes in pixels), colours and wording as closely as possible.
 
 ## File map
+
+`README.md` shows every chart as an image gallery grouped by topic: HTML `<table>`s, two `<td width="50%">` cells per row, each with the image from `plots/` (linked to the full file), a title, and links to the R script and D3 page. Add new charts there too.
 
 | Chart | R script | R output | D3 page |
 |---|---|---|---|
@@ -22,6 +24,9 @@ Both versions copy the OWID export's geometry (page size, margins, font sizes in
 | Births by mother's age: UK | `R/UK_Births.R` | `plots/uk-births-by-mothers-age_ggplot.svg` | `d3/births_uk_d3.html` |
 | Births by mother's age: US | `R/Births_by_Mothers_Age.R` | `plots/us-births-by-mothers-age_ggplot.svg` | `d3/births_us_d3.html` |
 | Births by mother's age: India | `R/Births_by_Mothers_Age.R` | `plots/india-births-by-mothers-age_ggplot.svg` | `d3/births_india_d3.html` |
+| Births by mother's age: US, ranked (household-types design) | `R/US_Births_Ranked_Area.R` | `plots/us-births-ranked-area_ggplot.svg` (+ `.png`) | — |
+| World population pyramid, 1950–2100 | `R/World_Population_Pyramid.R` | `plots/world-population-pyramid-1950-2100_ggplot.svg` | — |
+| Population pyramids: Europe + Russia, Germany, UK, France, Italy | `R/Europe_Population_Pyramid.R` (data: `R/Europe_Population_data.R`) | `plots/<location>-population-pyramid-1950-2100_ggplot.svg` | — |
 | Age of onset of mental disorders | `R/Age_onset.R` | `plots/age-of-onset-mental-health_ggplot.svg` | — |
 | Death rate from road injuries | `R/Deaths_by_Road.R` | `plots/death-rate-from-road-injuries_ggplot.svg` | `d3/road_d3.html` |
 | Factory farms, US (icons) | `R/Factory_Farms.R` | `plots/factory-farms-us_ggplot.svg` | — |
@@ -37,7 +42,12 @@ Both versions copy the OWID export's geometry (page size, margins, font sizes in
 | Suicide rates, men vs women | `R/Suicide.R` | `plots/suicide-rates-men-vs-women_ggplot.svg` | `d3/suicide_d3.html` |
 | Revenue by salesperson (box plots; Tableau rebuild, not OWID) | `R/Sales_by_Customer.R` | `plots/revenue-by-salesperson_ggplot.svg` | `d3/revenue_by_salesperson_d3.html` |
 | Negotiated charges by hospital (box plots, OWID-styled) | `R/Negotiated_Charges.R` | `plots/negotiated-charges-by-hospital_ggplot.svg` | — |
+| Negotiated charges, horizontal & ranked by median (function, any number of hospitals, same CSV columns; no mean ± SD diamond) | `R/Negotiated_Charges_chart.R` → `plot_negotiated_charges(df, file, …)` | `plots/negotiated-charges-ranked_ggplot.svg` (from data/negotiated_charges.csv) | — |
 | Erasmus+ youth meetings abroad (polar area, 1901 census plate style) | `R/Erasmus_Mobility.R` (data: `R/Erasmus_data.R`) | `plots/erasmus-youth-meetings-abroad_ggplot.svg` | — |
+| Dissatisfaction with standard of living vs GDP | `R/Dissatifaction_gdp.R` | `plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg` | — |
+| Population change in Europe, 2022–2023 (map) | `R/Population_change_Europe.R` | `plots/europe_population_change_r.png` | `d3/europe_population_change_d3.html` |
+| People counted outside their province of birth, 1901 (polar area; Italian census plate, not OWID) | `R/Census_1901.R` | `plots/abitanti-censiti-fuori-provincia-1901_ggplot.svg` | `d3/census1901_d3.html` |
+| U.S. household types, 1976–2021 (ranked stacked area; FlowingData rebuild, not OWID) | `R/Household_Types_Ranked_Area.R` (data: `R/Household_Types_data.R`) | `plots/household-types-ranked-area_ggplot.svg` | — |
 
 R scripts draw on a pixel canvas (`scale_y_reverse()` + `coord_fixed()` over `0..W × 0..H`), write with `svglite(width = W/72, height = H/72)`, then rewrite the `pt` page size to px. When refactoring a script (e.g. moving inline data to a CSV), verify the SVG is byte-identical with `cmp` against the previous output.
 
@@ -65,6 +75,10 @@ Per-chart data files and their provenance:
 | `data/sales_revenue.csv` | order_id, salesperson, revenue (326 rows, 11 reps). Names match the Contextures office-supplies Excel sample, not any TidyTuesday dataset. |
 | `data/negotiated_charges.csv` | row, hospital_name, hospital_id, payer_plan_id, standard_charge_negotiated_dollar. |
 | `data/erasmus_flows.csv`, `data/erasmus_countries.csv` | Built by `R/Erasmus_data.R`, which downloads TidyTuesday 2022-03-08 `erasmus.csv` (39 MB, not stored; youth meetings only, 2014-15 to 2019-20). Cross-border only (domestic = 94% of participants). Sectors = top 16 senders (65% of cross-border), hard-coded clockwise order `CLOCKWISE` (a `stopifnot` checks it matches the top 16); destinations = top 15 hosts + Other. Same shape as the census1901 CSVs, so `Erasmus_Mobility.R` is `Census_1901.R` with new inputs and text; "Other" gets the light tan instead of the dark brown. |
+| `data/household_types_digitized.csv` | Shares digitized from the published chart (±0.5 pp); what `Household_Types_Ranked_Area.R` currently reads. |
+| `data/household_types_ipums.csv` | Built by `R/Household_Types_data.R` from an IPUMS-CPS ASEC extract (1976–2021, `ASECWTH`), submitted via `ipumsr` (needs `IPUMS_API_KEY`). Raw extract cached in git-ignored `data/ipums-cps/` (IPUMS terms forbid redistribution). Household types come from RELATE groups (head / spouse / child / other relative / non-relative), first match wins: one-person, composite, extended, married ± children, single parent by sex. Children of any age by default (`CHILD_MAX_AGE`). The script checks RELATE/SEX/GQ codes against the extract's labels and prints a comparison with the digitized values. Not yet run against real data. |
+| `data/world_population_by_age_sex_1950_2100.csv` | UN WPP 2024 (wpp2024 package), world, single-year ages 0–100 by sex, 1950–2100 (estimates to 2023, medium variant after). |
+| `data/europe_population_by_age_sex_1950_2100.csv` | Built by `R/Europe_Population_data.R`: same columns plus `location`, for Europe (UN region 908) and the 5 most populous European countries in 2023. The full wpp2024 package is ~1 GB unpacked, so the script downloads only `popAge1dt.rda`, `popprojAge1dt.rda` (year stored as text) and `UNlocations.txt` (~50 MB) into git-ignored `data/wpp2024/`. The same files reproduce the world CSV exactly. |
 
 The D3 pages **embed their data** as a `const DATA = …` literal. They don't read the CSVs, so after changing data, regenerate the embedded JSON.
 
@@ -106,6 +120,34 @@ Headlines come from the data (share of births, 1950 → 2023):
 | US | 12% → 4% | 61% → 45% | 25% → 47% | fewer in their twenties, more in their thirties |
 | India | 18% → 4% | 51% → 70% | 26% → 25% | fewer as teenagers, more in their twenties |
 
+## Household types chart
+
+- Rebuild of a FlowingData-style ranked stacked area ("bump area") chart of U.S. household types, 1976–2021. Source: Current Population Survey (ASEC) via IPUMS-CPS.
+- `Household_Types_Ranked_Area.R` stacks the seven types by rank each year (most common on top, 5 px gaps). Band edges ease between years with a smoothstep, so rank swaps become S-shaped crossings. A small sine wobble imitates the original's hand-cut paper edges.
+- Input columns are `year, household_type, share_pct` plus an optional `rank`, which is computed from `share_pct` when missing. The type keys (`married_children`, `married_no_children`, `one_person`, `extended`, `single_mother`, `composite`, `single_father`) must match `TYPES`, `NAMES` and `FILL`.
+- The end labels use the published chart's rounded figures (`LABEL_START`, `LABEL_END`), not the data. The corner reads "VALUES DIGITIZED FROM THE PUBLISHED CHART".
+- **IPUMS replacement data.** Getting the real numbers takes microdata, because the Census historical tables (HH-1, FM-1) have no "extended" category. `R/Household_Types_data.R`:
+  - Sorts each person by relationship to the householder (`RELATE` code blocks): 0101 head, 02xx spouse, 03xx child, 04xx–10xx other relative, 11xx–12xx non-relative, 9xxx unknown.
+  - Checks those blocks against the extract's own value labels and stops if any code doesn't fit. The IPUMS website loads its code tables with JavaScript, so the numeric codes couldn't be checked online.
+  - Gives each household the first type that fits: one-person, composite, extended, married ± children, then single mother or father by the householder's sex. Households with a member of unknown relationship are dropped.
+  - Counts own children of any age by default. Under-18s only would put married couples with children well below the published 37% for 1976. That reasoning comes from rough Census totals; the original's rules aren't published.
+  - Was tested on synthetic households only (all 12 templates classified as expected), not on a real extract.
+- The 2014 ASEC is one IPUMS sample (`cps2014_03s`) holding two subsamples (`HFLAG`), each weighted to the full population. Pooling them leaves shares unaffected. For 2020–21, IPUMS offers only its latest weights.
+
+- **US births, ranked version.** `R/US_Births_Ranked_Area.R` is a copy of the household script fed with the US births data: the same six age groups as `Births_by_Mothers_Age.R`, with shares and ranks computed from the CSV and end labels from the data (`LABEL_START`/`LABEL_END` = `NULL`). The ranks change 7 times between 1950 and 2023, with no back-and-forth swaps. Annual data gives only 7.5 px per year, so a one-year crossing was a vertical cliff. The script smooths the band edges with two passes of a 3-year moving average, which makes each crossing about 4 years wide. A 5-year window was tried and rejected: it left large white holes where bands cross. The notes (baby boom, 1983 swap, teen peak, early thirties) were placed by eye; check them again if the data changes.
+
+## Population pyramid charts
+
+- `World_Population_Pyramid.R` overlays a silhouette for each milestone year (1950 … 2100), painted from 2100 down to 1950. It also draws a thin outline for every year and places the year labels on the curves by hand (`at`).
+- `Europe_Population_Pyramid.R` turns the same drawing code into `pyramid_chart(location, out)`, leaving the world script untouched. It adapts to each population:
+  - **x scale:** a round step (1, 2, 2.5 or 5 × 10^k), chosen so 5–8 steps cover the largest single-age group. Labels read "N Million" when the step is at least a million, otherwise they're comma-separated counts.
+  - **Year labels on the curves:** placed automatically at the age with the most room to the neighbouring curves, kept 55 px from labels already placed.
+  - **"Men" / "Women":** centred in the widest gap between the year labels along the base.
+  - **Fills:** semi-transparent (`FILL_ALPHA` = 0.3). The world's pyramids are nested, so opaque fills painted by year show every year. Europe's cross (2100 is narrower than 1950 at young ages), so an opaque shape on top hides the rest. Two other approaches were tried and rejected: painting by size, and layering age by age (narrowest year in the centre at each age), which broke the centre into horizontal stripes.
+- Names: `SHORT` maps "Russian Federation" to "Russia" (titles and file names), and `ARTICLE` adds "the" for the United Kingdom.
+- Each pyramid SVG is about 3.8 MB (151 yearly outlines). The README embeds only the World and Europe charts and links the country charts.
+- The disk was nearly full during this work. A failed `pak::pak("PPgp/wpp2024")` install left ~830 MB of partial downloads in the R temp folder and pak's cache, which were removed. Avoid installing the full package.
+
 ## Checking changes
 
 SVGs can be rasterised quickly with `qlmanage -t -s 1200 -o <dir> file.svg` (ImageMagick fails on the fonts). JS syntax: `node --check` on the extracted script.
@@ -120,12 +162,11 @@ Headless Chrome can't load the web fonts inside the R SVGs, so they render with 
 ## Open questions / possible next steps
 
 - **Organic chart is unresolved.** `R/Organic.R` currently reads the Hashemi CSV, filters to the axis range (−100 to 200 %, 8 values dropped with a message) and colours organic-better purple, conventional-better magenta. The ecotoxicity row overflows the layout. The committed SVG in `plots/` is the old (digitized-data) version. Ask the user whether to revert `Organic.R` to `data/organic_vs_conventional.csv` before changing anything.
+- **Household types: switch to IPUMS data.** Run `R/Household_Types_data.R` once an `IPUMS_API_KEY` is set (see the script header), and review the printed comparison with the digitized shares. Then point `Household_Types_Ranked_Area.R` at `data/household_types_ipums.csv`, set `LABEL_START`/`LABEL_END` to `NULL`, and replace the "VALUES DIGITIZED…" corner text. Not done yet.
 - **Sales_by_Customer replacement data.** If wanting a TidyTuesday source, the closest fit is Diwali Sales Data (2023-11-14, `data/2023/2023-11-14/diwali_sales_data.csv`): 11,251 purchases, `Amount` in INR (188–23,952, 12 NA). Group by `Occupation` (15) or `State` (16). Would need dot sampling/transparency and new `ys()` range, ticks, `ORDER`/`COLOURS`, legend. Offered to the user, not done.
 
 ## Known loose ends
 
-- `renv` reports "The project is out-of-sync"; run `renv::status()` / `renv::snapshot()` when convenient.
+- `renv` reports "The project is out-of-sync"; run `renv::status()` / `renv::snapshot()` when convenient. `ipumsr` 0.10.0 was installed with `pak` and added to `R/packages.R`, but isn't in `renv.lock` yet.
 - Data folders are nested under the poverty dataset (see above).
-- The README is only a title.
-- Recent work (Sales_by_Customer edits, Negotiated_Charges, revenue D3 page, several new SVGs) is uncommitted.
-- `.DS_Store` is untracked; consider adding it to `.gitignore`.
+- Uncommitted: `R/Household_Types_data.R`, plus edits to `R/packages.R`, `.gitignore` and this file.
