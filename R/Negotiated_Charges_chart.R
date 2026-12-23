@@ -24,6 +24,10 @@
 #   y labels  wrapped at label_width characters; the left margin widens to fit them
 #   legend    optional, in chart order; the canvas also grows if the legend is taller than the rows. Without a
 #             legend the plot runs to the right edge of the canvas
+# Above the box plots, a distribution curve of all rates together (kernel density, R's default bandwidth) shares
+# the x scale, OWID style: darker outline over the whole range, soft fill only under the middle 85% of rates
+# (7.5th to 92.5th percentile, set with dens_share), no y axis, the median marked and labelled.
+# Turn it off with distribution = FALSE.
 # Quartiles use R's default quantile() (type 7, identical to d3.quantile); whiskers reach the most extreme rate
 # within 1.5 × IQR of the box, everything beyond is drawn as a dot only.
 #
@@ -36,7 +40,7 @@ OWID_COLOURS <- c("#6D3E91", "#C05917", "#58AC8C", "#286BBB", "#883039", "#BC8E5
                   "#00295B", "#C15065", "#18470F", "#9A5129", "#E56E5A", "#A2559C")
 
 CHARGE_FOOTER <- paste(
-  "Data source: Hospital price transparency machine-readable files. Rates rounded to whole dollars.",
+  "Data source: Hospital price transparency machine-readable files. Rates rounded to whole dollars. Top curve = distribution of all rates (kernel density); shaded = middle 85%.",
   "Box = interquartile range, solid line = median, dashed line = mean; whiskers reach the furthest rate within 1.5 × IQR.",
   sep = "\n")
 
@@ -71,10 +75,11 @@ box_stats <- function(df) {
 # ---------------------------------------------------------------------------------------------------------------
 plot_charge_boxes <- function(df, file, group, axis_title, title, subtitle, footer = CHARGE_FOOTER,
                               labels = NULL, notes = NULL, legend = NULL, legend_title = NULL,
-                              label_width = 24, x_max = NULL, value_labels = TRUE, colours = NULL) {
+                              label_width = 24, x_max = NULL, value_labels = TRUE, colours = NULL, distribution = TRUE, dens_share = 0.85) {
   need <- c(group, "standard_charge_negotiated_dollar")
   if (length(miss <- setdiff(need, names(df)))) stop("Missing column(s): ", paste(miss, collapse = ", "))
   if (!"row" %in% names(df)) df$row <- seq_len(nrow(df))
+  footer <- sub("middle 85%", sprintf("middle %d%%", round(100 * dens_share)), footer, fixed = TRUE)   # CHARGE_FOOTER names the share
   df <- df |> rename(charge = standard_charge_negotiated_dollar) |> filter(!is.na(charge), !is.na(.data[[group]]))
 
   # -------------------------------------------------------------------------------------------------------------
@@ -94,7 +99,14 @@ plot_charge_boxes <- function(df, file, group, axis_title, title, subtitle, foot
   # 2. Layout on a 1200 px wide canvas (y down) whose height follows the number of groups
   # -------------------------------------------------------------------------------------------------------------
   ROW <- 62; BW <- 40; half <- BW / 2; cap <- 7                           # fixed row height and box size
-  W <- 1200; TOP <- 172
+  W <- 1200
+  # With the distribution curve, a band sits under the subtitle (heading, then the curve, up to DENS_H px tall)
+  # and the box plots start below it; without it they start at 172 px as in the original chart
+  DENS_H <- 110; DENS_COL <- "#4C6A9C"
+  sub_lines <- length(strsplit(subtitle, "\n", fixed = TRUE)[[1]])
+  if (distribution) {
+    DENS_TOP <- ceiling(60 + 16.1 * sub_lines + 34); DENS_BASE <- DENS_TOP + DENS_H; TOP <- DENS_BASE + 44
+  } else TOP <- 172
   SANS <- "Lato"; SERIF <- "Playfair Display"
   INK <- "#5b5b5b"; INK_DARK <- "#4e4e4e"; GRID <- "#dddddd"
   px <- function(s) s / ggplot2::.pt; lw <- function(w) w / 0.75 / ggplot2::.pt
@@ -143,6 +155,19 @@ plot_charge_boxes <- function(df, file, group, axis_title, title, subtitle, foot
     }) |> ungroup()
   if (!value_labels) vlabels <- vlabels[0, ]
 
+  # Distribution of all rates on the box plots' x scale, scaled so its peak sits 18 px under the band's heading
+  if (distribution) {
+    d <- density(df$charge, from = XMIN, to = XMAX, n = 512)
+    curve <- tibble(x = xs(d$x), y = DENS_BASE - d$y / max(d$y) * (DENS_H - 18))
+    med_all <- median(df$charge)
+    med_y <- DENS_BASE - approx(d$x, d$y, med_all)$y / max(d$y) * (DENS_H - 18)
+    band <- quantile(df$charge, c((1 - dens_share) / 2, (1 + dens_share) / 2), names = FALSE)   # middle dens_share of rates
+    in_band <- d$x > band[1] & d$x < band[2]
+    shade <- bind_rows(tibble(x = xs(band[1]), y = c(DENS_BASE, DENS_BASE - approx(d$x, d$y, band[1])$y / max(d$y) * (DENS_H - 18))),
+                       curve[in_band, ],
+                       tibble(x = xs(band[2]), y = c(DENS_BASE - approx(d$x, d$y, band[2])$y / max(d$y) * (DENS_H - 18), DENS_BASE)))
+  }
+
   # Row labels: centred on the row, or just above centre with the note underneath
   rows <- tibble(y = yc, label = row_label, note = if (is.null(row_note)) NA_character_ else row_note)
 
@@ -177,6 +202,23 @@ plot_charge_boxes <- function(df, file, group, axis_title, title, subtitle, foot
     annotate("text", x = xs(x_ticks), y = BOTTOM + 16, label = dollars(x_ticks), vjust = 0, size = px(12), family = SANS, colour = "#666666") +
     annotate("text", x = (LEFT + RIGHT) / 2, y = BOTTOM + 44, label = "Negotiated charge (US$)", vjust = 0, size = px(12.5), family = SANS, colour = INK) +
     annotate("text", x = LEFT - 10, y = TOP - 14, label = axis_title, hjust = 1, vjust = 0, size = px(12.5), family = SANS, colour = INK)
+  if (distribution) {
+    p <- p +
+      # grid continues through the band so the curve lines up with the box plots
+      annotate("segment", x = xs(x_ticks[-1]), xend = xs(x_ticks[-1]), y = DENS_TOP + 8, yend = DENS_BASE, colour = GRID, linewidth = lw(1), linetype = "44") +
+      geom_polygon(data = shade, aes(x, y), fill = DENS_COL, alpha = 0.22, colour = NA) +
+      geom_line(data = curve, aes(x, y), colour = DENS_COL, linewidth = lw(1.8)) +
+      annotate("segment", x = LEFT, xend = RIGHT, y = DENS_BASE, yend = DENS_BASE, colour = "#999999", linewidth = lw(1)) +
+      # median of all rates: dashed drop line under the curve, label beside its top
+      annotate("segment", x = xs(med_all), xend = xs(med_all), y = med_y, yend = DENS_BASE, colour = DENS_COL, linewidth = lw(1.2), linetype = "32") +
+      annotate("label", x = xs(med_all) + 6, y = med_y + 4, label = paste("Median", dollars(med_all)), hjust = 0, vjust = 1,
+               size = px(11), family = SANS, fontface = "bold", colour = DENS_COL, fill = alpha("white", 0.85),
+               border.colour = NA, label.r = unit(0, "pt"), label.padding = unit(1, "pt")) +
+      annotate("text", x = LEFT, y = DENS_TOP, label = sprintf("Distribution of all %s", plural(nrow(df), "rate")),
+               hjust = 0, vjust = 0, size = px(12.5), family = SANS, colour = INK) +
+      annotate("text", x = RIGHT, y = DENS_TOP, hjust = 1, vjust = 0, size = px(12), family = SANS, colour = DENS_COL,
+               label = sprintf("Shaded: middle %d%% of rates, %s to %s", round(100 * dens_share), dollars(band[1]), dollars(band[2])))
+  }
   if (is.null(row_note)) {
     p <- p + geom_text(data = rows, aes(LEFT - 10, y, label = label), hjust = 1, vjust = 0.5, size = px(13), lineheight = 1.05, fontface = "bold", family = SANS, colour = INK)
   } else {
@@ -227,12 +269,14 @@ charge_subtitle <- function(df, col, noun, phrase) {
 # Rows = hospitals: hospital IDs on the axis, legend of hospital names
 # ---------------------------------------------------------------------------------------------------------------
 plot_negotiated_charges <- function(df, file, title = "Negotiated charges by hospital", subtitle = NULL,
-                                    footer = CHARGE_FOOTER, x_max = NULL, value_labels = TRUE, colours = NULL) {
+                                    footer = CHARGE_FOOTER, x_max = NULL, value_labels = TRUE, colours = NULL,
+                                    distribution = TRUE, dens_share = 0.85) {
   if (length(miss <- setdiff(c("hospital_name", "hospital_id"), names(df)))) stop("Missing column(s): ", paste(miss, collapse = ", "))
   hosp <- df |> distinct(hospital_id, hospital_name)
   if (anyDuplicated(hosp$hospital_id)) stop("Each hospital_id must have one hospital_name.")
   if (is.null(subtitle)) subtitle <- charge_subtitle(df, "hospital_id", "hospital", paste("at", plural(nrow(hosp), "hospital")))
   plot_charge_boxes(df, file, group = "hospital_id", axis_title = "Hospital ID", title = title, subtitle = subtitle,
                     footer = footer, legend = setNames(title_case(hosp$hospital_name), hosp$hospital_id),
-                    legend_title = "Hospital", x_max = x_max, value_labels = value_labels, colours = colours)
+                    legend_title = "Hospital", x_max = x_max, value_labels = value_labels, colours = colours,
+                    distribution = distribution, dens_share = dens_share)
 }

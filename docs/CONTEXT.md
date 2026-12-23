@@ -42,7 +42,7 @@ Both versions copy the OWID export's geometry (page size, margins, font sizes in
 | Suicide rates, men vs women | `R/Suicide.R` | `plots/suicide-rates-men-vs-women_ggplot.svg` | `d3/suicide_d3.html` |
 | Revenue by salesperson (box plots; Tableau rebuild, not OWID) | `R/Sales_by_Customer.R` | `plots/revenue-by-salesperson_ggplot.svg` | `d3/revenue_by_salesperson_d3.html` |
 | Negotiated charges by hospital (box plots, OWID-styled) | `R/Negotiated_Charges.R` | `plots/negotiated-charges-by-hospital_ggplot.svg` | — |
-| Negotiated charges, horizontal & ranked by median (no mean ± SD diamond; fixed 40 px boxes, canvas grows with rows) | `R/Negotiated_Charges_chart.R`: engine `plot_charge_boxes()` + `plot_negotiated_charges(df, file, …)` | `plots/negotiated-charges-ranked_ggplot.svg` (from data/negotiated_charges.csv) | — |
+| Negotiated charges, horizontal & ranked by median (no mean ± SD diamond; fixed 40 px boxes, canvas grows with rows; distribution curve of all rates on top with only the middle 85% shaded (`dens_share`), `distribution = FALSE` to drop) | `R/Negotiated_Charges_chart.R`: engine `plot_charge_boxes()` + `plot_negotiated_charges(df, file, …)` | `plots/negotiated-charges-ranked_ggplot.svg` (from data/negotiated_charges.csv) | — |
 | Negotiated charges by city / by payer category (same engine; need a `city` or `payer_category` column, which data/negotiated_charges.csv lacks) | `R/Negotiated_Charges_by_City.R`, `R/Negotiated_Charges_by_Payer.R` (`Rscript <file> in.csv out.svg`) | — | — |
 | Erasmus+ youth meetings abroad (polar area, 1901 census plate style) | `R/Erasmus_Mobility.R` (data: `R/Erasmus_data.R`) | `plots/erasmus-youth-meetings-abroad_ggplot.svg` | — |
 | Dissatisfaction with standard of living vs GDP | `R/Dissatifaction_gdp.R` | `plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg` | — |
@@ -149,6 +149,26 @@ Headlines come from the data (share of births, 1950 → 2023):
 - Each pyramid SVG is about 3.8 MB (151 yearly outlines). The README embeds only the World and Europe charts and links the country charts.
 - The disk was nearly full during this work. A failed `pak::pak("PPgp/wpp2024")` install left ~830 MB of partial downloads in the R temp folder and pak's cache, which were removed. Avoid installing the full package.
 
+## Negotiated charges charts
+
+- `R/Negotiated_Charges.R` is the original vertical chart: one box per hospital, in hospital-ID order, with a mean ± 1 SD diamond. It is self-contained and left as committed.
+- `R/Negotiated_Charges_chart.R` holds the horizontal, ranked design as functions:
+  - `plot_charge_boxes(df, file, group, axis_title, title, subtitle, …)` is the shared drawing code. Any column can be the rows; rows are ordered by median, lowest at the top.
+  - `plot_negotiated_charges(df, file, …)` draws one row per hospital, with IDs on the axis and a legend of names in chart order. Output: `plots/negotiated-charges-ranked_ggplot.svg`.
+- `R/Negotiated_Charges_by_City.R` (`plot_charges_by_city`, column `city_col = "city"`) and `R/Negotiated_Charges_by_Payer.R` (`plot_charges_by_payer`, column `payer_col = "payer_category"`) source the chart file. Each row is labelled with its name plus a grey note of hospital and rate counts, and there's no legend. Both also run from the shell: `Rscript <file> in.csv out.svg`. `data/negotiated_charges.csv` has neither column, so they have only been tested on a scratch copy with made-up values, and there are no charts in `plots/` or the README yet.
+- Layout rules (all in `plot_charge_boxes`):
+  - **Rows:** boxes are a fixed 40 px in 62 px rows, so the canvas grows taller with each row (1200 px wide, at least 900 px tall).
+  - **Margins:** the left margin widens to fit the row labels. Without a legend, the plot runs to x = 1140.
+  - **Colours:** colours follow the group, not its rank (OWID palette, interpolated past 12 groups).
+  - **Value labels:** labels for the median, Q1 and Q3 sit under each box, and whisker-end labels sit beside the caps. Labels that would overlap or run off the plot are dropped.
+- Distribution band (`distribution = TRUE`):
+  - **The curve:** a kernel density of all rates (R's default bandwidth) sits above the box plots on the same x scale.
+  - **Shading:** only the middle `dens_share` of rates (default 0.85, i.e. the 7.5th–92.5th percentile) is shaded. A label at the top right of the band gives that range, and the footer's "middle 85%" is rewritten to match.
+  - **Median:** a dashed median line with a "Median $X" label.
+  - **Height:** the band adds about 110 px. With `distribution = FALSE` the chart matches the earlier layout, except for the footer note.
+- Fonts: svglite substitutes its own fallbacks for Lato and Playfair Display, which aren't installed. Bold text came out as "Noto Sans Syriac", which browsers lack, so it showed as a serif. The engine passes `system_fonts = list(Lato = "Helvetica", "Playfair Display" = "Georgia")` and rewrites those names to the OWID font stacks. `R/Negotiated_Charges.R` still has the old problem.
+- In ggplot2 4, `annotate("label")` ignores `label.size = 0`; use `border.colour = NA`. The `geom_label` value labels still use `label.size` and print a deprecation warning.
+
 ## Checking changes
 
 SVGs can be rasterised quickly with `qlmanage -t -s 1200 -o <dir> file.svg` (ImageMagick fails on the fonts). JS syntax: `node --check` on the extracted script.
@@ -170,4 +190,4 @@ Headless Chrome can't load the web fonts inside the R SVGs, so they render with 
 
 - `renv` reports "The project is out-of-sync"; run `renv::status()` / `renv::snapshot()` when convenient. `ipumsr` 0.10.0 was installed with `pak` and added to `R/packages.R`, but isn't in `renv.lock` yet.
 - Data folders are nested under the poverty dataset (see above).
-- Uncommitted: `R/Household_Types_data.R`, plus edits to `R/packages.R`, `.gitignore` and this file.
+- Uncommitted: the household, US births, Europe/world pyramid and negotiated-charges (`Negotiated_Charges_chart.R`, `_by_City.R`, `_by_Payer.R`, ranked SVG) work, plus edits to `R/packages.R`, `.gitignore`, `README.md` and this file. Check `git status` for the current list.

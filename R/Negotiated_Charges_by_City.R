@@ -17,7 +17,8 @@ invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 source("R/Negotiated_Charges_chart.R")
 
 plot_charges_by_city <- function(df, file, city_col = "city", title = "Negotiated charges by city", subtitle = NULL,
-                                 footer = CHARGE_FOOTER, x_max = NULL, value_labels = TRUE, colours = NULL) {
+                                 footer = CHARGE_FOOTER, x_max = NULL, value_labels = TRUE, colours = NULL,
+                                 distribution = TRUE, dens_share = 0.85) {
   if (!city_col %in% names(df)) stop("Missing column: ", city_col)
   df <- df |> mutate(.city = trimws(as.character(.data[[city_col]]))) |> filter(!is.na(.city), .city != "")
 
@@ -30,7 +31,8 @@ plot_charges_by_city <- function(df, file, city_col = "city", title = "Negotiate
 
   if (is.null(subtitle)) subtitle <- charge_subtitle(df, ".city", "city", paste("in", plural(nrow(counts), "city", "cities")))
   plot_charge_boxes(df, file, group = ".city", axis_title = "City", title = title, subtitle = subtitle, footer = footer,
-                    labels = labels, notes = notes, x_max = x_max, value_labels = value_labels, colours = colours)
+                    labels = labels, notes = notes, x_max = x_max, value_labels = value_labels, colours = colours, distribution = distribution,
+                    dens_share = dens_share)
 }
 
 if (sys.nframe() == 0) {

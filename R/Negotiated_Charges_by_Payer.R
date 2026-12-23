@@ -18,7 +18,8 @@ invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 source("R/Negotiated_Charges_chart.R")
 
 plot_charges_by_payer <- function(df, file, payer_col = "payer_category", title = "Negotiated charges by payer category",
-                                  subtitle = NULL, footer = CHARGE_FOOTER, x_max = NULL, value_labels = TRUE, colours = NULL) {
+                                  subtitle = NULL, footer = CHARGE_FOOTER, x_max = NULL, value_labels = TRUE, colours = NULL,
+                                 distribution = TRUE, dens_share = 0.85) {
   if (!payer_col %in% names(df)) stop("Missing column: ", payer_col)
   df <- df |> mutate(.payer = trimws(as.character(.data[[payer_col]]))) |> filter(!is.na(.payer), .payer != "")
 
@@ -31,7 +32,8 @@ plot_charges_by_payer <- function(df, file, payer_col = "payer_category", title 
 
   if (is.null(subtitle)) subtitle <- charge_subtitle(df, ".payer", "category", paste("across", plural(nrow(counts), "payer category", "payer categories")))
   plot_charge_boxes(df, file, group = ".payer", axis_title = "Payer category", title = title, subtitle = subtitle, footer = footer,
-                    labels = labels, notes = notes, x_max = x_max, value_labels = value_labels, colours = colours)
+                    labels = labels, notes = notes, x_max = x_max, value_labels = value_labels, colours = colours, distribution = distribution,
+                    dens_share = dens_share)
 }
 
 if (sys.nframe() == 0) {

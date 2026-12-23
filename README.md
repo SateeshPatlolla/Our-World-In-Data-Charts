@@ -204,11 +204,24 @@ Charts from other sources, rebuilt in the same way.
 </td>
 <td width="50%" valign="top">
 <a href="plots/negotiated-charges-ranked_ggplot.svg"><img src="plots/negotiated-charges-ranked_ggplot.svg" alt="Negotiated charges by hospital, ranked by median" width="100%"></a>
-<br><b>Negotiated charges, ranked by median</b><br><sub>Horizontal version, built by a reusable function</sub><br><a href="R/Negotiated_Charges_chart.R">R script</a>
+<br><b>Negotiated charges, ranked by median</b><br><sub>Horizontal version with the distribution of all rates on top, built by a reusable function</sub><br><a href="R/Negotiated_Charges_chart.R">R script</a>
 </td>
 </tr>
 </table>
 
+The ranked chart's function works for any number of hospitals. The same design also draws [by city](R/Negotiated_Charges_by_City.R) and [by payer category](R/Negotiated_Charges_by_Payer.R). Those two need a `city` or `payer_category` column, which `data/negotiated_charges.csv` doesn't have, so there are no example charts for them yet.
+
 ## Running the scripts
 
 Run R scripts from the project root, for example `Rscript R/Ozone.R`. `renv` and [`R/packages.R`](R/packages.R) install the packages they need. The D3 pages are self-contained: open them in a browser.
+
+The negotiated-charges chart files define functions. Source one and pass it a dataframe, or run the city and payer files with a CSV in and an SVG out:
+
+```r
+source("R/Negotiated_Charges_chart.R")
+plot_negotiated_charges(read.csv("data/negotiated_charges.csv"), "plots/negotiated-charges-ranked_ggplot.svg")
+```
+```sh
+Rscript R/Negotiated_Charges_by_City.R  data/your_file.csv plots/negotiated-charges-by-city_ggplot.svg
+Rscript R/Negotiated_Charges_by_Payer.R data/your_file.csv plots/negotiated-charges-by-payer_ggplot.svg
+```
