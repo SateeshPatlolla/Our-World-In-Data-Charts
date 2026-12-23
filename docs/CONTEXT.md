@@ -42,7 +42,8 @@ Both versions copy the OWID export's geometry (page size, margins, font sizes in
 | Suicide rates, men vs women | `R/Suicide.R` | `plots/suicide-rates-men-vs-women_ggplot.svg` | `d3/suicide_d3.html` |
 | Revenue by salesperson (box plots; Tableau rebuild, not OWID) | `R/Sales_by_Customer.R` | `plots/revenue-by-salesperson_ggplot.svg` | `d3/revenue_by_salesperson_d3.html` |
 | Negotiated charges by hospital (box plots, OWID-styled) | `R/Negotiated_Charges.R` | `plots/negotiated-charges-by-hospital_ggplot.svg` | — |
-| Negotiated charges, horizontal & ranked by median (function, any number of hospitals, same CSV columns; no mean ± SD diamond) | `R/Negotiated_Charges_chart.R` → `plot_negotiated_charges(df, file, …)` | `plots/negotiated-charges-ranked_ggplot.svg` (from data/negotiated_charges.csv) | — |
+| Negotiated charges, horizontal & ranked by median (no mean ± SD diamond; fixed 40 px boxes, canvas grows with rows) | `R/Negotiated_Charges_chart.R`: engine `plot_charge_boxes()` + `plot_negotiated_charges(df, file, …)` | `plots/negotiated-charges-ranked_ggplot.svg` (from data/negotiated_charges.csv) | — |
+| Negotiated charges by city / by payer category (same engine; need a `city` or `payer_category` column, which data/negotiated_charges.csv lacks) | `R/Negotiated_Charges_by_City.R`, `R/Negotiated_Charges_by_Payer.R` (`Rscript <file> in.csv out.svg`) | — | — |
 | Erasmus+ youth meetings abroad (polar area, 1901 census plate style) | `R/Erasmus_Mobility.R` (data: `R/Erasmus_data.R`) | `plots/erasmus-youth-meetings-abroad_ggplot.svg` | — |
 | Dissatisfaction with standard of living vs GDP | `R/Dissatifaction_gdp.R` | `plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg` | — |
 | Population change in Europe, 2022–2023 (map) | `R/Population_change_Europe.R` | `plots/europe_population_change_r.png` | `d3/europe_population_change_d3.html` |
