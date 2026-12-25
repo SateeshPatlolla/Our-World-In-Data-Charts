@@ -1,0 +1,46 @@
+kind,disaster,year,text,x,y,anchor,size,colour,arrow_from,bend
+band,,0,"In the 20th century an annual death toll in the millions was common,|usually as the result of floods, droughts or famine.",248,211,start,24,#1a1a1a,,0
+band,,0,"Now, in most years 10,000 - 20,000 die. Years with very|large-scale events record tens to hundreds of thousands.",1042,213,start,24,#1a1a1a,,0
+inside,All disasters,1900,1.2 M,261,335,middle,19,#ffffff,,0
+inside,All disasters,1920,707k,459.5,351,middle,19,#ffffff,,0
+inside,All disasters,1928,3 M,566.5,336,middle,19,#ffffff,,0
+inside,All disasters,1942,1.6 M,703,335,middle,18.5,#ffffff,,0
+inside,All disasters,1959,2 M,868.5,336,middle,19,#ffffff,,0
+inside,All disasters,1965,1.6 M,931,335,middle,18.5,#ffffff,,0
+inside,All disasters,1983,460k,1097,333,middle,13.5,#ffffff,,0
+inside,All disasters,2008,235k,1338,342,middle,11,#ffffff,,0
+band,All disasters,1921,1.2 million,319,379,start,23.5,#333333,425 371,-0.25
+band,All disasters,1931,3.72 million,398,412,start,23.5,#333333,522 408,0.2
+band,All disasters,1943,1.9 million,668.5,413,start,23.5,#333333,717 394,-0.2
+band,All disasters,2010,"318,000",1326,384,start,23.5,#333333,1366 364,0
+tiny,All disasters,2015,"23,000",1405,259,start,11,#333333,,0
+tiny,All disasters,2016,"8,000",1414,269,start,11,#333333,,0
+tiny,All disasters,2017,"10,000",1424,280,start,11,#333333,,0
+tiny,All disasters,2018,"12,000",1434,290,start,11,#333333,,0
+tiny,All disasters,2019,"12,000",1444,301,start,11,#333333,,0
+tiny,All disasters,2020,"15,000",1455,311,start,11,#333333,,0
+note,Droughts,1900,1.26 million deaths|1900 Bengal famine,273,451,start,21.7,#4d4d4d,268 448,0.35
+note,Droughts,1942,1.5 million deaths|1942 Indian famine,722,449,start,21.7,#4d4d4d,717 452,0.3
+note,Droughts,1928,3 million deaths|1928 Chinese drought,485.5,605,end,21.7,#4d4d4d,489 599,0.25
+note,Droughts,1943,1.9 million deaths|1943 Bangladeshi famine,657,596,start,21.7,#4d4d4d,738 578,-0.3
+note,Droughts,1965,1.5 million deaths|1965 Indian famine,917,592,start,21.7,#4d4d4d,,0
+note,Droughts,1983,"450,000 deaths|1983 Ethiopian famine",1118,571,start,21.7,#4d4d4d,1112 569,-0.25
+note,Droughts,2010,"20,000 deaths|2010 Somalian famine",1375,556,start,21.7,#4d4d4d,1371 549,-0.3
+note,Floods,1931,3.7 million deaths|1931 China floods,502,752,end,21.7,#4d4d4d,507 749,0.25
+note,Floods,1939,"500,000 deaths|1939 China floods",647,755,start,21.7,#4d4d4d,668 737,0.35
+note,Floods,1959,2 million deaths|1959 China floods and famine,876,754,start,21.7,#4d4d4d,871 751,-0.25
+note,Floods,1999,"35,000 deaths|1999 Vargas flood, Venezuela",1257,715,start,21.7,#4d4d4d,1252 712,-0.3
+note,Earthquakes,1920,"183,000 deaths|1920 Gansu, China",447,872,end,21.7,#4d4d4d,452 868,0.25
+note,Earthquakes,1923,"151,000 deaths|1923 Tokyo, Japan",502,870,start,21.7,#4d4d4d,497 866,-0.25
+note,Earthquakes,1976,"277,000 deaths|1976 Tangshan, China",1008,873,end,21.7,#4d4d4d,1013 869,0.25
+note,Earthquakes,2004,"227,000 deaths|2004 Boxing Day tsunami",1292,870,end,21.7,#4d4d4d,1297 866,0.25
+note,Earthquakes,2010,"227,000 deaths|2010 Haiti earthquake",1380,870,start,21.7,#4d4d4d,1375 866,-0.25
+note,Volcanic activity,1902,"38,690 deaths|Mount Pelée, Martinique",271,987,start,21.7,#4d4d4d,,0
+note,Volcanic activity,1985,"21,800 deaths|Armero, Colombia",1101,989,start,21.7,#4d4d4d,,0
+note,Storms,1922,"100,000 deaths|1922 cyclone, China",476,1114,end,21.7,#4d4d4d,481 1110,0.25
+note,Storms,1970,"304,000 deaths|1970 cyclone, Bangladesh",960.5,1116,end,21.7,#4d4d4d,965 1112,0.25
+note,Storms,1991,"146,000 deaths|1991 cyclone, Bangladesh",1027,1112,start,21.7,#4d4d4d,1180 1108,0.25
+note,Storms,2008,"141,000 deaths|2008 Cyclone Nargis, Myanmar",1336,1113,start,21.7,#4d4d4d,,0
+note,Extreme temperature,2003,"75,000 deaths|2003 European heatwave",1298.5,1221,end,21.7,#4d4d4d,,0
+note,Extreme temperature,2010,"57,000 deaths|2010 Russian heatwave",1346,1221,start,21.7,#4d4d4d,,0
+note,Wildfires,0,"Wildfires can cause significant economic, ecological and infrastructural damage. But death tolls are typically low.",301.5,1421,start,24,#4d4d4d,,0

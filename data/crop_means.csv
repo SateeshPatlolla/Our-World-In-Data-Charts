@@ -1,0 +1,9 @@
+crop,scenario,mean_pct,label,label_dx,label_dy,anchor
+Maize,RCP2.6,-6.4,-6.4%,-36.5,20.0,middle
+Maize,RCP8.5,-24.0,-24%,-37.5,18.0,middle
+Wheat,RCP2.6,9.0,+9%,-26.5,-14.5,middle
+Wheat,RCP8.5,18.0,+18%,0.0,-18.0,middle
+Soybean,RCP2.6,2.0,+2%,-32.0,-18.5,middle
+Soybean,RCP8.5,-2.0,-2%,-23.5,18.0,middle
+Rice,RCP2.6,3.0,+3%,-31.0,-18.0,middle
+Rice,RCP8.5,2.0,+2%,-26.0,-15.0,middle

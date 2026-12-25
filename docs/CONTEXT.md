@@ -49,6 +49,10 @@ Both versions copy the OWID export's geometry (page size, margins, font sizes in
 | Population change in Europe, 2022–2023 (map) | `R/Population_change_Europe.R` | `plots/europe_population_change_r.png` | `d3/europe_population_change_d3.html` |
 | People counted outside their province of birth, 1901 (polar area; Italian census plate, not OWID) | `R/Census_1901.R` | `plots/abitanti-censiti-fuori-provincia-1901_ggplot.svg` | `d3/census1901_d3.html` |
 | U.S. household types, 1976–2021 (ranked stacked area; FlowingData rebuild, not OWID) | `R/Household_Types_Ranked_Area.R` (data: `R/Household_Types_data.R`) | `plots/household-types-ranked-area_ggplot.svg` | — |
+| How climate change could affect global crop yields (dot plots, 4 crops × 2 scenarios) | `R/Crop_Yields.R` | `plots/climate-change-crop-yields_ggplot.svg` | `d3/crop_yields_d3.html` |
+| Global deaths from disasters, 1900–2020 (bubble timeline) | `R/Disaster_Deaths.R` | `plots/global-deaths-from-disasters_r.svg` | `d3/disaster_deaths_d3.html` |
+| Fossil fuel subsidies, 2022: where the IMF's $7 trillion comes from (stacked bars) | `R/Fossil_Fuel_Subsidies.R` | `plots/fossil-fuel-subsidies-2022_ggplot.svg` | `d3/fossil_fuel_subsidies_d3.html` |
+| Carbon footprint of protein-rich foods (ridgeline) | `R/Protien_Footprint.R` (sic) | `plots/carbon-footprint-protein-foods_r.svg` | `d3/protein_footprint_d3.html` |
 
 R scripts draw on a pixel canvas (`scale_y_reverse()` + `coord_fixed()` over `0..W × 0..H`), write with `svglite(width = W/72, height = H/72)`, then rewrite the `pt` page size to px. When refactoring a script (e.g. moving inline data to a CSV), verify the SVG is byte-identical with `cmp` against the previous output.
 
@@ -79,9 +83,14 @@ Per-chart data files and their provenance:
 | `data/household_types_digitized.csv` | Shares digitized from the published chart (±0.5 pp); what `Household_Types_Ranked_Area.R` currently reads. |
 | `data/household_types_ipums.csv` | Built by `R/Household_Types_data.R` from an IPUMS-CPS ASEC extract (1976–2021, `ASECWTH`), submitted via `ipumsr` (needs `IPUMS_API_KEY`). Raw extract cached in git-ignored `data/ipums-cps/` (IPUMS terms forbid redistribution). Household types come from RELATE groups (head / spouse / child / other relative / non-relative), first match wins: one-person, composite, extended, married ± children, single parent by sex. Children of any age by default (`CHILD_MAX_AGE`). The script checks RELATE/SEX/GQ codes against the extract's labels and prints a comparison with the digitized values. Not yet run against real data. |
 | `data/world_population_by_age_sex_1950_2100.csv` | UN WPP 2024 (wpp2024 package), world, single-year ages 0–100 by sex, 1950–2100 (estimates to 2023, medium variant after). |
+| `data/crop_models.csv`, `data/crop_means.csv` | Jägermeyr et al. (2021), via the OWID chart. One row per crop model (12 per crop × scenario), values read off the published dots. `visible_in_source = False` marks dots hidden under a mean bar or another dot; those values were inferred so the group mean holds. `crop_means.csv` holds the published means plus the label text and its offset (`label_dx`, `label_dy`). |
+| `data/disaster_deaths.csv` | EM-DAT (CRED / UCLouvain) via OWID, World totals 1900–2020: disaster, row, year, deaths, reported. 1,089 rows (9 types × 121 years). 278 have `reported = False`, meaning no recorded deaths; they're drawn at `R_MIN` and shown as "–" in the tooltip. |
+| `data/disaster_annotations.csv` | Every label on the disasters chart, **shared by the R and D3 versions**: kind (`band` = text in the grey band, `inside` = figure inside a bubble, `note` = label beside a bubble, `tiny` = stacked labels for recent years with a drop arrow), disaster, year, text, x, y, anchor, size, colour, `arrow_from` ("x y", optional curved arrow to the bubble edge), `bend` (curvature of that arrow). |
+| `data/fossil_fuel_subsidies_2022.csv` | Black et al. (2023), IMF Fossil Fuel Subsidies Data: 2023 Update, as broken down in the OWID chart. One row per component (3 explicit, 3 implicit): share_pct, label, description, policy, text_colour (`light`/`dark` for text inside the bar). Bar widths are computed from `share_pct`. The D3 tooltip turns shares into dollars with `TOTAL_TN = 7` (trillion). |
+| `data/protein_footprint_curves.csv`, `data/protein_footprint_foods.csv` | Poore & Nemecek (2018), via the OWID chart. The curves were **traced from the published chart** (food, order, emissions_kgco2eq, relative_production; about 2,250 points), not recomputed from the study's farm data. `foods` holds colour, median (blank for the "Sum of all" row) and the curve's start/end. |
 | `data/europe_population_by_age_sex_1950_2100.csv` | Built by `R/Europe_Population_data.R`: same columns plus `location`, for Europe (UN region 908) and the 5 most populous European countries in 2023. The full wpp2024 package is ~1 GB unpacked, so the script downloads only `popAge1dt.rda`, `popprojAge1dt.rda` (year stored as text) and `UNlocations.txt` (~50 MB) into git-ignored `data/wpp2024/`. The same files reproduce the world CSV exactly. |
 
-The D3 pages **embed their data** as a `const DATA = …` literal. They don't read the CSVs, so after changing data, regenerate the embedded JSON.
+The D3 pages **embed their data** and don't read the CSVs. The older pages use a `const DATA = …` JSON literal, so after changing data, regenerate the embedded JSON. The four pages added on 2026-12-24 (crop yields, disasters, fossil fuel subsidies, protein footprint) instead paste the CSV text verbatim into `d3.csvParse(`…`, d3.autoType)`. Their embedded tables matched `data/*.csv` exactly when checked, so after changing one of those CSVs, paste the new text in.
 
 ## D3 conventions
 
@@ -104,6 +113,24 @@ Used in `Poverty_by_Region_d3.html` and all three `births_*_d3.html` pages:
 `lifeexp_d3.html` (line + dots) uses dot-only hover: invisible `r = 4` hit circles in a `g.hover` (no full-area overlay rect, no vertical rule). The tooltip sits 10 px beside the hovered dot (flips left near the right edge, vertically centred on the dot and clamped to the page).
 
 `Who_Americans_Spend_Time_With_d3.html` (small multiples) uses a lighter variant: header "37 (Age)" / "in hours per day", rows sorted by value with the highest first, values like `3.61 h`. The cursor and dots appear only in the hovered panel.
+
+### Pages added on 2026-12-24 (crop yields, disasters, fossil fuel subsidies, protein footprint)
+
+These four share a newer page template:
+
+- **Tooltip:** an HTML `div.tip` (not drawn in the SVG) with an `h4` header plus a grey `small` subtitle, then a `table`. It uses round `.sw` swatches, `.v` for right-aligned bold values, `tr.dim` for secondary rows, `tr.sep` for a rule above a row, and `.note` for a small grey footnote. It sits 16 px right of the pointer and flips left near the edge.
+- **Highlight:** hovered marks stay at full opacity and everything else fades to 0.25–0.35.
+- **Hover layers and export:** they don't use `class="hover"`. Disasters and protein put the hit rects and the dashed guide line in `class="ui"`, and `exportSVG()` removes `.ui`. Crop yields and fossil fuel subsidies have no extra layers: their export just strips the `opacity` (crop) or `fill-opacity` (fossil) attributes that hover leaves behind. Disasters and protein strip `opacity` too. In crop yields, a scenario unticked with the checkboxes stays hidden (`display:none`) in the download.
+- **Sizing:** crop yields (1201 × 770) and fossil fuel subsidies (1283 × 728) are fixed-size SVGs. Disasters (1650 × 1595) and protein (1946 × 1900) are drawn in the original's pixel space and scaled down by `viewBox` with `width:100%` inside a 1240 / 1300 px `.wrap`. Their export sets `width`/`height` back to full size.
+- **Text:** multi-line text comes from `|`-separated strings in the CSVs. Mixed-style lines (bold "Source:", italic *Science*, link-coloured "CC-BY") are built from `tspan`s.
+- **Arrows:** SVG `<marker>`s in `defs`.
+
+Per-page interaction:
+
+- **Crop yields:** hover a dot for that crop model's value. "Hidden in the source" dots get a note saying their value was inferred. Hover a mean bar for the mean, the range and how many models show a gain. Checkboxes under the chart show or hide each scenario.
+- **Disasters:** hover anywhere along a row to pick a year. A dashed guide marks it, every type's bubble for that year stays lit, and the tooltip lists all types by deaths with an "All disasters" total.
+- **Fossil fuel subsidies:** hovering a component highlights it in both bars. The tooltip shows its share, ≈ dollars (share × $7 trillion), description and policy lever.
+- **Protein footprint:** hover a ridge for the production at the cursor's footprint as % of that food's peak, plus its median. A guide line runs from the baseline to the curve.
 
 ## Births-by-mother's-age charts
 
@@ -169,6 +196,20 @@ Headlines come from the data (share of births, 1950 → 2023):
 - Fonts: svglite substitutes its own fallbacks for Lato and Playfair Display, which aren't installed. Bold text came out as "Noto Sans Syriac", which browsers lack, so it showed as a serif. The engine passes `system_fonts = list(Lato = "Helvetica", "Playfair Display" = "Georgia")` and rewrites those names to the OWID font stacks. `R/Negotiated_Charges.R` still has the old problem.
 - In ggplot2 4, `annotate("label")` ignores `label.size = 0`; use `border.colour = NA`. The `geom_label` value labels still use `label.size` and print a deprecation warning.
 
+## Crop yields, disasters, fossil fuel subsidies and protein footprint charts
+
+All four follow the pixel-canvas convention, and each R script uses **the same coordinates as its D3 page**, so a layout change has to be made in both. They read the CSVs in `data/` (no inline data) and differ in how they build text:
+
+- **ggtext style** (`Crop_Yields.R`, `Fossil_Fuel_Subsidies.R`): `annotate("text")` helpers plus `annotate("richtext")` for mixed colour and weight. They call `Sys.setlocale("LC_CTYPE", "C.UTF-8")` first so the Unicode text (CO₂, Jägermeyr, curly quotes) survives. Output names end in `_ggplot.svg`.
+- **Collected text table** (`Disaster_Deaths.R`, `Protien_Footprint.R`): `txt()` / `seg()` append rows to global `TX` / `SEG` lists, which are drawn at the end with one `geom_text` / `geom_path`. Mixed-style lines use `pieces()`, which measures each piece with `systemfonts::string_width()` and places them side by side. They write with `svglite(web_fonts = NULL)`. Output names end in `_r.svg`, unlike the `_ggplot.svg` used everywhere else.
+
+Per chart:
+
+- **Crop yields:** y is 0% at 430.25 px with 120 percentage points over 445.3 px. Dots that would overlap (closer than 3.6 px) are nudged sideways in alternating 2.4 px steps, using the same rule in R and JS. Mean bars are 77.5 × 7.4 px. Dots are drawn as 20-point polygons so their radius is exact.
+- **Disasters:** bubble **area** is proportional to deaths (`R_PER_SQRT = 76 / sqrt(3.7e6)`, minimum radius 1.5 px). All fills are drawn first, then all outlines, so small years nested inside big ones stay visible. Outlines are the fill darkened by `0.7^0.9` (white for All disasters and Floods). Row positions and colours are hard-coded (`rows` in R, `ROWS` in JS). The R SVG is about 2.6 MB.
+- **Fossil fuel subsidies:** segment widths are `share_pct` scaled across x = 102.1–1227.35. The top bar holds labels for the wide segments. Production subsidies and Foregone VAT are labelled below it with arrows. The bottom bar repeats the segments with policy levers. The "18%" heading is computed from the explicit shares, but "77% — $5.7 trillion" is hard-coded text. The R script makes the title serif with `p$layers[[2]]$aes_params$family <- SERIF`, which breaks if layers are reordered.
+- **Protein footprint:** x is 0–30 kgCO₂eq over 390.5–1767.5 px. Each ridge is `relative_production × 100 px` above its baseline (`BASE`, 13 rows). Median dots sit at half the curve height at the median, interpolated with `approx()` in R. Median labels, row labels and annotation positions are hard-coded (`LAB`/`ML` in R, `LABEL`/`MEDIAN_LABEL` in JS). Body text uses **Lato Light** (weight 300), unlike the other charts.
+
 ## Checking changes
 
 SVGs can be rasterised quickly with `qlmanage -t -s 1200 -o <dir> file.svg` (ImageMagick fails on the fonts). JS syntax: `node --check` on the extracted script.
@@ -186,8 +227,38 @@ Headless Chrome can't load the web fonts inside the R SVGs, so they render with 
 - **Household types: switch to IPUMS data.** Run `R/Household_Types_data.R` once an `IPUMS_API_KEY` is set (see the script header), and review the printed comparison with the digitized shares. Then point `Household_Types_Ranked_Area.R` at `data/household_types_ipums.csv`, set `LABEL_START`/`LABEL_END` to `NULL`, and replace the "VALUES DIGITIZED…" corner text. Not done yet.
 - **Sales_by_Customer replacement data.** If wanting a TidyTuesday source, the closest fit is Diwali Sales Data (2023-11-14, `data/2023/2023-11-14/diwali_sales_data.csv`): 11,251 purchases, `Amount` in INR (188–23,952, 12 NA). Group by `Occupation` (15) or `State` (16). Would need dot sampling/transparency and new `ys()` range, ticks, `ORDER`/`COLOURS`, legend. Offered to the user, not done.
 
+- **`plots/Pandemics-Timeline-Death-Tolls-OWID.png`** (5861 × 8000, 4.3 MB, untracked) is OWID's "A timeline of pandemics" chart. No R script or D3 page uses it, so it looks like a reference image for a future rebuild. It's not in the README. Ask the user what it's for.
+- **Small things to check in the 2026-12-24 charts:**
+  - `R/Protien_Footprint.R` is misspelled. Renaming it means updating the README link.
+  - Disasters and protein write `_r.svg` instead of `_ggplot.svg`.
+  - The fossil fuel CSV's Foregone VAT lever reads "Redact VAT exemptions". It may be copied from the original, or it may be a typo for "Remove".
+
 ## Known loose ends
 
 - `renv` reports "The project is out-of-sync"; run `renv::status()` / `renv::snapshot()` when convenient. `ipumsr` 0.10.0 was installed with `pak` and added to `R/packages.R`, but isn't in `renv.lock` yet.
 - Data folders are nested under the poverty dataset (see above).
-- Uncommitted: the household, US births, Europe/world pyramid and negotiated-charges (`Negotiated_Charges_chart.R`, `_by_City.R`, `_by_Payer.R`, ranked SVG) work, plus edits to `R/packages.R`, `.gitignore`, `README.md` and this file. Check `git status` for the current list.
+- `README.html` and `README_files/` were at one point untracked files of unknown origin (likely an RStudio README preview). They're not in the current tree; if they reappear, consider adding them to `.gitignore`.
+
+## History
+
+Dated record of the work in this repo, newest first. Commits are the user's own.
+
+- **Uncommitted as of 2026-12-24 · Four new OWID charts**
+  - Added crop yields under climate change, global deaths from disasters, fossil fuel subsidies 2022, and the carbon footprint of protein-rich foods. Each has an R script, an SVG, a D3 page and CSVs in `data/`.
+  - Added all four to the README: protein footprint and crop yields under Food and farming, fossil fuel subsidies and disasters under Environment.
+  - Documented them in this file.
+
+- **Committed 2026-12-22 and 12-23 · Negotiated charges, reusable charts** (`bfc9b98`, `8905789`)
+  - **Ranked chart:** turned the hospital box-plot chart into functions in `R/Negotiated_Charges_chart.R`. It's horizontal and ranked by median, has no mean ± SD diamond, and keeps fixed 40 px boxes, so the canvas grows with each hospital.
+  - **City and payer charts:** added `R/Negotiated_Charges_by_City.R` and `R/Negotiated_Charges_by_Payer.R` on the shared drawing code (`plot_charge_boxes`). They're still waiting on data with `city` / `payer_category` columns.
+  - **Distribution band:** added a curve of all rates on top, with only the middle 85% shaded (`dens_share`).
+  - **Fonts:** fixed the svglite font fallback, which had turned bold labels into a serif.
+  - `R/Negotiated_Charges.R` (the vertical original) is unchanged.
+- **Committed 2026-12-22 · Population pyramids, US births, household data** (`c0eca35`)
+  - **Pyramids:** `R/Europe_Population_data.R` and `R/Europe_Population_Pyramid.R` draw pyramids for Europe and its five most populous countries from UN WPP 2024 files (not the full `wpp2024` package; see the disk-space note above).
+  - **US births:** `R/US_Births_Ranked_Area.R` applies the household chart's ranked-area design to US births by mother's age.
+  - **Household data:** `R/Household_Types_data.R` builds the IPUMS-CPS extract and household classification. It hasn't been run yet; it needs `IPUMS_API_KEY`.
+  - **Unresolved:** "include the data for 2021, 2022 and 2023" (it's unclear which chart that meant).
+- **Committed 2026-12-19 · README** (`bb69eeb`, `73ece4c`). This file was started on 2026-12-05.
+  - Wrote the README gallery, grouped by category, with charts embedded.
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fossil fuel subsidies: where do the IMF's $7 trillion come from?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,700&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#e9e8e3; font-family: Lato, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { width:1283px; margin:16px auto; position:relative; }
+  #chart svg { display:block; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .seg { cursor:pointer; }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font:13px Lato, Arial, sans-serif; color:#333; opacity:0; transition:opacity .1s; min-width:250px; max-width:320px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; vertical-align:top; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; white-space:nowrap; }
+  .tip tr.dim td { color:#888; } .tip tr.dim td.v { font-weight:400; }
+  .tip tr.sep td { border-top:1px solid #eee; padding-top:4px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; border:1px solid rgba(0,0,0,.3); }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// Dataframe: components of the IMF's 2022 fossil fuel subsidy estimate (Black et al. 2023), shares of the $7 trillion total.
+// Label, description and policy lines are separated by "|".
+const df = d3.csvParse(`component,group,share_pct,label,description,policy,text_colour
+Production subsidies,explicit,4,Production|subsidies (4%),Support for fossil fuel|producers to reduce costs,Cut support|for producers,dark
+Consumption subsidies,explicit,14,Consumption|subsidies (14%),Support to reduce|the cost of fuel|for consumers,Cut support|for consumers,light
+Foregone VAT,implicit,5,Foregone VAT (5%),,Redact VAT|exemptions,dark
+Air pollution,implicit,30,Air pollution (30%),Environmental and social|damages from local air pollution|caused by burning fossil fuels,e.g. Pollution tax,dark
+Climate change,implicit,30,Climate change (30%),Environmental and social|damages from climate change|caused by burning fossil fuels,e.g. Carbon tax,dark
+Road use,implicit,17,Road use (17%),Damages from|road accidents|and congestion,"e.g. Road tax,|congestion pricing",dark`, d3.autoType);
+const TOTAL_TN = 7;
+
+const W = 1283, H = 728;
+const FILL = { "Production subsidies": "#8657a7", "Consumption subsidies": "#a381bd", "Foregone VAT": "#e1d5e9",
+               "Air pollution": "#fabe78", "Climate change": "#fcd3a5", "Road use": "#dcbe9a" };
+const C = { bg: "#f8f7f2", panel: "#fff", border: "#4e4e4e", barEdge: "#241b27", ink: "#2b2b2b", text: "#4d4d4d",
+            purple: "#6a3497", orange: "#d6914e", arrow: "#c6823e", note: "#88888a" };
+const SERIF = "'Playfair Display', Georgia, serif", SANS = "Lato, 'Helvetica Neue', Arial, sans-serif";
+
+// bar geometry from the shares
+const X0 = 102.1, X1 = 1227.35;
+const x = d3.scaleLinear([0, d3.sum(df, d => d.share_pct)], [X0, X1]);
+let cum = 0;
+df.forEach(d => { d.x0 = x(cum); cum += d.share_pct; d.x1 = x(cum); d.cx = (d.x0 + d.x1) / 2; });
+const by = Object.fromEntries(df.map(d => [d.component, d]));
+const explicitPct = d3.sum(df.filter(d => d.group === "explicit"), d => d.share_pct);
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+  .attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H]).attr("font-family", SANS).attr("role", "img")
+  .attr("aria-label", "Stacked bar of the IMF's $7 trillion fossil fuel subsidy estimate for 2022: production 4%, consumption 14%, foregone VAT 5%, air pollution 30%, climate change 30%, road use 17%.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,700&family=Playfair+Display:wght@400&display=swap);");
+const defs = svg.select("defs");
+defs.append("marker").attr("id", "ah-o").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 7).attr("markerHeight", 7)
+  .attr("orient", "auto-start-reverse").append("path").attr("d", "M0,1 L10,5 L0,9 L3,5 Z").attr("fill", C.arrow);
+defs.append("marker").attr("id", "ah-d").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerWidth", 6).attr("markerHeight", 6)
+  .attr("orient", "auto").append("path").attr("d", "M0,1.5 L10,5 L0,8.5 L2.5,5 Z").attr("fill", "#333");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", C.bg);
+
+// text helper: lines from "a|b|c", baseline of first line at y, line step dy; parts of a line may be styled with [text, style]
+const lines = (g, s, xx, yy, dy, attrs) => String(s || "").split("|").filter(Boolean).forEach((t, i) => {
+  const el = g.append("text").attr("x", xx).attr("y", yy + i * dy); Object.entries(attrs).forEach(([k, v]) => el.attr(k, v)); el.text(t); });
+const rich = (g, xx, yy, parts, attrs) => {
+  const el = g.append("text").attr("x", xx).attr("y", yy); Object.entries(attrs).forEach(([k, v]) => el.attr(k, v));
+  parts.forEach(([t, st = {}]) => { const sp = el.append("tspan").text(t); Object.entries(st).forEach(([k, v]) => sp.attr(k, v)); }); };
+
+// ---- title ----
+lines(svg, "The IMF reports that fossil fuels received $7 trillion in subsidies in 2022;|where do these numbers come from?", 25, 46, 31.5,
+  { "font-family": SERIF, "font-size": 31, fill: "#333" });
+
+// ---- panels ----
+svg.append("rect").attr("x", 22).attr("y", 114).attr("width", 1235).attr("height", 337).attr("fill", C.panel).attr("stroke", C.border).attr("stroke-width", 1.2);
+svg.append("rect").attr("x", 22).attr("y", 466.5).attr("width", 1235).attr("height", 171.5).attr("fill", C.panel).attr("stroke", C.border).attr("stroke-width", 1.2);
+
+// headings over the bar
+rich(svg, 202, 148.5, [[`${explicitPct}%`, { "font-weight": 700 }], [" in the form of"]], { "text-anchor": "middle", "font-size": 26.5, fill: C.purple });
+rich(svg, 202, 175, [["explicit", { "font-weight": 700, "font-style": "italic" }], [" subsidies"]], { "text-anchor": "middle", "font-size": 26.5, fill: C.purple });
+rich(svg, 820, 142.5, [["77% \u2014 $5.7 trillion", { "font-weight": 700 }], [" \u2014 were in the form of"]], { "text-anchor": "middle", "font-size": 26.5, fill: C.orange });
+rich(svg, 820, 168.5, [["implicit", { "font-weight": 700, "font-style": "italic" }], [" subsidies i.e. \u201cexternalities\u201d"]], { "text-anchor": "middle", "font-size": 26.5, fill: C.orange });
+svg.append("line").attr("x1", 570).attr("x2", by["Air pollution"].x0 + 2).attr("y1", 148).attr("y2", 148).attr("stroke", C.arrow).attr("stroke-width", 1.5).attr("marker-end", "url(#ah-o)");
+svg.append("line").attr("x1", 1076.5).attr("x2", X1 - 2).attr("y1", 148).attr("y2", 148).attr("stroke", C.arrow).attr("stroke-width", 1.5).attr("marker-end", "url(#ah-o)");
+
+// ---- the two bars ----
+const BARS = [{ y0: 184, y1: 342.5 }, { y0: 502.5, y1: 575 }];
+const segs = svg.append("g").selectAll("g").data(BARS).join("g");
+const rects = segs.selectAll("rect").data(b => df.map(d => ({ ...d, b }))).join("rect").attr("class", "seg")
+  .attr("x", d => d.x0).attr("width", d => d.x1 - d.x0).attr("y", d => d.b.y0).attr("height", d => d.b.y1 - d.b.y0)
+  .attr("fill", d => FILL[d.component]).attr("stroke", C.barEdge).attr("stroke-width", 1.2);
+
+// labels inside the top bar (segments wide enough), title in bold + description
+const inside = svg.append("g").attr("pointer-events", "none").attr("text-anchor", "middle");
+["Consumption subsidies", "Air pollution", "Climate change", "Road use"].forEach(k => {
+  const d = by[k], col = d.text_colour === "light" ? "#fff" : C.ink, nTitle = d.label.split("|").length;
+  const y0 = nTitle === 2 ? 229 : 240;
+  lines(inside, d.label, d.cx, y0, 21, { "font-size": 20.5, "font-weight": 700, fill: col });
+  lines(inside, d.description, d.cx, y0 + nTitle * 21 + (nTitle === 2 ? 1.5 : 9), 18.5, { "font-size": 18, fill: d.text_colour === "light" ? "#fff" : C.text });
+});
+
+// labels below the top bar for the narrow segments
+const upArrow = (xx, ya, yb) => svg.append("line").attr("x1", xx).attr("x2", xx).attr("y1", yb).attr("y2", ya).attr("stroke", "#333").attr("stroke-width", 1.1).attr("marker-end", "url(#ah-d)");
+const prod = by["Production subsidies"], vat = by["Foregone VAT"];
+upArrow(prod.cx - 3, 348.5, 362); upArrow(vat.cx, 348.5, 362);
+lines(svg, prod.label, 130, 381, 20.5, { "text-anchor": "middle", "font-size": 20.5, "font-weight": 700, fill: C.text });
+lines(svg, prod.description, 136, 423, 18.5, { "text-anchor": "middle", "font-size": 18, fill: C.text });
+lines(svg, vat.label, 352.5, 380, 20, { "text-anchor": "middle", "font-size": 20.5, "font-weight": 700, fill: C.text });
+
+// ---- bottom panel: policy levers ----
+svg.append("text").attr("x", 43.5).attr("y", 492.5).attr("font-size", 18.5).attr("font-weight", 700).attr("fill", C.text)
+  .text("Reducing these subsidies would need different approaches...");
+df.forEach((d, i) => {
+  const ax = i === 0 ? d.cx - 2 : d.cx;
+  upArrow(ax, 580, 595);
+  const lx = i === 0 ? 91.5 : d.cx + ({ "Consumption subsidies": -8, "Foregone VAT": 7 }[d.component] || 0);   // small nudges as on the original
+  if (i === 0) svg.append("path").attr("d", `M${lx},598 V595 H${ax}`).attr("fill", "none").attr("stroke", "#333").attr("stroke-width", 1.1);
+  lines(svg, d.policy, lx, d.policy.includes("|") ? 612.5 : 612, 17, { "text-anchor": "middle", "font-size": 17.2, "font-weight": 700, fill: C.text });
+});
+
+// ---- footer ----
+rich(svg, 25, 672.5, [["Note:", { "font-weight": 700 }], [" Consumption subsidies approximately doubled in 2022 relative to previous years as a result of the Russian invasion of Ukraine (which caused a large increase in fossil fuel prices)."]],
+  { "font-size": 13, fill: C.note });
+rich(svg, 25, 691.5, [["Source:", { "font-weight": 700 }], [" Black et al. (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. The breakdown of explicit subsidies is based on data from the International Energy Agency and UN Environment Programme."]],
+  { "font-size": 13, fill: C.note });
+svg.append("text").attr("x", 25).attr("y", 710).attr("font-size", 13).attr("fill", C.note).text("OurWorldinData.org \u2014 Research and data to make progress against the world\u2019s largest problems.");
+svg.append("text").attr("x", 1266.5).attr("y", 710).attr("text-anchor", "end").attr("font-size", 13).attr("fill", C.note).text("Licensed under CC-BY by the author Hannah Ritchie.");
+
+// ---- interaction (not exported): a component highlights in both bars ----
+const tip = d3.select("#tip");
+rects.on("mousemove", (ev, d) => {
+    rects.attr("fill-opacity", o => o.component === d.component ? 1 : 0.35);
+    const tn = d.share_pct / 100 * TOTAL_TN;
+    tip.html(`<h4>${d.component}<small>${d.group} subsidy</small></h4><table>
+      <tr><td><span class="sw" style="background:${FILL[d.component]}"></span>Share of the total</td><td class="v">${d.share_pct}%</td></tr>
+      <tr><td><span class="sw" style="background:transparent;border-color:transparent"></span>≈ amount (share × $${TOTAL_TN} trillion)</td><td class="v">$${tn.toFixed(2)} trillion</td></tr>
+      ${d.description ? `<tr class="sep dim"><td colspan="2">${d.description.replaceAll("|", " ")}</td></tr>` : ""}
+      <tr class="dim"><td>Policy lever</td><td class="v">${d.policy.replaceAll("|", " ")}</td></tr></table>`);
+    const [mx, my] = d3.pointer(ev, document.querySelector(".wrap")), tw = tip.node().offsetWidth;
+    tip.style("opacity", 1).style("left", (mx + 16 + tw > W ? mx - tw - 16 : mx + 16) + "px").style("top", (my + 14) + "px");
+  })
+  .on("mouseleave", () => { rects.attr("fill-opacity", 1); tip.style("opacity", 0); });
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll("[fill-opacity]").forEach(e => e.removeAttribute("fill-opacity"));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "fossil-fuel-subsidies-2022.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

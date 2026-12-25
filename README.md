@@ -156,6 +156,16 @@ The same chart for the five most populous European countries: <a href="plots/rus
 <a href="plots/organic-vs-conventional-impacts_ggplot.svg"><img src="plots/organic-vs-conventional-impacts_ggplot.svg" alt="Environmental impacts: organic vs conventional" width="100%"></a>
 <br><b>Environmental impacts: organic vs conventional</b><br><a href="R/Organic.R">R script</a>
 </td>
+<td width="50%" valign="top">
+<a href="plots/carbon-footprint-protein-foods_r.svg"><img src="plots/carbon-footprint-protein-foods_r.svg" alt="Carbon footprint of protein-rich foods" width="100%"></a>
+<br><b>Carbon footprint of protein-rich foods</b><br><a href="R/Protien_Footprint.R">R script</a> · <a href="d3/protein_footprint_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/climate-change-crop-yields_ggplot.svg"><img src="plots/climate-change-crop-yields_ggplot.svg" alt="How climate change could affect global crop yields" width="100%"></a>
+<br><b>How climate change could affect global crop yields</b><br><a href="R/Crop_Yields.R">R script</a> · <a href="d3/crop_yields_d3.html">D3 page</a>
+</td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -167,6 +177,16 @@ The same chart for the five most populous European countries: <a href="plots/rus
 <td width="50%" valign="top">
 <a href="plots/antarctic-ozone-hole-area_ggplot.svg"><img src="plots/antarctic-ozone-hole-area_ggplot.svg" alt="Antarctic ozone hole area" width="100%"></a>
 <br><b>Antarctic ozone hole area</b><br><a href="R/Ozone.R">R script</a> · <a href="d3/ozone_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/fossil-fuel-subsidies-2022_ggplot.svg"><img src="plots/fossil-fuel-subsidies-2022_ggplot.svg" alt="Fossil fuel subsidies, 2022: where the IMF's $7 trillion comes from" width="100%"></a>
+<br><b>Fossil fuel subsidies, 2022</b><br><sub>Where the IMF's $7 trillion figure comes from</sub><br><a href="R/Fossil_Fuel_Subsidies.R">R script</a> · <a href="d3/fossil_fuel_subsidies_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/global-deaths-from-disasters_r.svg"><img src="plots/global-deaths-from-disasters_r.svg" alt="Global deaths from disasters, 1900–2020" width="100%"></a>
+<br><b>Global deaths from disasters, 1900–2020</b><br><a href="R/Disaster_Deaths.R">R script</a> · <a href="d3/disaster_deaths_d3.html">D3 page</a>
 </td>
 <td width="50%"></td>
 </tr>

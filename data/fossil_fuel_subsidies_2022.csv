@@ -1,0 +1,7 @@
+component,group,share_pct,label,description,policy,text_colour
+Production subsidies,explicit,4,Production|subsidies (4%),Support for fossil fuel|producers to reduce costs,Cut support|for producers,dark
+Consumption subsidies,explicit,14,Consumption|subsidies (14%),Support to reduce|the cost of fuel|for consumers,Cut support|for consumers,light
+Foregone VAT,implicit,5,Foregone VAT (5%),,Redact VAT|exemptions,dark
+Air pollution,implicit,30,Air pollution (30%),Environmental and social|damages from local air pollution|caused by burning fossil fuels,e.g. Pollution tax,dark
+Climate change,implicit,30,Climate change (30%),Environmental and social|damages from climate change|caused by burning fossil fuels,e.g. Carbon tax,dark
+Road use,implicit,17,Road use (17%),Damages from|road accidents|and congestion,"e.g. Road tax,|congestion pricing",dark

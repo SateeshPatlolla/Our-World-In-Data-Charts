@@ -1,0 +1,10 @@
+stress,crop,pathway,yield_change_pct,ci_low_pct,ci_high_pct
+Drought stress,Wheat,C3,-20.1,-22.0,-18.0
+Drought stress,Rice,C3,-25.0,-35.2,-16.0
+Drought stress,Maize,C4,-39.0,-46.0,-31.9
+Drought stress,Millet,C4,-36.9,-45.1,-27.1
+Drought stress,Sorghum,C4,-28.1,-35.1,-23.0
+Waterlogging,Wheat,C3,-28.2,-37.9,-20.9
+Waterlogging,Maize,C4,-34.7,-39.9,-30.0
+Waterlogging,Millet,C4,-46.7,-89.9,-35.0
+Waterlogging,Sorghum,C4,-42.1,-74.9,-8.2

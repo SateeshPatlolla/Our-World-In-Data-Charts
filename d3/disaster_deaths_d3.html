@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global deaths from disasters over more than a century</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eee; font-family: Lato, Arial, sans-serif; }
+  .wrap { width:1240px; margin:16px auto; position:relative; }
+  #chart svg { display:block; width:100%; height:auto; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font:13px Lato, Arial, sans-serif; color:#333; opacity:0; transition:opacity .1s; min-width:220px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#999; } .tip tr.dim td.v { font-weight:400; }
+  .tip tr.cur td { color:#000; }
+  .tip tr.sep td { border-top:1px solid #eee; padding-top:4px; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// Dataframes
+//   deaths:      disaster, row, year, deaths, reported   (EM-DAT via Our World in Data, World totals 1900-2020; unreported = 0)
+//   annotations: kind, disaster, year, text ("|" = new line), x, y, anchor, size, colour, arrow_from ("x y"), bend
+const deaths = d3.csvParse(`disaster,row,year,deaths,reported
+All disasters,1,1900,1267470,True
+All disasters,1,1901,18,True
+All disasters,1,1902,48438,True
+All disasters,1,1903,7136,True
+All disasters,1,1904,152,True
+All disasters,1,1905,20987,True
+All disasters,1,1906,33657,True
+All disasters,1,1907,13200,True
+All disasters,1,1908,75033,True
+All disasters,1,1909,6316,True
+All disasters,1,1910,88993,True
+All disasters,1,1911,103705,True
+All disasters,1,1912,52093,True
+All disasters,1,1913,1962,True
+All disasters,1,1914,4422,True
+All disasters,1,1915,32337,True
+All disasters,1,1916,481,True
+All disasters,1,1917,23561,True
+All disasters,1,1918,11250,True
+All disasters,1,1919,5500,True
+All disasters,1,1920,706872,True
+All disasters,1,1921,1200000,True
+All disasters,1,1922,101175,True
+All disasters,1,1923,154286,True
+All disasters,1,1924,3279,True
+All disasters,1,1925,6972,True
+All disasters,1,1926,4852,True
+All disasters,1,1927,53270,True
+All disasters,1,1928,3004895,True
+All disasters,1,1929,3330,True
+All disasters,1,1930,11078,True
+All disasters,1,1931,3718976,True
+All disasters,1,1932,4901,True
+All disasters,1,1933,31442,True
+All disasters,1,1934,5711,True
+All disasters,1,1935,272119,True
+All disasters,1,1936,5886,True
+All disasters,1,1937,12450,True
+All disasters,1,1938,2208,True
+All disasters,1,1939,563205,True
+All disasters,1,1940,21650,True
+All disasters,1,1941,11802,True
+All disasters,1,1942,1604426,True
+All disasters,1,1943,1912974,True
+All disasters,1,1944,16172,True
+All disasters,1,1945,11358,True
+All disasters,1,1946,35563,True
+All disasters,1,1947,7374,True
+All disasters,1,1948,120828,True
+All disasters,1,1949,123774,True
+All disasters,1,1950,6845,True
+All disasters,1,1951,18227,True
+All disasters,1,1952,6886,True
+All disasters,1,1953,12516,True
+All disasters,1,1954,41847,True
+All disasters,1,1955,5556,True
+All disasters,1,1956,7737,True
+All disasters,1,1957,10580,True
+All disasters,1,1958,4061,True
+All disasters,1,1959,2013208,True
+All disasters,1,1960,38624,True
+All disasters,1,1961,17381,True
+All disasters,1,1962,16892,True
+All disasters,1,1963,36431,True
+All disasters,1,1964,12275,True
+All disasters,1,1965,1564713,True
+All disasters,1,1966,17018,True
+All disasters,1,1967,6908,True
+All disasters,1,1968,21995,True
+All disasters,1,1969,8194,True
+All disasters,1,1970,386150,True
+All disasters,1,1971,15774,True
+All disasters,1,1972,19969,True
+All disasters,1,1973,129534,True
+All disasters,1,1974,67025,True
+All disasters,1,1975,26806,True
+All disasters,1,1976,280002,True
+All disasters,1,1977,21240,True
+All disasters,1,1978,35034,True
+All disasters,1,1979,6829,True
+All disasters,1,1980,24313,True
+All disasters,1,1981,114473,True
+All disasters,1,1982,9135,True
+All disasters,1,1983,459842,True
+All disasters,1,1984,8654,True
+All disasters,1,1985,54377,True
+All disasters,1,1986,7303,True
+All disasters,1,1987,18932,True
+All disasters,1,1988,42232,True
+All disasters,1,1989,10678,True
+All disasters,1,1990,50926,True
+All disasters,1,1991,159020,True
+All disasters,1,1992,12238,True
+All disasters,1,1993,21170,True
+All disasters,1,1994,13085,True
+All disasters,1,1995,22738,True
+All disasters,1,1996,14708,True
+All disasters,1,1997,19350,True
+All disasters,1,1998,49741,True
+All disasters,1,1999,70614,True
+All disasters,1,2000,9659,True
+All disasters,1,2001,30987,True
+All disasters,1,2002,12512,True
+All disasters,1,2003,110036,True
+All disasters,1,2004,241527,True
+All disasters,1,2005,90734,True
+All disasters,1,2006,22414,True
+All disasters,1,2007,16938,True
+All disasters,1,2008,235384,True
+All disasters,1,2009,11190,True
+All disasters,1,2010,317657,True
+All disasters,1,2011,30969,True
+All disasters,1,2012,9781,True
+All disasters,1,2013,21625,True
+All disasters,1,2014,7988,True
+All disasters,1,2015,22874,True
+All disasters,1,2016,8356,True
+All disasters,1,2017,9766,True
+All disasters,1,2018,11791,True
+All disasters,1,2019,11795,True
+All disasters,1,2020,15071,True
+Droughts,2,1900,1261000,True
+Droughts,2,1901,0,False
+Droughts,2,1902,0,False
+Droughts,2,1903,0,True
+Droughts,2,1904,0,False
+Droughts,2,1905,0,False
+Droughts,2,1906,0,True
+Droughts,2,1907,0,False
+Droughts,2,1908,0,False
+Droughts,2,1909,0,False
+Droughts,2,1910,85000,True
+Droughts,2,1911,0,False
+Droughts,2,1912,0,False
+Droughts,2,1913,0,False
+Droughts,2,1914,0,False
+Droughts,2,1915,0,False
+Droughts,2,1916,0,False
+Droughts,2,1917,0,False
+Droughts,2,1918,0,False
+Droughts,2,1919,0,True
+Droughts,2,1920,524000,True
+Droughts,2,1921,1200000,True
+Droughts,2,1922,0,False
+Droughts,2,1923,0,False
+Droughts,2,1924,0,False
+Droughts,2,1925,0,False
+Droughts,2,1926,0,False
+Droughts,2,1927,0,False
+Droughts,2,1928,3000000,True
+Droughts,2,1929,0,False
+Droughts,2,1930,0,False
+Droughts,2,1931,0,True
+Droughts,2,1932,0,False
+Droughts,2,1933,0,True
+Droughts,2,1934,0,False
+Droughts,2,1935,0,False
+Droughts,2,1936,0,False
+Droughts,2,1937,0,False
+Droughts,2,1938,0,False
+Droughts,2,1939,0,False
+Droughts,2,1940,20000,True
+Droughts,2,1941,0,False
+Droughts,2,1942,1500000,True
+Droughts,2,1943,1900000,True
+Droughts,2,1944,0,False
+Droughts,2,1945,0,False
+Droughts,2,1946,30000,True
+Droughts,2,1947,0,True
+Droughts,2,1948,0,False
+Droughts,2,1949,0,False
+Droughts,2,1950,0,False
+Droughts,2,1951,0,False
+Droughts,2,1952,0,False
+Droughts,2,1953,0,False
+Droughts,2,1954,0,False
+Droughts,2,1955,0,False
+Droughts,2,1956,0,False
+Droughts,2,1957,0,False
+Droughts,2,1958,0,False
+Droughts,2,1959,0,False
+Droughts,2,1960,0,True
+Droughts,2,1961,0,True
+Droughts,2,1962,0,False
+Droughts,2,1963,0,True
+Droughts,2,1964,50,True
+Droughts,2,1965,1502000,True
+Droughts,2,1966,8000,True
+Droughts,2,1967,600,True
+Droughts,2,1968,0,True
+Droughts,2,1969,0,True
+Droughts,2,1970,0,True
+Droughts,2,1971,0,True
+Droughts,2,1972,0,True
+Droughts,2,1973,119000,True
+Droughts,2,1974,0,True
+Droughts,2,1975,0,False
+Droughts,2,1976,0,True
+Droughts,2,1977,0,True
+Droughts,2,1978,63,True
+Droughts,2,1979,18,True
+Droughts,2,1980,3000,True
+Droughts,2,1981,100500,True
+Droughts,2,1982,280,True
+Droughts,2,1983,450020,True
+Droughts,2,1984,230,True
+Droughts,2,1985,0,True
+Droughts,2,1986,84,True
+Droughts,2,1987,1317,True
+Droughts,2,1988,1600,True
+Droughts,2,1989,237,True
+Droughts,2,1990,0,True
+Droughts,2,1991,2000,True
+Droughts,2,1992,0,True
+Droughts,2,1993,0,True
+Droughts,2,1994,0,True
+Droughts,2,1995,0,True
+Droughts,2,1996,0,True
+Droughts,2,1997,732,True
+Droughts,2,1998,20,True
+Droughts,2,1999,382,True
+Droughts,2,2000,59,True
+Droughts,2,2001,108,True
+Droughts,2,2002,579,True
+Droughts,2,2003,9,True
+Droughts,2,2004,80,True
+Droughts,2,2005,149,True
+Droughts,2,2006,134,True
+Droughts,2,2007,0,True
+Droughts,2,2008,8,True
+Droughts,2,2009,0,True
+Droughts,2,2010,20000,True
+Droughts,2,2011,0,True
+Droughts,2,2012,0,True
+Droughts,2,2013,0,True
+Droughts,2,2014,0,True
+Droughts,2,2015,35,True
+Droughts,2,2016,0,True
+Droughts,2,2017,0,True
+Droughts,2,2018,0,True
+Droughts,2,2019,85,True
+Droughts,2,2020,45,True
+Floods,3,1900,300,True
+Floods,3,1901,0,False
+Floods,3,1902,0,False
+Floods,3,1903,250,True
+Floods,3,1904,0,False
+Floods,3,1905,0,False
+Floods,3,1906,6,True
+Floods,3,1907,0,False
+Floods,3,1908,0,False
+Floods,3,1909,72,True
+Floods,3,1910,1379,True
+Floods,3,1911,100000,True
+Floods,3,1912,0,False
+Floods,3,1913,0,False
+Floods,3,1914,0,False
+Floods,3,1915,0,True
+Floods,3,1916,0,False
+Floods,3,1917,0,True
+Floods,3,1918,0,False
+Floods,3,1919,0,False
+Floods,3,1920,0,False
+Floods,3,1921,0,False
+Floods,3,1922,0,False
+Floods,3,1923,0,False
+Floods,3,1924,0,False
+Floods,3,1925,0,False
+Floods,3,1926,1000,True
+Floods,3,1927,3246,True
+Floods,3,1928,36,True
+Floods,3,1929,0,False
+Floods,3,1930,0,True
+Floods,3,1931,3700000,True
+Floods,3,1932,0,False
+Floods,3,1933,18053,True
+Floods,3,1934,0,False
+Floods,3,1935,142000,True
+Floods,3,1936,200,True
+Floods,3,1937,248,True
+Floods,3,1938,954,True
+Floods,3,1939,500010,True
+Floods,3,1940,125,True
+Floods,3,1941,0,False
+Floods,3,1942,0,False
+Floods,3,1943,990,True
+Floods,3,1944,0,False
+Floods,3,1945,0,False
+Floods,3,1946,0,False
+Floods,3,1947,2000,True
+Floods,3,1948,917,True
+Floods,3,1949,97000,True
+Floods,3,1950,3808,True
+Floods,3,1951,5666,True
+Floods,3,1952,199,True
+Floods,3,1953,7125,True
+Floods,3,1954,34436,True
+Floods,3,1955,584,True
+Floods,3,1956,3613,True
+Floods,3,1957,2471,True
+Floods,3,1958,400,True
+Floods,3,1959,2003396,True
+Floods,3,1960,10577,True
+Floods,3,1961,3863,True
+Floods,3,1962,1180,True
+Floods,3,1963,1031,True
+Floods,3,1964,1123,True
+Floods,3,1965,1401,True
+Floods,3,1966,1923,True
+Floods,3,1967,2446,True
+Floods,3,1968,7306,True
+Floods,3,1969,1544,True
+Floods,3,1970,3246,True
+Floods,3,1971,2404,True
+Floods,3,1972,2548,True
+Floods,3,1973,1775,True
+Floods,3,1974,29431,True
+Floods,3,1975,20796,True
+Floods,3,1976,960,True
+Floods,3,1977,2568,True
+Floods,3,1978,5895,True
+Floods,3,1979,1038,True
+Floods,3,1980,10466,True
+Floods,3,1981,5283,True
+Floods,3,1982,4166,True
+Floods,3,1983,2082,True
+Floods,3,1984,2930,True
+Floods,3,1985,4376,True
+Floods,3,1986,1782,True
+Floods,3,1987,6766,True
+Floods,3,1988,8498,True
+Floods,3,1989,4653,True
+Floods,3,1990,2251,True
+Floods,3,1991,5847,True
+Floods,3,1992,5315,True
+Floods,3,1993,6150,True
+Floods,3,1994,6771,True
+Floods,3,1995,7956,True
+Floods,3,1996,8047,True
+Floods,3,1997,7685,True
+Floods,3,1998,10653,True
+Floods,3,1999,34807,True
+Floods,3,2000,6025,True
+Floods,3,2001,5014,True
+Floods,3,2002,4177,True
+Floods,3,2003,3910,True
+Floods,3,2004,6982,True
+Floods,3,2005,5754,True
+Floods,3,2006,5843,True
+Floods,3,2007,8607,True
+Floods,3,2008,4007,True
+Floods,3,2009,3627,True
+Floods,3,2010,8356,True
+Floods,3,2011,6163,True
+Floods,3,2012,3544,True
+Floods,3,2013,9819,True
+Floods,3,2014,3536,True
+Floods,3,2015,3479,True
+Floods,3,2016,4397,True
+Floods,3,2017,3337,True
+Floods,3,2018,2881,True
+Floods,3,2019,5161,True
+Floods,3,2020,6179,True
+Earthquakes,4,1900,140,True
+Earthquakes,4,1901,18,True
+Earthquakes,4,1902,9148,True
+Earthquakes,4,1903,6630,True
+Earthquakes,4,1904,152,True
+Earthquakes,4,1905,20729,True
+Earthquakes,4,1906,22653,True
+Earthquakes,4,1907,13200,True
+Earthquakes,4,1908,75000,True
+Earthquakes,4,1909,5478,True
+Earthquakes,4,1910,2522,True
+Earthquakes,4,1911,1297,True
+Earthquakes,4,1912,923,True
+Earthquakes,4,1913,1230,True
+Earthquakes,4,1914,4282,True
+Earthquakes,4,1915,30156,True
+Earthquakes,4,1916,181,True
+Earthquakes,4,1917,19504,True
+Earthquakes,4,1918,10216,True
+Earthquakes,4,1919,0,False
+Earthquakes,4,1920,182648,True
+Earthquakes,4,1921,0,False
+Earthquakes,4,1922,1032,True
+Earthquakes,4,1923,150947,True
+Earthquakes,4,1924,1037,True
+Earthquakes,4,1925,6153,True
+Earthquakes,4,1926,12,True
+Earthquakes,4,1927,44252,True
+Earthquakes,4,1928,635,True
+Earthquakes,4,1929,3270,True
+Earthquakes,4,1930,5587,True
+Earthquakes,4,1931,14286,True
+Earthquakes,4,1932,1627,True
+Earthquakes,4,1933,13326,True
+Earthquakes,4,1934,120,True
+Earthquakes,4,1935,67412,True
+Earthquakes,4,1936,611,True
+Earthquakes,4,1937,425,True
+Earthquakes,4,1938,149,True
+Earthquakes,4,1939,63121,True
+Earthquakes,4,1940,1402,True
+Earthquakes,4,1941,1656,True
+Earthquakes,4,1942,3426,True
+Earthquakes,4,1943,6984,True
+Earthquakes,4,1944,15250,True
+Earthquakes,4,1945,6943,True
+Earthquakes,4,1946,5226,True
+Earthquakes,4,1947,636,True
+Earthquakes,4,1948,116315,True
+Earthquakes,4,1949,9890,True
+Earthquakes,4,1950,1950,True
+Earthquakes,4,1951,4739,True
+Earthquakes,4,1952,353,True
+Earthquakes,4,1953,2758,True
+Earthquakes,4,1954,3319,True
+Earthquakes,4,1955,489,True
+Earthquakes,4,1956,763,True
+Earthquakes,4,1957,6970,True
+Earthquakes,4,1958,338,True
+Earthquakes,4,1959,69,True
+Earthquakes,4,1960,18831,True
+Earthquakes,4,1961,100,True
+Earthquakes,4,1962,12078,True
+Earthquakes,4,1963,1385,True
+Earthquakes,4,1964,335,True
+Earthquakes,4,1965,695,True
+Earthquakes,4,1966,2789,True
+Earthquakes,4,1967,955,True
+Earthquakes,4,1968,11571,True
+Earthquakes,4,1969,3380,True
+Earthquakes,4,1970,78181,True
+Earthquakes,4,1971,1108,True
+Earthquakes,4,1972,15183,True
+Earthquakes,4,1973,591,True
+Earthquakes,4,1974,24829,True
+Earthquakes,4,1975,4632,True
+Earthquakes,4,1976,277005,True
+Earthquakes,4,1977,3116,True
+Earthquakes,4,1978,25162,True
+Earthquakes,4,1979,2074,True
+Earthquakes,4,1980,7639,True
+Earthquakes,4,1981,3979,True
+Earthquakes,4,1982,676,True
+Earthquakes,4,1983,2148,True
+Earthquakes,4,1984,57,True
+Earthquakes,4,1985,9852,True
+Earthquakes,4,1986,1181,True
+Earthquakes,4,1987,5151,True
+Earthquakes,4,1988,27039,True
+Earthquakes,4,1989,650,True
+Earthquakes,4,1990,42845,True
+Earthquakes,4,1991,2454,True
+Earthquakes,4,1992,4033,True
+Earthquakes,4,1993,10088,True
+Earthquakes,4,1994,1242,True
+Earthquakes,4,1995,7739,True
+Earthquakes,4,1996,576,True
+Earthquakes,4,1997,3059,True
+Earthquakes,4,1998,9573,True
+Earthquakes,4,1999,21869,True
+Earthquakes,4,2000,217,True
+Earthquakes,4,2001,21348,True
+Earthquakes,4,2002,1639,True
+Earthquakes,4,2003,29617,True
+Earthquakes,4,2004,227290,True
+Earthquakes,4,2005,76241,True
+Earthquakes,4,2006,6692,True
+Earthquakes,4,2007,780,True
+Earthquakes,4,2008,87918,True
+Earthquakes,4,2009,1893,True
+Earthquakes,4,2010,226733,True
+Earthquakes,4,2011,20946,True
+Earthquakes,4,2012,711,True
+Earthquakes,4,2013,1120,True
+Earthquakes,4,2014,774,True
+Earthquakes,4,2015,9550,True
+Earthquakes,4,2016,1311,True
+Earthquakes,4,2017,1012,True
+Earthquakes,4,2018,5061,True
+Earthquakes,4,2019,262,True
+Earthquakes,4,2020,196,True
+Volcanic activity,5,1900,30,True
+Volcanic activity,5,1901,0,False
+Volcanic activity,5,1902,38690,True
+Volcanic activity,5,1903,17,True
+Volcanic activity,5,1904,0,False
+Volcanic activity,5,1905,0,False
+Volcanic activity,5,1906,700,True
+Volcanic activity,5,1907,0,False
+Volcanic activity,5,1908,0,False
+Volcanic activity,5,1909,0,False
+Volcanic activity,5,1910,0,False
+Volcanic activity,5,1911,1335,True
+Volcanic activity,5,1912,0,False
+Volcanic activity,5,1913,0,False
+Volcanic activity,5,1914,140,True
+Volcanic activity,5,1915,0,False
+Volcanic activity,5,1916,0,False
+Volcanic activity,5,1917,0,False
+Volcanic activity,5,1918,0,False
+Volcanic activity,5,1919,5000,True
+Volcanic activity,5,1920,0,False
+Volcanic activity,5,1921,0,False
+Volcanic activity,5,1922,0,False
+Volcanic activity,5,1923,0,False
+Volcanic activity,5,1924,0,False
+Volcanic activity,5,1925,0,False
+Volcanic activity,5,1926,144,True
+Volcanic activity,5,1927,0,False
+Volcanic activity,5,1928,0,False
+Volcanic activity,5,1929,0,False
+Volcanic activity,5,1930,1369,True
+Volcanic activity,5,1931,1300,True
+Volcanic activity,5,1932,0,False
+Volcanic activity,5,1933,0,False
+Volcanic activity,5,1934,0,False
+Volcanic activity,5,1935,0,False
+Volcanic activity,5,1936,0,False
+Volcanic activity,5,1937,506,True
+Volcanic activity,5,1938,0,False
+Volcanic activity,5,1939,0,False
+Volcanic activity,5,1940,0,False
+Volcanic activity,5,1941,0,False
+Volcanic activity,5,1942,0,False
+Volcanic activity,5,1943,0,True
+Volcanic activity,5,1944,26,True
+Volcanic activity,5,1945,0,True
+Volcanic activity,5,1946,0,True
+Volcanic activity,5,1947,0,False
+Volcanic activity,5,1948,100,True
+Volcanic activity,5,1949,2000,True
+Volcanic activity,5,1950,84,True
+Volcanic activity,5,1951,4800,True
+Volcanic activity,5,1952,29,True
+Volcanic activity,5,1953,150,True
+Volcanic activity,5,1954,37,True
+Volcanic activity,5,1955,0,False
+Volcanic activity,5,1956,0,True
+Volcanic activity,5,1957,0,True
+Volcanic activity,5,1958,0,False
+Volcanic activity,5,1959,0,False
+Volcanic activity,5,1960,0,True
+Volcanic activity,5,1961,0,False
+Volcanic activity,5,1962,0,False
+Volcanic activity,5,1963,1705,True
+Volcanic activity,5,1964,4,True
+Volcanic activity,5,1965,355,True
+Volcanic activity,5,1966,1088,True
+Volcanic activity,5,1967,0,False
+Volcanic activity,5,1968,90,True
+Volcanic activity,5,1969,0,True
+Volcanic activity,5,1970,0,False
+Volcanic activity,5,1971,0,True
+Volcanic activity,5,1972,0,False
+Volcanic activity,5,1973,0,True
+Volcanic activity,5,1974,0,False
+Volcanic activity,5,1975,2,True
+Volcanic activity,5,1976,41,True
+Volcanic activity,5,1977,215,True
+Volcanic activity,5,1978,0,True
+Volcanic activity,5,1979,268,True
+Volcanic activity,5,1980,90,True
+Volcanic activity,5,1981,192,True
+Volcanic activity,5,1982,130,True
+Volcanic activity,5,1983,0,True
+Volcanic activity,5,1984,37,True
+Volcanic activity,5,1985,21800,True
+Volcanic activity,5,1986,1746,True
+Volcanic activity,5,1987,0,True
+Volcanic activity,5,1988,7,True
+Volcanic activity,5,1989,0,True
+Volcanic activity,5,1990,33,True
+Volcanic activity,5,1991,683,True
+Volcanic activity,5,1992,1,True
+Volcanic activity,5,1993,99,True
+Volcanic activity,5,1994,101,True
+Volcanic activity,5,1995,0,True
+Volcanic activity,5,1996,4,True
+Volcanic activity,5,1997,53,True
+Volcanic activity,5,1998,0,True
+Volcanic activity,5,1999,0,True
+Volcanic activity,5,2000,0,True
+Volcanic activity,5,2001,0,True
+Volcanic activity,5,2002,200,True
+Volcanic activity,5,2003,0,True
+Volcanic activity,5,2004,2,True
+Volcanic activity,5,2005,3,True
+Volcanic activity,5,2006,5,True
+Volcanic activity,5,2007,11,True
+Volcanic activity,5,2008,16,True
+Volcanic activity,5,2009,0,True
+Volcanic activity,5,2010,323,True
+Volcanic activity,5,2011,3,True
+Volcanic activity,5,2012,0,True
+Volcanic activity,5,2013,0,True
+Volcanic activity,5,2014,102,True
+Volcanic activity,5,2015,0,True
+Volcanic activity,5,2016,0,False
+Volcanic activity,5,2017,0,True
+Volcanic activity,5,2018,914,True
+Volcanic activity,5,2019,21,True
+Volcanic activity,5,2020,1,True
+Storms,6,1900,6000,True
+Storms,6,1901,0,False
+Storms,6,1902,600,True
+Storms,6,1903,163,True
+Storms,6,1904,0,True
+Storms,6,1905,240,True
+Storms,6,1906,10298,True
+Storms,6,1907,0,False
+Storms,6,1908,0,False
+Storms,6,1909,713,True
+Storms,6,1910,30,True
+Storms,6,1911,1000,True
+Storms,6,1912,51170,True
+Storms,6,1913,732,True
+Storms,6,1914,0,True
+Storms,6,1915,2125,True
+Storms,6,1916,300,True
+Storms,6,1917,4057,True
+Storms,6,1918,34,True
+Storms,6,1919,500,True
+Storms,6,1920,224,True
+Storms,6,1921,0,False
+Storms,6,1922,100000,True
+Storms,6,1923,3139,True
+Storms,6,1924,2242,True
+Storms,6,1925,819,True
+Storms,6,1926,3568,True
+Storms,6,1927,5772,True
+Storms,6,1928,4224,True
+Storms,6,1929,0,True
+Storms,6,1930,4082,True
+Storms,6,1931,3200,True
+Storms,6,1932,3244,True
+Storms,6,1933,63,True
+Storms,6,1934,5091,True
+Storms,6,1935,62707,True
+Storms,6,1936,3309,True
+Storms,6,1937,11231,True
+Storms,6,1938,905,True
+Storms,6,1939,3,True
+Storms,6,1940,123,True
+Storms,6,1941,5146,True
+Storms,6,1942,101000,True
+Storms,6,1943,5000,True
+Storms,6,1944,726,True
+Storms,6,1945,4415,True
+Storms,6,1946,337,True
+Storms,6,1947,4738,True
+Storms,6,1948,2971,True
+Storms,6,1949,2804,True
+Storms,6,1950,873,True
+Storms,6,1951,2861,True
+Storms,6,1952,2277,True
+Storms,6,1953,1814,True
+Storms,6,1954,2969,True
+Storms,6,1955,3895,True
+Storms,6,1956,3114,True
+Storms,6,1957,1139,True
+Storms,6,1958,2620,True
+Storms,6,1959,9695,True
+Storms,6,1960,9164,True
+Storms,6,1961,12852,True
+Storms,6,1962,1513,True
+Storms,6,1963,29965,True
+Storms,6,1964,10655,True
+Storms,6,1965,59932,True
+Storms,6,1966,2327,True
+Storms,6,1967,2255,True
+Storms,6,1968,1667,True
+Storms,6,1969,3252,True
+Storms,6,1970,304495,True
+Storms,6,1971,10811,True
+Storms,6,1972,1373,True
+Storms,6,1973,4344,True
+Storms,6,1974,11861,True
+Storms,6,1975,1041,True
+Storms,6,1976,1681,True
+Storms,6,1977,15298,True
+Storms,6,1978,3676,True
+Storms,6,1979,2623,True
+Storms,6,1980,1379,True
+Storms,6,1981,3790,True
+Storms,6,1982,2782,True
+Storms,6,1983,3656,True
+Storms,6,1984,4865,True
+Storms,6,1985,17165,True
+Storms,6,1986,1939,True
+Storms,6,1987,2900,True
+Storms,6,1988,3335,True
+Storms,6,1989,4256,True
+Storms,6,1990,4604,True
+Storms,6,1991,146297,True
+Storms,6,1992,1344,True
+Storms,6,1993,2965,True
+Storms,6,1994,4239,True
+Storms,6,1995,3763,True
+Storms,6,1996,4581,True
+Storms,6,1997,6150,True
+Storms,6,1998,24935,True
+Storms,6,1999,12270,True
+Storms,6,2000,1354,True
+Storms,6,2001,1911,True
+Storms,6,2002,1382,True
+Storms,6,2003,1049,True
+Storms,6,2004,6547,True
+Storms,6,2005,5251,True
+Storms,6,2006,4329,True
+Storms,6,2007,6035,True
+Storms,6,2008,140985,True
+Storms,6,2009,3287,True
+Storms,6,2010,1564,True
+Storms,6,2011,3103,True
+Storms,6,2012,3105,True
+Storms,6,2013,8598,True
+Storms,6,2014,1432,True
+Storms,6,2015,1288,True
+Storms,6,2016,1761,True
+Storms,6,2017,2560,True
+Storms,6,2018,1707,True
+Storms,6,2019,2514,True
+Storms,6,2020,1723,True
+Extreme temperature,7,1900,0,False
+Extreme temperature,7,1901,0,False
+Extreme temperature,7,1902,0,False
+Extreme temperature,7,1903,0,False
+Extreme temperature,7,1904,0,False
+Extreme temperature,7,1905,0,False
+Extreme temperature,7,1906,0,False
+Extreme temperature,7,1907,0,False
+Extreme temperature,7,1908,0,False
+Extreme temperature,7,1909,0,False
+Extreme temperature,7,1910,0,False
+Extreme temperature,7,1911,0,False
+Extreme temperature,7,1912,0,False
+Extreme temperature,7,1913,0,False
+Extreme temperature,7,1914,0,False
+Extreme temperature,7,1915,0,False
+Extreme temperature,7,1916,0,False
+Extreme temperature,7,1917,0,False
+Extreme temperature,7,1918,0,False
+Extreme temperature,7,1919,0,False
+Extreme temperature,7,1920,0,False
+Extreme temperature,7,1921,0,False
+Extreme temperature,7,1922,0,False
+Extreme temperature,7,1923,0,False
+Extreme temperature,7,1924,0,False
+Extreme temperature,7,1925,0,False
+Extreme temperature,7,1926,0,False
+Extreme temperature,7,1927,0,False
+Extreme temperature,7,1928,0,False
+Extreme temperature,7,1929,0,False
+Extreme temperature,7,1930,0,False
+Extreme temperature,7,1931,0,False
+Extreme temperature,7,1932,0,False
+Extreme temperature,7,1933,0,False
+Extreme temperature,7,1934,0,False
+Extreme temperature,7,1935,0,False
+Extreme temperature,7,1936,1693,True
+Extreme temperature,7,1937,0,False
+Extreme temperature,7,1938,0,False
+Extreme temperature,7,1939,0,False
+Extreme temperature,7,1940,0,False
+Extreme temperature,7,1941,0,False
+Extreme temperature,7,1942,0,False
+Extreme temperature,7,1943,0,False
+Extreme temperature,7,1944,0,False
+Extreme temperature,7,1945,0,False
+Extreme temperature,7,1946,0,False
+Extreme temperature,7,1947,0,False
+Extreme temperature,7,1948,0,False
+Extreme temperature,7,1949,0,False
+Extreme temperature,7,1950,0,False
+Extreme temperature,7,1951,69,True
+Extreme temperature,7,1952,0,False
+Extreme temperature,7,1953,669,True
+Extreme temperature,7,1954,0,False
+Extreme temperature,7,1955,107,True
+Extreme temperature,7,1956,0,False
+Extreme temperature,7,1957,0,False
+Extreme temperature,7,1958,651,True
+Extreme temperature,7,1959,0,False
+Extreme temperature,7,1960,0,False
+Extreme temperature,7,1961,400,True
+Extreme temperature,7,1962,50,True
+Extreme temperature,7,1963,162,True
+Extreme temperature,7,1964,0,False
+Extreme temperature,7,1965,100,True
+Extreme temperature,7,1966,262,True
+Extreme temperature,7,1967,0,False
+Extreme temperature,7,1968,153,True
+Extreme temperature,7,1969,0,False
+Extreme temperature,7,1970,0,False
+Extreme temperature,7,1971,400,True
+Extreme temperature,7,1972,110,True
+Extreme temperature,7,1973,283,True
+Extreme temperature,7,1974,0,False
+Extreme temperature,7,1975,140,True
+Extreme temperature,7,1976,0,False
+Extreme temperature,7,1977,0,True
+Extreme temperature,7,1978,150,True
+Extreme temperature,7,1979,470,True
+Extreme temperature,7,1980,1389,True
+Extreme temperature,7,1981,300,True
+Extreme temperature,7,1982,400,True
+Extreme temperature,7,1983,205,True
+Extreme temperature,7,1984,290,True
+Extreme temperature,7,1985,456,True
+Extreme temperature,7,1986,50,True
+Extreme temperature,7,1987,1220,True
+Extreme temperature,7,1988,644,True
+Extreme temperature,7,1989,381,True
+Extreme temperature,7,1990,979,True
+Extreme temperature,7,1991,835,True
+Extreme temperature,7,1992,388,True
+Extreme temperature,7,1993,106,True
+Extreme temperature,7,1994,341,True
+Extreme temperature,7,1995,1730,True
+Extreme temperature,7,1996,300,True
+Extreme temperature,7,1997,604,True
+Extreme temperature,7,1998,3269,True
+Extreme temperature,7,1999,771,True
+Extreme temperature,7,2000,934,True
+Extreme temperature,7,2001,1787,True
+Extreme temperature,7,2002,3369,True
+Extreme temperature,7,2003,74698,True
+Extreme temperature,7,2004,255,True
+Extreme temperature,7,2005,2627,True
+Extreme temperature,7,2006,3749,True
+Extreme temperature,7,2007,1086,True
+Extreme temperature,7,2008,1740,True
+Extreme temperature,7,2009,1434,True
+Extreme temperature,7,2010,57088,True
+Extreme temperature,7,2011,435,True
+Extreme temperature,7,2012,1883,True
+Extreme temperature,7,2013,1772,True
+Extreme temperature,7,2014,1168,True
+Extreme temperature,7,2015,7425,True
+Extreme temperature,7,2016,490,True
+Extreme temperature,7,2017,359,True
+Extreme temperature,7,2018,715,True
+Extreme temperature,7,2019,2909,True
+Extreme temperature,7,2020,6343,True
+Landslides,8,1900,0,False
+Landslides,8,1901,0,False
+Landslides,8,1902,0,False
+Landslides,8,1903,0,False
+Landslides,8,1904,0,False
+Landslides,8,1905,0,False
+Landslides,8,1906,0,False
+Landslides,8,1907,0,False
+Landslides,8,1908,0,False
+Landslides,8,1909,53,True
+Landslides,8,1910,62,True
+Landslides,8,1911,0,False
+Landslides,8,1912,0,False
+Landslides,8,1913,0,False
+Landslides,8,1914,0,False
+Landslides,8,1915,56,True
+Landslides,8,1916,0,False
+Landslides,8,1917,0,False
+Landslides,8,1918,0,False
+Landslides,8,1919,0,False
+Landslides,8,1920,0,False
+Landslides,8,1921,0,False
+Landslides,8,1922,100,True
+Landslides,8,1923,200,True
+Landslides,8,1924,0,False
+Landslides,8,1925,0,False
+Landslides,8,1926,128,True
+Landslides,8,1927,0,False
+Landslides,8,1928,0,False
+Landslides,8,1929,0,False
+Landslides,8,1930,40,True
+Landslides,8,1931,190,True
+Landslides,8,1932,30,True
+Landslides,8,1933,0,False
+Landslides,8,1934,500,True
+Landslides,8,1935,0,False
+Landslides,8,1936,73,True
+Landslides,8,1937,0,False
+Landslides,8,1938,200,True
+Landslides,8,1939,0,False
+Landslides,8,1940,0,False
+Landslides,8,1941,5000,True
+Landslides,8,1942,0,False
+Landslides,8,1943,0,False
+Landslides,8,1944,0,False
+Landslides,8,1945,0,False
+Landslides,8,1946,0,False
+Landslides,8,1947,0,False
+Landslides,8,1948,525,True
+Landslides,8,1949,12000,True
+Landslides,8,1950,130,True
+Landslides,8,1951,92,True
+Landslides,8,1952,28,True
+Landslides,8,1953,0,False
+Landslides,8,1954,1086,True
+Landslides,8,1955,478,True
+Landslides,8,1956,236,True
+Landslides,8,1957,0,False
+Landslides,8,1958,52,True
+Landslides,8,1959,48,True
+Landslides,8,1960,52,True
+Landslides,8,1961,166,True
+Landslides,8,1962,71,True
+Landslides,8,1963,2033,True
+Landslides,8,1964,108,True
+Landslides,8,1965,230,True
+Landslides,8,1966,604,True
+Landslides,8,1967,590,True
+Landslides,8,1968,1196,True
+Landslides,8,1969,18,True
+Landslides,8,1970,228,True
+Landslides,8,1971,1020,True
+Landslides,8,1972,755,True
+Landslides,8,1973,3541,True
+Landslides,8,1974,904,True
+Landslides,8,1975,195,True
+Landslides,8,1976,315,True
+Landslides,8,1977,40,True
+Landslides,8,1978,86,True
+Landslides,8,1979,338,True
+Landslides,8,1980,300,True
+Landslides,8,1981,421,True
+Landslides,8,1982,653,True
+Landslides,8,1983,1168,True
+Landslides,8,1984,228,True
+Landslides,8,1985,377,True
+Landslides,8,1986,501,True
+Landslides,8,1987,1204,True
+Landslides,8,1988,952,True
+Landslides,8,1989,445,True
+Landslides,8,1990,141,True
+Landslides,8,1991,728,True
+Landslides,8,1992,712,True
+Landslides,8,1993,1578,True
+Landslides,8,1994,307,True
+Landslides,8,1995,1521,True
+Landslides,8,1996,1155,True
+Landslides,8,1997,801,True
+Landslides,8,1998,1141,True
+Landslides,8,1999,445,True
+Landslides,8,2000,1012,True
+Landslides,8,2001,786,True
+Landslides,8,2002,1100,True
+Landslides,8,2003,706,True
+Landslides,8,2004,313,True
+Landslides,8,2005,664,True
+Landslides,8,2006,1638,True
+Landslides,8,2007,271,True
+Landslides,8,2008,504,True
+Landslides,8,2009,723,True
+Landslides,8,2010,3427,True
+Landslides,8,2011,309,True
+Landslides,8,2012,501,True
+Landslides,8,2013,235,True
+Landslides,8,2014,960,True
+Landslides,8,2015,1006,True
+Landslides,8,2016,357,True
+Landslides,8,2017,2312,True
+Landslides,8,2018,275,True
+Landslides,8,2019,727,True
+Landslides,8,2020,514,True
+Wildfires,9,1900,0,False
+Wildfires,9,1901,0,False
+Wildfires,9,1902,0,False
+Wildfires,9,1903,0,False
+Wildfires,9,1904,0,False
+Wildfires,9,1905,0,False
+Wildfires,9,1906,0,False
+Wildfires,9,1907,0,False
+Wildfires,9,1908,0,False
+Wildfires,9,1909,0,False
+Wildfires,9,1910,0,False
+Wildfires,9,1911,73,True
+Wildfires,9,1912,0,False
+Wildfires,9,1913,0,False
+Wildfires,9,1914,0,False
+Wildfires,9,1915,0,False
+Wildfires,9,1916,0,False
+Wildfires,9,1917,0,False
+Wildfires,9,1918,1000,True
+Wildfires,9,1919,0,False
+Wildfires,9,1920,0,False
+Wildfires,9,1921,0,False
+Wildfires,9,1922,43,True
+Wildfires,9,1923,0,False
+Wildfires,9,1924,0,False
+Wildfires,9,1925,0,False
+Wildfires,9,1926,0,False
+Wildfires,9,1927,0,False
+Wildfires,9,1928,0,False
+Wildfires,9,1929,60,True
+Wildfires,9,1930,0,False
+Wildfires,9,1931,0,False
+Wildfires,9,1932,0,False
+Wildfires,9,1933,0,False
+Wildfires,9,1934,0,False
+Wildfires,9,1935,0,False
+Wildfires,9,1936,0,False
+Wildfires,9,1937,0,False
+Wildfires,9,1938,0,False
+Wildfires,9,1939,71,True
+Wildfires,9,1940,0,False
+Wildfires,9,1941,0,False
+Wildfires,9,1942,0,False
+Wildfires,9,1943,0,False
+Wildfires,9,1944,170,True
+Wildfires,9,1945,0,False
+Wildfires,9,1946,0,False
+Wildfires,9,1947,0,True
+Wildfires,9,1948,0,False
+Wildfires,9,1949,80,True
+Wildfires,9,1950,0,False
+Wildfires,9,1951,0,False
+Wildfires,9,1952,0,False
+Wildfires,9,1953,0,False
+Wildfires,9,1954,0,False
+Wildfires,9,1955,0,False
+Wildfires,9,1956,11,True
+Wildfires,9,1957,0,False
+Wildfires,9,1958,0,False
+Wildfires,9,1959,0,False
+Wildfires,9,1960,0,False
+Wildfires,9,1961,0,False
+Wildfires,9,1962,0,False
+Wildfires,9,1963,0,False
+Wildfires,9,1964,0,False
+Wildfires,9,1965,0,True
+Wildfires,9,1966,25,True
+Wildfires,9,1967,62,True
+Wildfires,9,1968,12,True
+Wildfires,9,1969,0,True
+Wildfires,9,1970,0,True
+Wildfires,9,1971,0,True
+Wildfires,9,1972,0,True
+Wildfires,9,1973,0,True
+Wildfires,9,1974,0,True
+Wildfires,9,1975,0,True
+Wildfires,9,1976,0,True
+Wildfires,9,1977,3,True
+Wildfires,9,1978,2,True
+Wildfires,9,1979,0,True
+Wildfires,9,1980,0,True
+Wildfires,9,1981,8,True
+Wildfires,9,1982,2,True
+Wildfires,9,1983,106,True
+Wildfires,9,1984,17,True
+Wildfires,9,1985,51,True
+Wildfires,9,1986,20,True
+Wildfires,9,1987,191,True
+Wildfires,9,1988,0,False
+Wildfires,9,1989,1,True
+Wildfires,9,1990,0,True
+Wildfires,9,1991,90,True
+Wildfires,9,1992,122,True
+Wildfires,9,1993,3,True
+Wildfires,9,1994,84,True
+Wildfires,9,1995,29,True
+Wildfires,9,1996,45,True
+Wildfires,9,1997,266,True
+Wildfires,9,1998,150,True
+Wildfires,9,1999,70,True
+Wildfires,9,2000,47,True
+Wildfires,9,2001,33,True
+Wildfires,9,2002,6,True
+Wildfires,9,2003,47,True
+Wildfires,9,2004,14,True
+Wildfires,9,2005,45,True
+Wildfires,9,2006,13,True
+Wildfires,9,2007,148,True
+Wildfires,9,2008,86,True
+Wildfires,9,2009,190,True
+Wildfires,9,2010,166,True
+Wildfires,9,2011,10,True
+Wildfires,9,2012,21,True
+Wildfires,9,2013,35,True
+Wildfires,9,2014,16,True
+Wildfires,9,2015,78,True
+Wildfires,9,2016,40,True
+Wildfires,9,2017,178,True
+Wildfires,9,2018,221,True
+Wildfires,9,2019,116,True
+Wildfires,9,2020,70,True`, d3.autoType);
+const notes = d3.csvParse(`kind,disaster,year,text,x,y,anchor,size,colour,arrow_from,bend
+band,,0,"In the 20th century an annual death toll in the millions was common,|usually as the result of floods, droughts or famine.",248,211,start,24,#1a1a1a,,0
+band,,0,"Now, in most years 10,000 - 20,000 die. Years with very|large-scale events record tens to hundreds of thousands.",1042,213,start,24,#1a1a1a,,0
+inside,All disasters,1900,1.2 M,261,335,middle,19,#ffffff,,0
+inside,All disasters,1920,707k,459.5,351,middle,19,#ffffff,,0
+inside,All disasters,1928,3 M,566.5,336,middle,19,#ffffff,,0
+inside,All disasters,1942,1.6 M,703,335,middle,18.5,#ffffff,,0
+inside,All disasters,1959,2 M,868.5,336,middle,19,#ffffff,,0
+inside,All disasters,1965,1.6 M,931,335,middle,18.5,#ffffff,,0
+inside,All disasters,1983,460k,1097,333,middle,13.5,#ffffff,,0
+inside,All disasters,2008,235k,1338,342,middle,11,#ffffff,,0
+band,All disasters,1921,1.2 million,319,379,start,23.5,#333333,425 371,-0.25
+band,All disasters,1931,3.72 million,398,412,start,23.5,#333333,522 408,0.2
+band,All disasters,1943,1.9 million,668.5,413,start,23.5,#333333,717 394,-0.2
+band,All disasters,2010,"318,000",1326,384,start,23.5,#333333,1366 364,0
+tiny,All disasters,2015,"23,000",1405,259,start,11,#333333,,0
+tiny,All disasters,2016,"8,000",1414,269,start,11,#333333,,0
+tiny,All disasters,2017,"10,000",1424,280,start,11,#333333,,0
+tiny,All disasters,2018,"12,000",1434,290,start,11,#333333,,0
+tiny,All disasters,2019,"12,000",1444,301,start,11,#333333,,0
+tiny,All disasters,2020,"15,000",1455,311,start,11,#333333,,0
+note,Droughts,1900,1.26 million deaths|1900 Bengal famine,273,451,start,21.7,#4d4d4d,268 448,0.35
+note,Droughts,1942,1.5 million deaths|1942 Indian famine,722,449,start,21.7,#4d4d4d,717 452,0.3
+note,Droughts,1928,3 million deaths|1928 Chinese drought,485.5,605,end,21.7,#4d4d4d,489 599,0.25
+note,Droughts,1943,1.9 million deaths|1943 Bangladeshi famine,657,596,start,21.7,#4d4d4d,738 578,-0.3
+note,Droughts,1965,1.5 million deaths|1965 Indian famine,917,592,start,21.7,#4d4d4d,,0
+note,Droughts,1983,"450,000 deaths|1983 Ethiopian famine",1118,571,start,21.7,#4d4d4d,1112 569,-0.25
+note,Droughts,2010,"20,000 deaths|2010 Somalian famine",1375,556,start,21.7,#4d4d4d,1371 549,-0.3
+note,Floods,1931,3.7 million deaths|1931 China floods,502,752,end,21.7,#4d4d4d,507 749,0.25
+note,Floods,1939,"500,000 deaths|1939 China floods",647,755,start,21.7,#4d4d4d,668 737,0.35
+note,Floods,1959,2 million deaths|1959 China floods and famine,876,754,start,21.7,#4d4d4d,871 751,-0.25
+note,Floods,1999,"35,000 deaths|1999 Vargas flood, Venezuela",1257,715,start,21.7,#4d4d4d,1252 712,-0.3
+note,Earthquakes,1920,"183,000 deaths|1920 Gansu, China",447,872,end,21.7,#4d4d4d,452 868,0.25
+note,Earthquakes,1923,"151,000 deaths|1923 Tokyo, Japan",502,870,start,21.7,#4d4d4d,497 866,-0.25
+note,Earthquakes,1976,"277,000 deaths|1976 Tangshan, China",1008,873,end,21.7,#4d4d4d,1013 869,0.25
+note,Earthquakes,2004,"227,000 deaths|2004 Boxing Day tsunami",1292,870,end,21.7,#4d4d4d,1297 866,0.25
+note,Earthquakes,2010,"227,000 deaths|2010 Haiti earthquake",1380,870,start,21.7,#4d4d4d,1375 866,-0.25
+note,Volcanic activity,1902,"38,690 deaths|Mount Pelée, Martinique",271,987,start,21.7,#4d4d4d,,0
+note,Volcanic activity,1985,"21,800 deaths|Armero, Colombia",1101,989,start,21.7,#4d4d4d,,0
+note,Storms,1922,"100,000 deaths|1922 cyclone, China",476,1114,end,21.7,#4d4d4d,481 1110,0.25
+note,Storms,1970,"304,000 deaths|1970 cyclone, Bangladesh",960.5,1116,end,21.7,#4d4d4d,965 1112,0.25
+note,Storms,1991,"146,000 deaths|1991 cyclone, Bangladesh",1027,1112,start,21.7,#4d4d4d,1180 1108,0.25
+note,Storms,2008,"141,000 deaths|2008 Cyclone Nargis, Myanmar",1336,1113,start,21.7,#4d4d4d,,0
+note,Extreme temperature,2003,"75,000 deaths|2003 European heatwave",1298.5,1221,end,21.7,#4d4d4d,,0
+note,Extreme temperature,2010,"57,000 deaths|2010 Russian heatwave",1346,1221,start,21.7,#4d4d4d,,0
+note,Wildfires,0,"Wildfires can cause significant economic, ecological and infrastructural damage. But death tolls are typically low.",301.5,1421,start,24,#4d4d4d,,0`, d3.autoType);
+
+const W = 1650, H = 1595;
+const x = d3.scaleLinear([1900, 2020], [260, 1456]);
+const R_PER_SQRT = 76 / Math.sqrt(3.7e6), R_MIN = 1.5;      // bubble AREA is proportional to deaths
+const r = d => Math.max(R_MIN, R_PER_SQRT * Math.sqrt(d));
+const ROWS = [   // name, centre y, fill, stroke, label lines, label baselines
+  ["All disasters", 327, "#a64c5b", "#ffffff", ["All disasters"], [344]],
+  ["Droughts", 522, "#698ac5", null, ["Droughts"], [536]],
+  ["Floods", 685, "#4f6893", "#ffffff", ["Floods"], [694]],
+  ["Earthquakes", 827, "#b38175", null, ["Earthquakes"], [834]],
+  ["Volcanic activity", 956, "#d2ba3d", null, ["Volcanic", "activity"], [949, 982]],
+  ["Storms", 1073, "#9273b9", null, ["Storms"], [1084]],
+  ["Extreme temperature", 1184, "#bd6673", null, ["Extreme", "temperature"], [1174, 1207]],
+  ["Landslides", 1288, "#119b73", null, ["Landslides"], [1298]],
+  ["Wildfires", 1391, "#cd6c50", null, ["Wildfires"], [1400]]
+].map(([name, y, fill, stroke, lines, ys]) => ({ name, y, fill, stroke: stroke || d3.color(fill).darker(0.9).formatHex(), lines, ys }));
+const rowOf = new Map(ROWS.map(d => [d.name, d]));
+deaths.forEach(d => { const R = rowOf.get(d.disaster); d.cx = x(d.year); d.cy = R.y; d.r = r(d.deaths); d.fill = R.fill; d.stroke = R.stroke; });
+const byYear = d3.group(deaths, d => d.year);
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg").attr("viewBox", [0, 0, W, H])
+  .attr("font-family", "Lato, Arial, sans-serif").attr("role", "img")
+  .attr("aria-label", "Bubble timeline of annual deaths from natural disasters, 1900 to 2020, by type. Death tolls in the millions from droughts and floods were common in the first half of the 20th century; in recent years most years see 10,000 to 20,000 deaths.");
+const defs = svg.append("defs");
+defs.append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400&display=swap);");
+defs.append("marker").attr("id", "ah").attr("viewBox", "0 0 10 10").attr("refX", 8.5).attr("refY", 5).attr("markerUnits", "userSpaceOnUse")
+  .attr("markerWidth", 9).attr("markerHeight", 9).attr("orient", "auto").append("path").attr("d", "M0,0.8 L10,5 L0,9.2 L2.6,5 Z").attr("fill", "#333");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+
+const text = (g, xx, yy, lines, size, colour, anchor = "start", dy = size * 0.99) =>
+  lines.forEach((l, i) => g.append("text").attr("x", xx).attr("y", yy + i * dy).attr("font-size", size).attr("fill", colour).attr("text-anchor", anchor).text(l));
+const rich = (xx, yy, parts, size, anchor = "start") => {
+  const t = svg.append("text").attr("x", xx).attr("y", yy).attr("font-size", size).attr("text-anchor", anchor);
+  parts.forEach(([s, col, wt]) => t.append("tspan").attr("fill", col).attr("font-weight", wt || 400).text(s));
+};
+
+// ---- header ----
+svg.append("text").attr("x", 15).attr("y", 63).attr("font-family", "'Playfair Display', Georgia, serif").attr("font-size", 58).attr("fill", "#3c3c3b")
+  .text("Global deaths from disasters over more than a century");
+text(svg, 17.5, 101, ["The size of the bubble represents the estimated annual death toll. The largest years are labeled with this total figure,",
+  "alongside large-scale events that contributed to the majority \u2013 although usually not all \u2013 of these deaths."], 27.9, "#333", "start", 28);
+
+// ---- frame: All-disasters band, decade gridlines, axis ----
+svg.append("rect").attr("x", 10).attr("y", 184).attr("width", 1626).attr("height", 230).attr("fill", "#ebebeb");
+d3.range(1900, 2021, 10).forEach(yr => svg.append("line").attr("x1", x(yr)).attr("x2", x(yr)).attr("y1", 414).attr("y2", 1438).attr("stroke", "#f1f1f1").attr("stroke-width", 1.3));
+d3.range(1900, 2021, 10).forEach(yr => svg.append("text").attr("x", x(yr) + 6.5).attr("y", 1472).attr("text-anchor", "middle").attr("font-size", 22.6).attr("fill", "#333").text(yr));
+svg.append("text").attr("x", 818).attr("y", 1509).attr("text-anchor", "middle").attr("font-size", 25).attr("font-weight", 700).attr("fill", "#333").text("Year");
+ROWS.forEach(R => R.lines.forEach((l, i) => svg.append("text").attr("x", 201).attr("y", R.ys[i]).attr("text-anchor", "end")
+  .attr("font-size", 31.5).attr("font-weight", 700).attr("fill", "#4d4d4d").text(l)));
+
+// ---- bubbles: every fill first, then every outline on top (so nested years stay visible) ----
+const bubbles = svg.append("g");
+const fills = bubbles.append("g").selectAll("circle").data(deaths).join("circle").attr("class", "b")
+  .attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r).attr("fill", d => d.fill);
+const rings = bubbles.append("g").attr("fill", "none").selectAll("circle").data(deaths).join("circle").attr("class", "b")
+  .attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", d => d.r).attr("stroke", d => d.stroke).attr("stroke-width", 0.8);
+
+// ---- annotations ----
+const ann = svg.append("g");
+const bubbleOf = (name, yr) => deaths.find(d => d.disaster === name && d.year === yr);
+notes.forEach(n => {
+  const lines = String(n.text).split("|"), dy = n.kind === "band" ? 24 : 21.5;
+  text(ann, n.x, n.y, lines, n.size, n.colour, n.anchor, dy);
+  if (n.kind === "tiny") {   // stacked labels for the latest years, with a drop line to the bubble
+    const b = bubbleOf(n.disaster, n.year);
+    ann.append("line").attr("x1", b.cx).attr("x2", b.cx).attr("y1", n.y + 3).attr("y2", b.cy - b.r - 1.5)
+      .attr("stroke", "#333").attr("stroke-width", 0.8).attr("marker-end", "url(#ah)");
+  }
+  if (n.arrow_from) {        // curved arrow from the label to the bubble's edge
+    const [x0, y0] = n.arrow_from.split(" ").map(Number), b = bubbleOf(n.disaster, n.year);
+    const a = Math.atan2(y0 - b.cy, x0 - b.cx), x1 = b.cx + Math.cos(a) * (b.r + 2.5), y1 = b.cy + Math.sin(a) * (b.r + 2.5);
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, len = Math.hypot(x1 - x0, y1 - y0);
+    const cx = mx - (y1 - y0) / len * n.bend * len, cy = my + (x1 - x0) / len * n.bend * len;
+    ann.append("path").attr("d", `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`).attr("fill", "none").attr("stroke", "#333").attr("stroke-width", 1.1).attr("marker-end", "url(#ah)");
+  }
+});
+
+// ---- footer ----
+rich(14, 1554, [["Data source:", "#6f6f6e", 700], [" EM-DAT, CRED / UCLouvain, Brussels, Belgium \u2013 www.emdat.be (D. Guha-Sapir).", "#6f6f6e"]], 20.8);
+rich(13, 1578, [["OurWorldinData.org", "#484394"], [" \u2013 Research and data to make progress against the world\u2019s largest problems.", "#575756"]], 20.8);
+rich(1634.5, 1577, [["Licensed under ", "#575756"], ["CC-BY", "#484394"], [" by the author Hannah Ritchie.", "#575756"]], 20.8, "end");
+
+// ---- interaction (not exported): hover a row to see that year across every disaster type ----
+const tip = d3.select("#tip"), fmt = d3.format(",");
+const guide = svg.append("line").attr("class", "ui").attr("y1", 184).attr("y2", 1438).attr("stroke", "#333").attr("stroke-dasharray", "3,3").attr("opacity", 0).attr("pointer-events", "none");
+const hit = svg.append("g").attr("class", "ui");
+ROWS.forEach(R => {
+  const h = R.name === "All disasters" ? 80 : 34;
+  hit.append("rect").attr("x", x(1899.5)).attr("width", x(2020.5) - x(1899.5)).attr("y", R.y - h).attr("height", 2 * h).attr("fill", "transparent").style("cursor", "pointer")
+    .on("mousemove", ev => {
+      const [mx] = d3.pointer(ev, svg.node()), yr = Math.max(1900, Math.min(2020, Math.round(x.invert(mx))));
+      const yearRows = byYear.get(yr), all = yearRows.find(d => d.disaster === "All disasters");
+      fills.attr("opacity", d => d.year === yr ? 1 : 0.25); rings.attr("opacity", d => d.year === yr ? 1 : 0.25);
+      guide.attr("x1", x(yr)).attr("x2", x(yr)).attr("opacity", 0.6);
+      const types = yearRows.filter(d => d.disaster !== "All disasters").sort((a, b) => b.deaths - a.deaths);
+      tip.html(`<h4>${yr}<small>deaths from disasters</small></h4><table>
+        ${types.map(d => `<tr class="${d.disaster === R.name ? "cur" : d.deaths ? "" : "dim"}"><td><span class="sw" style="background:${d.fill}"></span>${d.disaster}</td>
+          <td class="v">${d.reported ? fmt(d.deaths) : "\u2013"}</td></tr>`).join("")}
+        <tr class="sep ${R.name === "All disasters" ? "cur" : ""}"><td><span class="sw" style="background:${rowOf.get("All disasters").fill}"></span>All disasters</td><td class="v">${fmt(all.deaths)}</td></tr></table>`);
+      const [cx, cy] = d3.pointer(ev, document.querySelector(".wrap")), tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+      tip.style("opacity", 1).style("left", (cx + 18 + tw > 1240 ? cx - tw - 18 : cx + 18) + "px").style("top", Math.max(0, cy - th / 2) + "px");
+    })
+    .on("mouseleave", () => { fills.attr("opacity", 1); rings.attr("opacity", 1); guide.attr("opacity", 0); tip.style("opacity", 0); });
+});
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll(".ui").forEach(e => e.remove());
+  n.querySelectorAll("[opacity]").forEach(e => e.removeAttribute("opacity")); n.setAttribute("width", W); n.setAttribute("height", H);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "global-deaths-from-disasters.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

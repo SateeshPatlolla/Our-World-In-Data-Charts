@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How could climate change affect global crop yields?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#e9e8e3; font-family: Lato, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { width:1201px; margin:16px auto; position:relative; }
+  #chart svg { display:block; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  .dot, .bar { cursor:pointer; }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font:13px Lato, Arial, sans-serif; color:#333; opacity:0; transition:opacity .1s; min-width:230px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#888; } .tip tr.dim td.v { font-weight:400; }
+  .tip tr.sep td { border-top:1px solid #eee; padding-top:4px; }
+  .tip .note { color:#999; font-size:11.5px; margin-top:4px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; border-radius:50%; }
+  .bar2 { margin-top:8px; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#555; }
+  .bar2 button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+  .bar2 label { cursor:pointer; margin-right:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="bar2">
+    <span><label><input type="checkbox" class="sc" value="RCP2.6" checked> RCP2.6 (low warming)</label>
+          <label><input type="checkbox" class="sc" value="RCP8.5" checked> RCP8.5 (extreme)</label></span>
+    <button id="dl">Download SVG</button>
+  </div>
+</div>
+<script>
+// Dataframes
+//   models: crop, scenario, model (1–12), yield_change_pct — one dot per crop model (read off the published chart;
+//           visible_in_source = FALSE marks dots hidden under a mean bar or another dot, inferred so the group mean holds)
+//   means:  crop, scenario, mean_pct (as published), label and its offset from the column/bar
+const models = d3.csvParse(`crop,scenario,model,yield_change_pct,visible_in_source
+Maize,RCP2.6,1,1.1,True
+Maize,RCP2.6,2,-0.1,True
+Maize,RCP2.6,3,-1.3,False
+Maize,RCP2.6,4,-1.3,False
+Maize,RCP2.6,5,-1.3,False
+Maize,RCP2.6,6,-1.3,False
+Maize,RCP2.6,7,-4.8,True
+Maize,RCP2.6,8,-7.5,True
+Maize,RCP2.6,9,-9.8,True
+Maize,RCP2.6,10,-10.9,True
+Maize,RCP2.6,11,-16.1,True
+Maize,RCP2.6,12,-19.0,True
+Maize,RCP8.5,1,4.8,True
+Maize,RCP8.5,2,2.3,True
+Maize,RCP8.5,3,-7.4,True
+Maize,RCP8.5,4,-19.5,True
+Maize,RCP8.5,5,-19.8,True
+Maize,RCP8.5,6,-19.8,True
+Maize,RCP8.5,7,-24.8,True
+Maize,RCP8.5,8,-30.0,True
+Maize,RCP8.5,9,-30.8,True
+Maize,RCP8.5,10,-42.2,True
+Maize,RCP8.5,11,-47.7,True
+Maize,RCP8.5,12,-60.1,True
+Wheat,RCP2.6,1,26.9,True
+Wheat,RCP2.6,2,18.8,True
+Wheat,RCP2.6,3,17.3,True
+Wheat,RCP2.6,4,16.7,True
+Wheat,RCP2.6,5,6.8,True
+Wheat,RCP2.6,6,5.8,True
+Wheat,RCP2.6,7,4.8,True
+Wheat,RCP2.6,8,4.0,False
+Wheat,RCP2.6,9,3.8,True
+Wheat,RCP2.6,10,1.5,True
+Wheat,RCP2.6,11,0.9,True
+Wheat,RCP2.6,12,0.5,True
+Wheat,RCP8.5,1,56.4,True
+Wheat,RCP8.5,2,52.4,True
+Wheat,RCP8.5,3,50.8,True
+Wheat,RCP8.5,4,44.6,True
+Wheat,RCP8.5,5,15.2,True
+Wheat,RCP8.5,6,12.1,True
+Wheat,RCP8.5,7,7.5,True
+Wheat,RCP8.5,8,6.4,True
+Wheat,RCP8.5,9,3.3,True
+Wheat,RCP8.5,10,2.1,True
+Wheat,RCP8.5,11,-0.1,True
+Wheat,RCP8.5,12,-22.3,True
+Soybean,RCP2.6,1,13.4,True
+Soybean,RCP2.6,2,8.3,True
+Soybean,RCP2.6,3,6.6,True
+Soybean,RCP2.6,4,4.4,True
+Soybean,RCP2.6,5,4.3,True
+Soybean,RCP2.6,6,2.7,False
+Soybean,RCP2.6,7,2.7,False
+Soybean,RCP2.6,8,2.7,False
+Soybean,RCP2.6,9,2.7,False
+Soybean,RCP2.6,10,0.1,True
+Soybean,RCP2.6,11,-4.9,True
+Soybean,RCP2.6,12,-17.8,True
+Soybean,RCP8.5,1,39.0,True
+Soybean,RCP8.5,2,24.9,True
+Soybean,RCP8.5,3,20.0,True
+Soybean,RCP8.5,4,11.3,True
+Soybean,RCP8.5,5,0.9,True
+Soybean,RCP8.5,6,-3.0,True
+Soybean,RCP8.5,7,-3.4,True
+Soybean,RCP8.5,8,-11.6,True
+Soybean,RCP8.5,9,-12.2,True
+Soybean,RCP8.5,10,-12.7,False
+Soybean,RCP8.5,11,-12.7,False
+Soybean,RCP8.5,12,-63.5,True
+Rice,RCP2.6,1,12.6,True
+Rice,RCP2.6,2,12.2,True
+Rice,RCP2.6,3,6.0,True
+Rice,RCP2.6,4,5.1,True
+Rice,RCP2.6,5,2.7,False
+Rice,RCP2.6,6,2.7,False
+Rice,RCP2.6,7,2.7,False
+Rice,RCP2.6,8,2.7,False
+Rice,RCP2.6,9,2.7,False
+Rice,RCP2.6,10,2.7,False
+Rice,RCP2.6,11,-3.1,True
+Rice,RCP2.6,12,-5.9,True
+Rice,RCP8.5,1,27.5,True
+Rice,RCP8.5,2,26.7,True
+Rice,RCP8.5,3,18.3,True
+Rice,RCP8.5,4,6.6,True
+Rice,RCP8.5,5,5.4,True
+Rice,RCP8.5,6,-4.2,False
+Rice,RCP8.5,7,-4.2,False
+Rice,RCP8.5,8,-4.8,True
+Rice,RCP8.5,9,-5.1,True
+Rice,RCP8.5,10,-5.4,True
+Rice,RCP8.5,11,-10.5,True
+Rice,RCP8.5,12,-27.0,True`, d3.autoType);
+const means = d3.csvParse(`crop,scenario,mean_pct,label,label_dx,label_dy,anchor
+Maize,RCP2.6,-6.4,-6.4%,-36.5,20.0,middle
+Maize,RCP8.5,-24.0,-24%,-37.5,18.0,middle
+Wheat,RCP2.6,9.0,+9%,-26.5,-14.5,middle
+Wheat,RCP8.5,18.0,+18%,0.0,-18.0,middle
+Soybean,RCP2.6,2.0,+2%,-32.0,-18.5,middle
+Soybean,RCP8.5,-2.0,-2%,-23.5,18.0,middle
+Rice,RCP2.6,3.0,+3%,-31.0,-18.0,middle
+Rice,RCP8.5,2.0,+2%,-26.0,-15.0,middle`, d3.autoType);
+
+const W = 1201, H = 770;
+const C = { bg: "#f9f8f3", ink: "#333", text: "#585a5b", note: "#87888c",
+            "RCP2.6": { dot: "#3b6c8c", line: "#6388a2", text: "#2579a7" }, "RCP8.5": { dot: "#8f3d41", line: "#a8676a", text: "#8b3a40" } };
+const SERIF = "'Playfair Display', Georgia, serif", SANS = "Lato, 'Helvetica Neue', Arial, sans-serif";
+const CROPS = ["Maize", "Wheat", "Soybean", "Rice"], PANEL_X = [127, 392, 656.5, 922], PANEL_W = 236;
+const COL_DX = { "RCP2.6": 65.5, "RCP8.5": 184.5 };          // column positions inside a panel
+const y = d3.scaleLinear([-60, 60], [652.9, 207.6]).clamp(false);   // 0% at 430.2, 3.7366 px per percentage point
+const colX = (crop, sc) => PANEL_X[CROPS.indexOf(crop)] + COL_DX[sc];
+
+// nudge overlapping dots sideways (alternating), like the original's hand-placed dots
+const placed = [];
+d3.groups(models, d => d.crop, d => d.scenario).forEach(([crop, g]) => g.forEach(([sc, rows]) => {
+  const pts = [];
+  rows.slice().sort((a, b) => d3.descending(a.yield_change_pct, b.yield_change_pct)).forEach(r => {
+    const cy = y(r.yield_change_pct); let dx = 0, k = 0;
+    while (pts.some(p => Math.hypot(p.dx - dx, p.cy - cy) < 3.6)) { k++; dx = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2.4; }
+    pts.push({ dx, cy }); placed.push({ ...r, cx: colX(crop, sc) + dx, cy });
+  });
+}));
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+  .attr("width", W).attr("height", H).attr("viewBox", [0, 0, W, H]).attr("font-family", SANS).attr("role", "img")
+  .attr("aria-label", "Dot plots of modeled change in global crop yields under RCP2.6 and RCP8.5 for maize, wheat, soybean and rice, 12 crop models each, with mean bars.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", C.bg);
+
+// ---- header ----
+svg.append("text").attr("x", 14).attr("y", 45).attr("font-family", SERIF).attr("font-size", 36.5).attr("fill", "#2d2d2d").text("How could climate change affect global crop yields?");
+const sub = (yy, parts) => { const t = svg.append("text").attr("x", 14).attr("y", yy).attr("font-size", 19.2).attr("fill", C.text);
+  parts.forEach(([s, c]) => t.append("tspan").attr("fill", c || C.text).text(s)); };
+sub(73.5, [["The modeled impact of climate change on global crop yields in two scenarios:"]]);
+sub(95, [["RCP2.6  \u2014 in blue \u2014 a low warming scenario", C["RCP2.6"].text], [", and "], ["RCP8.5 \u2014 an extreme (and unrealistic) scenario in red.", C["RCP8.5"].text]]);
+sub(116, [["Our current emissions pathway is between these two scenarios. Temperature and carbon fertilization effects are included."]]);
+sub(137.5, [["Each dot is one individual crop model; the thick solid line is the mean across the 12 crop models."]]);
+
+// ---- panels ----
+CROPS.forEach((crop, i) => {
+  svg.append("rect").attr("x", PANEL_X[i]).attr("y", 161).attr("width", PANEL_W).attr("height", 518).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 0.8);
+  svg.append("text").attr("x", PANEL_X[i] + PANEL_W / 2).attr("y", 186).attr("text-anchor", "middle").attr("font-size", 21.5).attr("font-weight", 700).attr("fill", C.ink).text(crop);
+});
+// y axis + zero line
+svg.append("line").attr("x1", 109.5).attr("x2", 109.5).attr("y1", y(60)).attr("y2", y(-60) + 3).attr("stroke", C.ink).attr("stroke-width", 1.6);
+d3.range(-60, 61, 20).forEach(v => svg.append("text").attr("x", v < 0 ? 97 : 95).attr("y", y(v)).attr("dy", "0.35em").attr("text-anchor", "end")
+  .attr("font-size", 16.5).attr("fill", C.ink).text(`${v}%`));
+svg.append("text").attr("transform", `translate(33,${y(0) - 7}) rotate(-90)`).attr("text-anchor", "middle").attr("font-size", 16.5).attr("font-weight", 700)
+  .attr("fill", C.ink).text("Change in yield (%)");
+svg.append("line").attr("x1", 109.5).attr("x2", 1162).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.ink).attr("stroke-width", 1.6);
+
+// ---- range lines, dots, mean bars, mean labels ----
+const groups = svg.append("g");
+const series = groups.selectAll("g.series").data(means).join("g").attr("class", "series");
+series.append("line").attr("x1", d => colX(d.crop, d.scenario)).attr("x2", d => colX(d.crop, d.scenario))
+  .attr("y1", d => y(d3.max(models.filter(m => m.crop === d.crop && m.scenario === d.scenario), m => m.yield_change_pct)))
+  .attr("y2", d => y(d3.min(models.filter(m => m.crop === d.crop && m.scenario === d.scenario), m => m.yield_change_pct)))
+  .attr("stroke", d => C[d.scenario].line).attr("stroke-width", 1.1);
+const dots = groups.selectAll("circle.dot").data(placed).join("circle").attr("class", "dot")
+  .attr("cx", d => d.cx).attr("cy", d => d.cy).attr("r", 3.1).attr("fill", d => C[d.scenario].dot);
+const bars = series.append("rect").attr("class", "bar").attr("x", d => colX(d.crop, d.scenario) - 38.75).attr("width", 77.5)
+  .attr("y", d => y(d.mean_pct) - 3.7).attr("height", 7.4).attr("fill", d => C[d.scenario].dot);
+series.append("text").attr("x", d => colX(d.crop, d.scenario) + d.label_dx).attr("y", d => y(d.mean_pct) + d.label_dy).attr("dy", "0.35em")
+  .attr("text-anchor", d => d.anchor).attr("font-size", 22).attr("font-weight", 700).attr("fill", d => C[d.scenario].dot)
+  .attr("stroke", "#fff").attr("stroke-width", 3).attr("paint-order", "stroke").text(d => d.label);
+
+// ---- annotations ----
+const note = (xx, yy, lines, colour = C.ink, size = 12.6) => lines.forEach((t, i) =>
+  svg.append("text").attr("x", xx).attr("y", yy + i * 12.6).attr("font-size", size).attr("fill", colour).text(t));
+note(135.5, 595, ["Maize would see yield declines,", "from 6.4% under low warming", "to 24% in an extreme case."]);
+note(400, 268.5, ["Wheat yields increase due", "to CO\u2082 fertilization, which", "more than offsets negative", "temperature effects."]);
+note(661.5, 243.5, ["Uncertainties are too large to draw", "clear conclusions globally, but the models", "show robust results in specific regions."]);
+note(930, 291.5, ["Rice yields see marginal changes", "as temperature impacts are largely", "offset by CO\u2082 fertilization."]);
+note(743, 647.5, ["Each dot is one", "crop model"], C["RCP8.5"].text, 13);
+const low = placed.filter(p => p.crop === "Soybean" && p.scenario === "RCP8.5").sort((a, b) => b.cy - a.cy)[0];
+svg.append("path").attr("d", `M808,661 C816,668 824,668 ${low.cx - 5},${low.cy}`).attr("fill", "none").attr("stroke", C["RCP8.5"].text).attr("stroke-width", 0.9);
+svg.append("path").attr("d", `M${low.cx - 10},${low.cy - 3} L${low.cx - 4.5},${low.cy} L${low.cx - 10},${low.cy + 3}`).attr("fill", "none").attr("stroke", C["RCP8.5"].text).attr("stroke-width", 0.9);
+
+// ---- footer ----
+const f1 = svg.append("text").attr("x", 14).attr("y", 729).attr("font-size", 14).attr("fill", C.note);
+f1.append("tspan").attr("font-weight", 700).text("Source:");
+f1.append("tspan").text(" Adapted from Jonas J\u00e4germeyr et al. (2021). Climate impacts on global agriculture emerge earlier in new generation of climate and crop models.");
+svg.append("text").attr("x", 16).attr("y", 749).attr("font-size", 14).attr("fill", C.note).text("OurWorldinData.org \u2014 Research and data to make progress against the world\u2019s largest problems.");
+svg.append("text").attr("x", 1190).attr("y", 749).attr("text-anchor", "end").attr("font-size", 14).attr("fill", C.note).text("Licensed under CC-BY by the author Hannah Ritchie.");
+
+// ---- interaction (not exported) ----
+const tip = d3.select("#tip"), pct = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+const place = ev => { const [mx, my] = d3.pointer(ev, document.querySelector(".wrap")), tw = tip.node().offsetWidth;
+  tip.style("opacity", 1).style("left", (mx + 16 + tw > W ? mx - tw - 16 : mx + 16) + "px").style("top", (my + 14) + "px"); };
+const focus = (crop, sc) => { dots.attr("opacity", d => d.crop === crop && d.scenario === sc ? 1 : 0.25); series.attr("opacity", d => d.crop === crop && d.scenario === sc ? 1 : 0.25); };
+const unfocus = () => { dots.attr("opacity", null); series.attr("opacity", null); tip.style("opacity", 0); };
+dots.on("mousemove", (ev, d) => {
+    focus(d.crop, d.scenario);
+    const m = means.find(r => r.crop === d.crop && r.scenario === d.scenario);
+    tip.html(`<h4>${d.crop}<small>${d.scenario} · crop model ${d.model} of 12</small></h4><table>
+      <tr><td><span class="sw" style="background:${C[d.scenario].dot}"></span>Change in yield</td><td class="v">${pct(d.yield_change_pct)}</td></tr>
+      <tr class="sep dim"><td>Mean across 12 models</td><td class="v">${m.label}</td></tr></table>
+      ${d.visible_in_source ? "" : `<div class="note">Hidden behind another mark in the source; value inferred so the group mean holds.</div>`}`);
+    place(ev);
+  }).on("mouseleave", unfocus);
+bars.on("mousemove", (ev, d) => {
+    focus(d.crop, d.scenario);
+    const v = models.filter(m => m.crop === d.crop && m.scenario === d.scenario).map(m => m.yield_change_pct);
+    tip.html(`<h4>${d.crop}<small>${d.scenario}</small></h4><table>
+      <tr><td><span class="sw" style="background:${C[d.scenario].dot}"></span>Mean of 12 crop models</td><td class="v">${d.label}</td></tr>
+      <tr class="sep dim"><td>Range across models</td><td class="v">${pct(d3.min(v))} to ${pct(d3.max(v))}</td></tr>
+      <tr class="dim"><td>Models showing a gain</td><td class="v">${v.filter(x => x > 0).length} of ${v.length}</td></tr></table>`);
+    place(ev);
+  }).on("mouseleave", unfocus);
+d3.selectAll("input.sc").on("change", function () {
+  const sc = this.value, show = this.checked;
+  dots.filter(d => d.scenario === sc).style("display", show ? null : "none");
+  series.filter(d => d.scenario === sc).style("display", show ? null : "none");
+});
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll("[opacity]").forEach(e => e.removeAttribute("opacity"));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "climate-change-crop-yields.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The impact of water availability on crop yields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#e9e8e3; font-family: Lato, Arial, sans-serif; }
+  .wrap { width:840px; margin:16px auto; position:relative; }
+  #chart svg { display:block; width:100%; height:auto; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font:13px Lato, Arial, sans-serif; color:#333; opacity:0; transition:opacity .1s; min-width:220px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#888; } .tip tr.dim td.v { font-weight:400; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// Dataframe: stress, crop, pathway (C3/C4), yield_change_pct, ci_low_pct, ci_high_pct
+// (values read from the published chart; Rezaei et al. 2023, Nature Reviews Earth & Environment)
+const data = d3.csvParse(`stress,crop,pathway,yield_change_pct,ci_low_pct,ci_high_pct
+Drought stress,Wheat,C3,-20.1,-22.0,-18.0
+Drought stress,Rice,C3,-25.0,-35.2,-16.0
+Drought stress,Maize,C4,-39.0,-46.0,-31.9
+Drought stress,Millet,C4,-36.9,-45.1,-27.1
+Drought stress,Sorghum,C4,-28.1,-35.1,-23.0
+Waterlogging,Wheat,C3,-28.2,-37.9,-20.9
+Waterlogging,Maize,C4,-34.7,-39.9,-30.0
+Waterlogging,Millet,C4,-46.7,-89.9,-35.0
+Waterlogging,Sorghum,C4,-42.1,-74.9,-8.2`, d3.autoType);
+
+const W = 1680, H = 2207, INK = "#323232", MUTED = "#848588";
+const COLOUR = { C3: "#be272e", C4: "#3d6c8a" };
+const PATHWAY = { C3: "C3 crop", C4: "C4 crop" };
+// panel layout in px: background box, axis (domain -> pixel range), rows' centre y, label edge, gridlines/ticks
+const PANELS = [
+  { stress: "Drought stress", box: [74, 206, 1524, 950], title: [99.5, 268], sub: "Water availability is reduced by 40% to 50%, on average",
+    x: d3.scaleLinear([-40, 0], [504, 1464.3]), ticks: [-40, -30, -20, -10, 0], grid: [366, 985], zero: [361, 985],
+    rows: { Wheat: 412.8, Rice: 537.8, Maize: 659.3, Millet: 785.1, Sorghum: 913.2 }, labelX: 280, tickY: 1032.5, axisTitle: [863, 1111.5] },
+  { stress: "Waterlogging", box: [74, 1191, 1524, 816], title: [103, 1256],
+    x: d3.scaleLinear([-75, 0], [558.9, 1473.7]), ticks: [-75, -50, -25, 0], grid: [1288, 1845], zero: [1285, 1845],
+    rows: { Wheat: 1353.8, Maize: 1487.4, Millet: 1624.1, Sorghum: 1761.9 }, labelX: 301, tickY: 1887.5, axisTitle: [890, 1969] }
+];
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg").attr("viewBox", [0, 0, W, H])
+  .attr("font-family", "Lato, Arial, sans-serif").attr("role", "img")
+  .attr("aria-label", "Dot plot with confidence intervals of crop yield declines under drought stress and waterlogging for wheat, rice, maize, millet and sorghum.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#f7f6f1");
+const T = (xx, yy, s, size, fill, o = {}) => svg.append("text").attr("x", xx).attr("y", yy).attr("font-size", size).attr("fill", fill)
+  .attr("text-anchor", o.anchor || "start").attr("font-weight", o.weight || 400).text(s);
+const rich = (xx, yy, parts, size, anchor = "start") => {
+  const t = svg.append("text").attr("x", xx).attr("y", yy).attr("font-size", size).attr("text-anchor", anchor);
+  parts.forEach(([s, col, wt]) => t.append("tspan").attr("fill", col).attr("font-weight", wt || 400).text(s));
+};
+
+// ---- header ----
+T(44.5, 92, "The impact of water availability on crop yields", 67.4, "#2d2d2d").attr("font-family", "'Playfair Display', Georgia, serif");
+rich(51.5, 152, [["C3 crops are shown in ", INK], ["red", COLOUR.C3, 700], [", C4 crops in ", INK], ["blue", "#0b466a", 700], [".", INK]], 44.7);
+
+// ---- panels ----
+const marks = [];
+PANELS.forEach(P => {
+  const [bx, by, bw, bh] = P.box;
+  svg.append("rect").attr("x", bx).attr("y", by).attr("width", bw).attr("height", bh).attr("fill", "#fff");
+  T(P.title[0], P.title[1], P.stress, 53, "#000", { weight: 700 });
+  if (P.sub) T(96.5, 321.5, P.sub, 39.9, INK);
+  P.ticks.forEach(v => {
+    if (v !== 0) svg.append("line").attr("x1", P.x(v)).attr("x2", P.x(v)).attr("y1", P.grid[0]).attr("y2", P.grid[1]).attr("stroke", "#ededed").attr("stroke-width", 1.5);
+    T(P.x(v), P.tickY, `${v}%`, 38.2, INK, { anchor: "middle" });
+  });
+  svg.append("line").attr("x1", P.x(0)).attr("x2", P.x(0)).attr("y1", P.zero[0]).attr("y2", P.zero[1]).attr("stroke", "#666").attr("stroke-width", 2.5);
+  T(P.axisTitle[0], P.axisTitle[1], "Yield decline", 43.2, INK, { anchor: "middle" });
+
+  data.filter(d => d.stress === P.stress).forEach(d => {
+    const y = P.rows[d.crop], col = COLOUR[d.pathway];
+    T(P.labelX, y + 13.5, d.crop, 46.4, INK, { anchor: "end" });
+    const g = svg.append("g").attr("class", "mark");
+    g.append("line").attr("x1", P.x(d.ci_low_pct)).attr("x2", P.x(d.ci_high_pct)).attr("y1", y).attr("y2", y).attr("stroke", col).attr("stroke-width", 3);
+    [d.ci_low_pct, d.ci_high_pct].forEach(v => g.append("line").attr("x1", P.x(v)).attr("x2", P.x(v)).attr("y1", y - 10).attr("y2", y + 10).attr("stroke", col).attr("stroke-width", 3));
+    g.append("circle").attr("cx", P.x(d.yield_change_pct)).attr("cy", y).attr("r", 25).attr("fill", col);
+    marks.push({ d, g, P, y });
+  });
+});
+
+// ---- footer ----
+rich(32.5, 2062.5, [["Note:", MUTED, 700], [" Based on a meta-analysis of tens to hundreds of experiments per crop on responses to changes in climatic conditions.", MUTED]], 28.9);
+rich(31, 2106, [["Source:", MUTED, 700], [" Adapted from Rezaei et al. (2023). Climate change impacts on crop yields. Nature Reviews Earth & Environment.", MUTED]], 28.9);
+T(31.5, 2145, "OurWorldinData.org \u2014 Research and data to make progress against", 28.5, MUTED);
+T(31.5, 2178.5, "the world\u2019s largest problems.", 28.5, MUTED);
+T(1648, 2148, "Licensed under CC-BY by the", 28.5, MUTED, { anchor: "end" });
+T(1648, 2182, "author Hannah Ritchie.", 28.5, MUTED, { anchor: "end" });
+
+// ---- interaction (not exported): hover a crop row ----
+const tip = d3.select("#tip"), f = v => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
+const hit = svg.append("g").attr("class", "ui");
+marks.forEach(m => {
+  const [bx, , bw] = m.P.box;
+  hit.append("rect").attr("x", bx).attr("y", m.y - 55).attr("width", bw).attr("height", 110).attr("fill", "transparent").style("cursor", "pointer")
+    .on("mousemove", ev => {
+      marks.forEach(o => o.g.attr("opacity", o === m ? 1 : 0.25));
+      tip.html(`<h4>${m.d.crop}<small>${m.d.stress.toLowerCase()} \u00b7 ${PATHWAY[m.d.pathway]}</small></h4><table>
+        <tr><td><span class="sw" style="background:${COLOUR[m.d.pathway]}"></span>Yield change</td><td class="v">${f(m.d.yield_change_pct)}</td></tr>
+        <tr class="dim"><td>Range shown</td><td class="v">${f(m.d.ci_low_pct)} to ${f(m.d.ci_high_pct)}</td></tr></table>`);
+      const [cx, cy] = d3.pointer(ev, document.querySelector(".wrap")), tw = tip.node().offsetWidth;
+      tip.style("opacity", 1).style("left", (cx + 16 + tw > 840 ? cx - tw - 16 : cx + 16) + "px").style("top", (cy + 14) + "px");
+    })
+    .on("mouseleave", () => { marks.forEach(o => o.g.attr("opacity", 1)); tip.style("opacity", 0); });
+});
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll(".ui").forEach(e => e.remove());
+  n.querySelectorAll("[opacity]").forEach(e => e.removeAttribute("opacity")); n.setAttribute("width", W); n.setAttribute("height", H);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "water-availability-crop-yields.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
