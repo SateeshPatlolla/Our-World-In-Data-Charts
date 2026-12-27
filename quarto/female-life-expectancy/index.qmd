@@ -1,0 +1,212 @@
+---
+title: "Rebuilding an Our World in Data scatter chart with ggplot2"
+subtitle: "Country with highest female life expectancy, 1840–2023"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Highest female life expectancy"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+})
+
+ink <- "#203c34"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="54%"}
+![](../../plots/highest-female-life-expectancy_ggplot.svg){fig-alt="The finished Our World in Data style chart: one dot per year from 1840 to 2023, coloured by the country holding the record for female life expectancy. The dots climb from about 46 years to 88, with Norway, Sweden and Iceland early, Australia around the 1920s, and Japan and Hong Kong in recent decades."}
+:::
+
+::: {.column width="42%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each dot is the [highest female life expectancy at birth]{.mark} in that year, coloured by the country that held it (Human Mortality Database; UN WPP).
+
+::: {.fragment .card}
+[46 → 88]{.big-number .ink} years: the record almost **doubled** between 1840 and 2023.
+:::
+
+::: {.fragment .card}
+[29 years]{.big-number .ink} in a row for **Japan**, 1984–2012, the longest run.
+:::
+
+[`R/female_life_expectancy.R` copies the OWID chart on a pixel canvas. These slides build it **from ordinary ggplot2 layers**.]{.slide-note}
+:::
+::::
+
+## One record per year {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+record <- read.csv("data/female_life_expectancy_record.csv")
+
+range(record$year)
+
+record |> count(country, sort = TRUE)
+```
+
+[Read off the published chart (±0.2 years), so it covers only the countries in the Human Mortality Database. **8 countries** have held the record.]{.slide-note}
+
+## Who held it longest? {#runs}
+
+```{r}
+#| label: runs
+#| echo: true
+#| output-location: column-fragment
+runs <- record |>
+  mutate(run = consecutive_id(country)) |>
+  group_by(run, country) |>
+  summarise(from = min(year), to = max(year),
+            .groups = "drop") |>
+  mutate(years = to - from + 1)
+
+runs |> slice_max(years, n = 3)
+```
+
+[`consecutive_id()` numbers each unbroken stretch of the same country, so a run ends whenever another country takes the record. **Japan's 29 years** stand out; before 1950 the lead changed hands often.]{.slide-note}
+
+## Build the chart, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-2|3-7|8-10|11-18"
+ggplot(record, aes(year, life_expectancy)) +
+  geom_point(aes(colour = country), size = 2.2) +
+  scale_colour_manual(name = NULL, values = c(
+    Australia = "#55ac8e", Denmark = "#f6c021",
+    "Hong Kong" = "#4c699d", Iceland = "#e46e5b",
+    Japan = "#38aaba", Netherlands = "#882e38",
+    Norway = "#18460a", Sweden = "#cc0b64")) +
+  scale_x_continuous(breaks = seq(1840, 2020, 20)) +
+  scale_y_continuous(breaks = seq(50, 80, 10),
+                     labels = \(v) paste(v, "years")) +
+  labs(title = "Country with highest female life expectancy",
+       subtitle = "Female life expectancy at birth",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(linetype = "dashed",
+                                        colour = "grey85"),
+        legend.position = "right")
+```
+
+[The colours are OWID's, from `R/female_life_expectancy.R`. Naming the vector's entries ties each colour to its country, whatever order they appear in.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "Scatter chart, 1840 to 2023: one dot per year at the record female life expectancy, coloured by country, with a legend of the eight countries on the right. The dots rise from about 46 years to 88, noisy before 1900 and steady after; dark green Norway dominates the 1800s, Australia leads in the 1920s, Japan from the 1980s and Hong Kong in recent years."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+record_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+```
+
+## Tell the story with annotations {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-4|5-10|11-14"
+record_plot +
+  annotate("text", x = 2023, y = 90.5, hjust = 1,
+           size = 4.5, colour = "#4c699d",
+           label = "Hong Kong: 88.1 years in 2023") +
+  annotate("text", x = 1932, y = 55, hjust = 0,
+           size = 4.5, colour = "#55ac8e",
+           label = "Australia: 63.2 years in 1921") +
+  annotate("curve", x = 1930, xend = 1921.5,
+           y = 55.5, yend = 62.2, curvature = -0.3,
+           arrow = arrow(length = unit(6, "pt"))) +
+  annotate("text", x = 1845, y = 68, hjust = 0,
+           size = 4.5, colour = "grey35",
+           label = paste("Epidemics and famines made",
+                         "it swing in the past", sep = "\n"))
+```
+
+[The numbers in the labels are the CSV's values for 2023 and 1921. The note about epidemics and famines is the original chart's.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "The same chart with three notes: Hong Kong: 88.1 years in 2023, at the top right; Australia: 63.2 years in 1921, with an arrow to that dot; and, over the noisy 1800s, epidemics and famines made it swing in the past."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/female_life_expectancy.R`]{.eyebrow}
+
+Matches the OWID export: axes **calibrated in pixels** on the original, dots drawn as polygons, `ggtext` labels with coloured country names, and a hand-placed legend. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+One `geom_point()` coloured by country, a named colour vector, and `annotate()` for the story. **About 30 lines**, and the legend comes for free.
+:::
+::::
+
+::: {.insight .fragment}
+**Colour by the record holder, not by time.** The handovers from Scandinavia to Australia to Japan become the story.
+:::
+
+[Interactive version: `d3/lifeexp_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

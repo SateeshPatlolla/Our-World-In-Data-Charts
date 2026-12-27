@@ -1,0 +1,215 @@
+---
+title: "Rebuilding an Our World in Data bubble timeline with ggplot2"
+subtitle: "Global deaths from disasters over more than a century"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Deaths from disasters"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+})
+
+ink <- "#203c34"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="48%"}
+![](../../plots/global-deaths-from-disasters_r.svg){fig-alt="The finished Our World in Data style bubble timeline: one row of bubbles per disaster type from 1900 to 2020, with all disasters on top. Huge bubbles before 1970, mostly droughts and floods, give way to much smaller ones in recent decades."}
+:::
+
+::: {.column width="48%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each bubble's [area is one year's death toll]{.mark} from one type of disaster, worldwide, 1900–2020 (EM-DAT).
+
+::: {.fragment .card}
+[3.7 million]{.big-number .red} deaths in **1931**, the worst year, mostly from the China floods.
+:::
+
+::: {.fragment .card}
+[10–20k]{.big-number .ink} deaths in **most recent years**, with large single events in some.
+:::
+
+[`R/Disaster_Deaths.R` copies the OWID chart on a pixel canvas. These slides build the same timeline **from ordinary ggplot2 layers**.]{.slide-note}
+:::
+::::
+
+## One row per type and year {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+deaths <- read.csv("data/disaster_deaths.csv")
+
+deaths |> count(disaster) |> head(4)
+
+deaths |>
+  filter(disaster == "All disasters") |>
+  slice_max(deaths, n = 3)
+
+deaths |> count(reported)
+```
+
+[9 types × 121 years. `row` is the type's place in the chart, top to bottom. **278 rows have no reported deaths** (`deaths` is 0), so their bubbles have no area.]{.slide-note}
+
+## Order the rows and pick colours {#rows}
+
+```{r}
+#| label: rows
+#| echo: true
+#| output-location: column-fragment
+deaths <- deaths |>
+  mutate(disaster = reorder(disaster, -row))  # row 1 on top
+
+type_colours <- c(
+  "All disasters" = "#a64c5b", "Droughts" = "#698ac5",
+  "Floods" = "#4f6893", "Earthquakes" = "#b38175",
+  "Volcanic activity" = "#d2ba3d", "Storms" = "#9273b9",
+  "Extreme temperature" = "#bd6673",
+  "Landslides" = "#119b73", "Wildfires" = "#cd6c50")
+
+levels(deaths$disaster)
+```
+
+[`reorder()` sorts the types by `-row`, and ggplot2 draws the first level at the bottom, so *All disasters* ends up on top. The colours are OWID's, from `R/Disaster_Deaths.R`.]{.slide-note}
+
+## Build the timeline, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-3|4|5|6-7|8-13"
+ggplot(deaths, aes(year, disaster)) +
+  geom_point(aes(size = deaths, fill = disaster),
+             shape = 21, colour = "white", stroke = 0.3) +
+  scale_size_area(max_size = 26, guide = "none") +
+  scale_fill_manual(values = type_colours, guide = "none") +
+  scale_x_continuous(breaks = seq(1900, 2020, 20),
+                     position = "top") +
+  labs(title = "Global deaths from disasters, 1900–2020",
+       subtitle = "Bubble area shows each year's death toll",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.y = element_blank())
+```
+
+[ggplot2's default size scale maps deaths to the bubble's **radius range**, so small years look too big. `scale_size_area()` makes **area proportional to deaths**, and 0 deaths mean no bubble.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.6
+#| fig-alt: "Bubble timeline with one row per disaster type, all disasters on top, years 1900 to 2020 along the top. Before about 1970 the all-disasters, drought and flood rows have huge bubbles of one to almost four million deaths; after that, bubbles are much smaller, with a few large earthquake and storm years."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+bubble_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+```
+
+## Label the worst years {#story}
+
+```{r}
+#| label: worst
+#| echo: false
+worst <- deaths |>
+  filter(disaster == "All disasters", year %in% c(1931, 1959)) |>
+  mutate(label = paste0(round(deaths / 1e6, 1), "M"))
+```
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-4|5-7"
+bubble_plot +
+  geom_text(data = worst, aes(label = label),
+            colour = "white", size = 4.2,
+            fontface = "bold") +
+  annotate("text", x = 1936, y = 6.4, hjust = 0,
+           size = 4.5, colour = "#4f6893",
+           label = "1931 China floods: 3.7 million deaths")
+```
+
+[`worst` is the two peak *All disasters* years, 1931 and 1959, each with a `label` such as `3.7M`. 1928 (3M) sits behind 1931, too close to label. On a discrete axis the rows are at 1, 2, 3…, so `y = 6.4` is just below *Floods* (row 7).]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.6
+#| fig-alt: "The same bubble timeline with the two peak all-disasters bubbles labelled in white (3.7M in 1931 and 2M in 1959) and a note just below the floods row: 1931 China floods: 3.7 million deaths."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Disaster_Deaths.R`]{.eyebrow}
+
+Draws on a **1650 × 1595 px canvas** shared with the D3 page: circles as polygons with exact radii, and 45 labels and arrows read from `data/disaster_annotations.csv`. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+One `geom_point()` with `scale_size_area()`, the type as a discrete `y`, and `geom_text()` for the labels. **About 20 lines**, easy to restyle.
+:::
+::::
+
+::: {.insight .fragment}
+**Size bubbles by area, not radius.** `scale_size_area()` keeps a year with twice the deaths at twice the ink.
+:::
+
+[Interactive version: `d3/disaster_deaths_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

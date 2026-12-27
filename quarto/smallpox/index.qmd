@@ -1,0 +1,222 @@
+---
+title: "Rebuilding an Our World in Data map with sf and ggplot2"
+subtitle: "Smallpox: when was it eliminated in each country?"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Smallpox map"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(sf)
+  library(dplyr)
+  library(ggplot2)
+})
+sf_use_s2(FALSE)
+
+ink <- "#203c34"
+cream <- "#f8f6ef"
+
+theme_set(
+  theme_void(base_size = 17, base_family = "sans") +
+    theme(
+      text = element_text(colour = ink),
+      legend.text = element_text(size = rel(0.8)),
+      plot.title = element_text(face = "bold", size = rel(1.15), margin = margin(b = 6)),
+      plot.subtitle = element_text(size = rel(0.9), margin = margin(b = 14)),
+      plot.title.position = "plot",
+      plot.margin = margin(4, 4, 4, 4)
+    )
+)
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: colours
+# OWID's decade colours (from R/SmallPox.R), plus a neutral grey for "No data".
+decade_colours <- c(
+  "Before 1900" = "#542787", "1900s" = "#7f73ad", "1910s" = "#b1abd1",
+  "1920s" = "#d8dbeb", "1930s" = "#f7f7f7", "1940s" = "#fde0b5",
+  "1950s" = "#fcb962", "1960s" = "#e08313", "1970s" = "#b25905",
+  "No data" = "#d9d4c5"
+)
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="56%"}
+![](../../plots/smallpox-elimination-by-country_ggplot.svg){fig-alt="The finished Our World in Data style map: countries coloured by the decade smallpox was eliminated, from purple before 1900 to dark orange in the 1970s."}
+:::
+
+::: {.column width="40%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each country is coloured by the [decade smallpox was eliminated]{.mark} there (Fenner et al., 1988).
+
+::: {.fragment .card}
+[1872]{.big-number .early} **Iceland** was the first country to eliminate it.
+:::
+
+::: {.fragment .card}
+[1977]{.big-number .late} **Somalia** was the last. The WHO declared smallpox eradicated in 1980.
+:::
+
+[`R/SmallPox.R` copies the OWID export's layout exactly. These slides build the same map **the sf way**, one layer at a time.]{.slide-note}
+:::
+::::
+
+## Two files, one join {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+elim <- read.csv("data/smallpox_elimination_decade.csv",
+                 na.strings = "")
+
+world <- rnaturalearth::ne_countries(scale = 110) |>
+  filter(name != "Antarctica") |>
+  select(name) |>
+  mutate(name = recode(name, "North Macedonia" = "Macedonia")) |>
+  left_join(elim, by = "name") |>
+  mutate(decade = coalesce(decade, "No data"),
+         decade = factor(decade,
+                         levels = names(decade_colours)))
+
+world |>
+  st_drop_geometry() |>
+  count(decade)
+```
+
+[The countries (Natural Earth, 1:110m, from rnaturalearth: already split at the antimeridian, so Russia and Fiji project cleanly) and their decades join on `name`. Countries without a decade become **No data**.]{.slide-note}
+
+## Build the map, one layer at a time {#build-map}
+
+::: build
+::: build-code
+```{r}
+#| label: map-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-3|4-6|7|8-11|12-13"
+ggplot(world) +
+  geom_sf(aes(fill = decade),
+          colour = "white", linewidth = 0.2) +
+  scale_fill_manual(values = decade_colours,
+                    breaks = names(decade_colours),
+                    name = NULL) +
+  coord_sf(crs = "ESRI:54030", datum = NA) +
+  guides(fill = guide_legend(nrow = 1,
+                             label.position = "top")) +
+  theme(legend.position = "top",
+        legend.key.width = unit(46, "pt")) +
+  labs(title = "Smallpox: when was it eliminated?",
+       subtitle = "Declared eradicated worldwide in 1980")
+```
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "World map in the Robinson projection, each country coloured by the decade smallpox was eliminated, with a one-row legend of decades above it. The Americas and Europe are mostly purple (early); South Asia and Africa are orange (1960s and 1970s)."
+plot_steps("map-code")
+```
+:::
+:::
+
+```{r}
+#| label: map-object
+# The finished map from the slide's code, for the next slide.
+smallpox_map <- eval(parse(text = knitr::knit_code$get("map-code")))
+```
+
+## Point out the first and the last {#story}
+
+```{r}
+#| label: firsts
+#| echo: false
+firsts <- world |>
+  filter(name %in% c("Iceland", "Somalia")) |>
+  arrange(name) |>
+  mutate(label = if_else(name == "Iceland",
+                         "Iceland, first: 1872", "Somalia, last: 1977"))
+```
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-4|5-8"
+smallpox_map +
+  geom_sf(data = firsts, fill = NA,
+          colour = ink, linewidth = 0.9) +
+  coord_sf(crs = "ESRI:54030", datum = NA) +
+  geom_sf_label(data = firsts, aes(label = label),
+                nudge_x = c(-4.6e6, 5.2e6), size = 6,
+                colour = ink, fill = cream,
+                linewidth = 0, fontface = "bold")
+```
+
+[`firsts` is the two rows of `world` for Iceland and Somalia, each with a `label`. **A new `geom_sf()` brings back the default `coord_sf()`**, so the projection is set again after it. `geom_sf_label()` places labels in the map's projection, so the nudges are in metres.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "The same map with Iceland and Somalia outlined in dark green and labelled: Iceland, first: 1872; Somalia, last: 1977."
+plot_steps("story-code")
+```
+:::
+:::
+
+## Two ways to the same map {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/SmallPox.R`]{.eyebrow}
+
+Projects to Robinson, then **fits the map to the OWID screenshot**: page pixels, a hand-placed legend, hatching for *No data*, and `ggtext` annotations. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+`geom_sf()` + `coord_sf(crs = "ESRI:54030")` does the projection, and ggplot2 draws the legend. **About 15 lines**, easy to restyle or reuse for any decade-coded map.
+:::
+::::
+
+::: {.insight .fragment}
+**Same data, same colours.** sf takes care of the geography, so the code is about the story, not the pixels.
+:::
+
+[Interactive version: `d3/smallpox_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

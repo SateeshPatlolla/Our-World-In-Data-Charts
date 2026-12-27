@@ -1,0 +1,221 @@
+---
+title: "Rebuilding an Our World in Data ridgeline chart with ggplot2"
+subtitle: "How does the carbon footprint of protein-rich foods compare?"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Carbon footprint of protein"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+})
+
+ink <- "#203c34"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="46%"}
+![](../../plots/carbon-footprint-protein-foods_r.svg){fig-alt="The finished Our World in Data style ridgeline chart: one coloured curve per protein-rich food, from beef at the top to nuts, then the sum of all foods, showing how much production has each carbon footprint per 100 grams of protein."}
+:::
+
+::: {.column width="50%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each curve shows [how much of the world's production]{.mark} of a food has each carbon footprint, per 100 grams of protein, across 38,700 farms in 119 countries (Poore & Nemecek, 2018).
+
+::: {.fragment .card}
+[25 kg]{.big-number .early} CO₂eq for the median 100 g of protein from **beef**.
+:::
+
+::: {.fragment .card}
+[−0.8 kg]{.big-number .ink} for **nuts**: many producers are carbon negative.
+:::
+
+[`R/Protien_Footprint.R` copies the OWID chart on a pixel canvas. These slides build the same ridgelines **from ordinary ggplot2 layers**.]{.slide-note}
+:::
+::::
+
+## Two files: curves and foods {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+curves <- read.csv("data/protein_footprint_curves.csv")
+foods  <- read.csv("data/protein_footprint_foods.csv")
+
+curves |> count(food, sort = TRUE) |> head(4)
+
+foods |> select(food, order, median_kgco2eq) |> head(4)
+```
+
+[The curves were traced from the published chart: `relative_production` is each curve's height (0 to about 0.9) at each footprint. `foods` holds the order, colour and median of each row.]{.slide-note}
+
+## Give each food a row {#rows}
+
+```{r}
+#| label: rows
+#| echo: true
+#| output-location: column-fragment
+foods <- foods |>
+  mutate(row = 14 - order,             # beef at the top
+         row = if_else(order == 13,    # a gap above the sum
+                       row - 0.6, row),
+         label = sub("protein-rich foods", "foods", food))
+
+ridges <- curves |>
+  left_join(select(foods, food, row, colour), by = "food") |>
+  mutate(food = factor(food, levels = foods$food))
+
+medians <- foods |>
+  filter(!is.na(median_kgco2eq)) |>
+  rowwise() |>
+  mutate(height = approx(
+    curves$emissions_kgco2eq[curves$food == food],
+    curves$relative_production[curves$food == food],
+    median_kgco2eq)$y) |>
+  ungroup()
+
+medians |> select(food, median_kgco2eq, height) |> head(3)
+```
+
+[Each ridge sits on its own baseline, `row`. The white median dot goes at half the curve's height at the median, found with `approx()`, as in the original.]{.slide-note}
+
+## Build the ridgelines, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-4|5|6-7|8-9|10-16"
+ggplot(ridges, aes(emissions_kgco2eq)) +
+  geom_ribbon(aes(ymin = row,
+                  ymax = row + 1.5 * relative_production,
+                  group = food, fill = colour)) +
+  scale_fill_identity() +
+  geom_point(data = medians, colour = "white", size = 3,
+             aes(median_kgco2eq, row + 1.5 * height / 2)) +
+  scale_y_continuous(breaks = foods$row,
+                     labels = foods$label) +
+  labs(title = "Carbon footprint of protein-rich foods",
+       x = "kgCO₂eq per 100 grams of protein",
+       y = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.y = element_line(colour = "grey85"),
+        axis.text.y = element_text(vjust = 0))
+```
+
+[Curves are stretched **1.5×**, so neighbours overlap a little, as in any ridgeline. Until `scale_fill_identity()`, ggplot2 treats the hex codes as categories.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.6
+#| fig-alt: "Ridgeline chart with one filled curve per food on its own row, from beef at the top to nuts, then the sum of all foods below a gap. Beef and lamb spread widely between about 5 and 30 kilograms; pork, chicken, eggs and farmed fish sit around 2 to 10; tofu, beans, peas and nuts sit near zero. White dots mark each food's median."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+ridge_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+```
+
+## Label the medians and the story {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2|3-7|8-12"
+ridge_plot +
+  geom_vline(xintercept = 0, colour = "grey40") +
+  geom_label(data = medians, size = 4.5, vjust = 0,
+             fill = "#f8f6ef", linewidth = 0,
+             aes(median_kgco2eq, row + 1.5 * height + 0.05,
+                 label = median_kgco2eq, colour = colour)) +
+  scale_colour_identity() +
+  annotate("text", x = 30, y = 1.25, hjust = 1,
+           size = 4.5, colour = "#bf1e2e",
+           label = paste("25% of production generates",
+                         "70% of protein emissions",
+                         sep = "\n"))
+```
+
+[Each median is labelled just above the curve, in the food's colour, on a cream box so it stays readable over the ridges. The line at 0 separates the carbon-negative producers (mostly nuts) from the rest.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.6
+#| fig-alt: "The same ridgeline chart with a vertical line at zero, each median labelled in its food's colour (beef 25, lamb 20, farmed shrimp 10, down to nuts -0.8), and a red note by the sum row: 25% of production generates 70% of protein emissions."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Protien_Footprint.R`]{.eyebrow}
+
+Draws on a **1946 × 1900 px canvas** shared with the D3 page: hand-placed row labels, median labels, Bézier arrows and every annotation from the original. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+One `geom_ribbon()` per food on its own `row`, a `geom_point()` for the medians and `geom_text()` for the labels. **About 25 lines**, with no extra packages.
+:::
+::::
+
+::: {.insight .fragment}
+**A ridgeline is just ribbons on staggered baselines.** Once each food has a `row`, ggplot2 does the rest.
+:::
+
+[Interactive version: `d3/protein_footprint_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

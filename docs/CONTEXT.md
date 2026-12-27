@@ -210,6 +210,67 @@ Per chart:
 - **Fossil fuel subsidies:** segment widths are `share_pct` scaled across x = 102.1–1227.35. The top bar holds labels for the wide segments. Production subsidies and Foregone VAT are labelled below it with arrows. The bottom bar repeats the segments with policy levers. The "18%" heading is computed from the explicit shares, but "77% — $5.7 trillion" is hard-coded text. The R script makes the title serif with `p$layers[[2]]$aes_params$family <- SERIF`, which breaks if layers are reordered.
 - **Protein footprint:** x is 0–30 kgCO₂eq over 390.5–1767.5 px. Each ridge is `relative_production × 100 px` above its baseline (`BASE`, 13 rows). Median dots sit at half the curve height at the median, interpolated with `approx()` in R. Median labels, row labels and annotation positions are hard-coded (`LAB`/`ML` in R, `LABEL`/`MEDIAN_LABEL` in JS). Body text uses **Lato Light** (weight 300), unlike the other charts.
 
+## Age-of-onset chart and the reusable distribution panel
+
+- **`R/Age_onset.R` is fully commented** (2026-12-25). Comments only: the SVG it writes is byte-identical to before. The header comment explains the 3 × 3 grid and the six steps each panel follows, and every block is labelled with its step.
+- **How one panel is drawn:**
+  1. **Scales:** `ax()` / `ay()` turn age and density into px. Each panel has its own column offset (`COLX`) and baseline (`ROWS$base`), but every panel shares `PX_PER_YEAR` and `PX_PER_DENSITY`, so heights can be compared.
+  2. **Area:** the curve, then back along the baseline, filled at 16% opacity.
+  3. **Line:** the same points drawn as a thick path on top.
+  4. **Axis:** a baseline with ticks 10–50; ticks within 4 years of the median are dropped.
+  5. **Median:** a triangle on the baseline, with a bold, coloured label in the tick row.
+  6. **Peak:** a white-ringed dot on the curve, its height from `approx()` at `peak_age_plotted`, with a dashed drop line and "N years" above. The printed label uses the rounded `peak_age`.
+
+  The first panel swaps its labels for two notes with Bézier arrows, which act as the legend.
+- **Draw order** (later layers paint over earlier ones): boxes → areas → `L` (text, axes, triangles, drop lines, arrows) → lines → dots.
+- **`notebooks/distribution_panel.R`** is the same panel as a reusable function in ordinary ggplot data units (no pixel canvas):
+  - **Signature:** `distribution_panel(curve, title, colour, peak, peak_label, median, ymax, breaks, x_label, unit)`.
+  - **`curve`** is a data frame with columns `x` and `y`, e.g. from `density(values)`.
+  - **Defaults:** `peak` is the curve's highest point. `median` is where half the area under the curve is reached; pass `median(values)` when you have the raw data.
+  - **`ymax`:** pass the same value to every panel so heights can be compared.
+  - **Median label:** coloured with `ggtext::element_markdown()`, because a vectorised `element_text()` triggers a ggplot2 warning.
+  - **Example:** running the file directly (`Rscript notebooks/distribution_panel.R` from the root) draws two example panels into `tempdir()` (or `$OUT`): Depression and a made-up two-hump wait-time dataset. `source()` skips the example (`sys.nframe() == 0` guard).
+  - **Tests:** checked against Depression and R's built-in `faithful$waiting`, with no warnings.
+- **renv and `notebooks/`:** packages come from the renv library, which the root `.Rprofile` activates. A session that starts inside `notebooks/` (e.g. knitting an Rmd) can't find `ggplot2` until `renv::load("..")` runs. Put that in the first chunk, before `source("distribution_panel.R")`.
+- `notebooks/Age_Onset.Rmd` was created by the user and is still empty. I offered to set it up with the renv chunk and an example panel; the user hasn't answered yet.
+- **Footer typo:** the chart reads "how concentrated the age of onset **it**". It was left unfixed because fixing it changes the SVG.
+
+## Quarto decks (`quarto/`)
+
+Revealjs decks (1920 × 1080) that rebuild a chart one layer at a time: the plot builds step by step beside its highlighted code. They sample the techniques in the user's [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto) repo (see its `docs/how-this-deck-was-built.md`). Started 2026-12-26.
+
+- **`quarto/shared/`**, used by every deck:
+  - `slide-helpers.R`: the reference repo's `plot_steps()` and inline-SVG hook, trimmed.
+  - `after-body.html`: only the plot-stack step sync. No explanation boxes, plot links or language toggle.
+  - `styles.css`: the reference palette (ink `#203c34`, cream, gold) with Inter/Fira Code from Google Fonts. It uses plain `revealjs`, not the ANU theme extension.
+- **Each deck folder** (`quarto/<chart>/`) has `index.qmd` and an `.Rprofile`. The `.Rprofile` points `RENV_PROJECT` at the root and sources `renv/activate.R`. The setup chunk sources `../shared/slide-helpers.R`, then sets `root.dir` to the project root, so data paths read `data/...` as in `R/`.
+- **Render:** `cd quarto/<chart> && quarto render index.qmd`.
+- **Slide pattern:**
+  1. Title.
+  2. The OWID target: the SVG from `plots/`.
+  3. Data, using `output-location: column-fragment`.
+  4. A build slide.
+  5. Annotations.
+  6. A comparison with the `R/` script.
+- **Build slides:** a labelled `eval: false` chunk with `code-line-numbers` steps, plus `plot_steps("<label>")`. A hidden chunk then re-evaluates `knitr::knit_code$get("<label>")` to get the plot object for the next slide.
+- **Screenshots of a single step:** `fragment-in-url: true` is on, so `#/build-map/0/3` opens a given step in headless Chrome. Long code lines scroll the panel sideways. Keep them under about 60 characters.
+
+| Deck | Chart | Notes |
+|---|---|---|
+| `quarto/smallpox/` | Smallpox elimination map | `geom_sf()` + `coord_sf(crs = "ESRI:54030")` |
+| `quarto/ozone/` | Antarctic ozone hole area | Points + centred 5-year average (`rowwise()`, 1995 missing) + `annotate()` callouts |
+| `quarto/protein-footprint/` | Carbon footprint of protein-rich foods | Ridgeline from `geom_ribbon()`: each food gets a `row` (beef top, 0.6 gap above "Sum of all foods"), curves stretched 1.5×, medians via `approx()`, `geom_label()` median labels on cream boxes. No ggridges. |
+| `quarto/disaster-deaths/` | Global deaths from disasters | Bubble timeline: `geom_point(shape = 21)` with type as discrete `y` (`reorder(disaster, -row)`), `scale_size_area(max_size = 26)` so area ∝ deaths and 0 deaths = no bubble. Labels only 1931 and 1959: 1928's bubble is too close to 1931's. |
+| `quarto/female-life-expectancy/` | Highest female life expectancy | Scatter coloured by record holder (named OWID colour vector). Extra data slide: runs of record holders with `consecutive_id()` (Japan 1984–2012, 29 years). |
+| `quarto/suicide-rates/` | Suicide rates, men vs women | Scatter with `geom_abline()` as the line of equal rates; tan dots plus a red `named` layer for the 6 labelled countries, labels carry the male/female ratio. Median ratio is 3.7 (two countries with 0 female rate excluded, ratio Inf). Serve from the project root when screenshotting: the target image path is `../../plots/`. |
+| `quarto/time-with/` | Who Americans spend time with | Small multiples: `pivot_longer()` the six company columns into `panel`/`hours`, then `geom_line()` + `facet_wrap(~panel, ncol = 3)`. Peaks slide via `group_by(panel, gender) |> slice_max()`. Story labels only the higher peak per panel (women's and men's peaks collide in family, friends, partner). |
+
+Ozone deck: early steps use the default `theme_grey()`, set with `theme_set()`, until the `theme_minimal()` step. `plot_steps(add = no_bg)` makes the plot background transparent without showing that on the slide.
+
+**Smallpox borders:** come from `rnaturalearth::ne_countries(scale = 110)`, not `data/world_countries_110m.geojson`. In that GeoJSON, Fiji and Russia have rings spanning −180…180, which become horizontal streaks once projected with `coord_sf`. `st_break_antimeridian()` failed or left streaks. NE names match the CSV except North Macedonia (recoded to "Macedonia").
+
+**ggplot2 4.0.5 gotcha:** a `geom_sf()` added after `coord_sf()` brings back a default coord, which drops the projection. `geom_sf_label()` does not. The smallpox labels slide sets `coord_sf()` again after its `geom_sf()`.
+
 ## Checking changes
 
 SVGs can be rasterised quickly with `qlmanage -t -s 1200 -o <dir> file.svg` (ImageMagick fails on the fonts). JS syntax: `node --check` on the extracted script.
@@ -227,7 +288,11 @@ Headless Chrome can't load the web fonts inside the R SVGs, so they render with 
 - **Household types: switch to IPUMS data.** Run `R/Household_Types_data.R` once an `IPUMS_API_KEY` is set (see the script header), and review the printed comparison with the digitized shares. Then point `Household_Types_Ranked_Area.R` at `data/household_types_ipums.csv`, set `LABEL_START`/`LABEL_END` to `NULL`, and replace the "VALUES DIGITIZED…" corner text. Not done yet.
 - **Sales_by_Customer replacement data.** If wanting a TidyTuesday source, the closest fit is Diwali Sales Data (2023-11-14, `data/2023/2023-11-14/diwali_sales_data.csv`): 11,251 purchases, `Amount` in INR (188–23,952, 12 NA). Group by `Occupation` (15) or `State` (16). Would need dot sampling/transparency and new `ys()` range, ticks, `ORDER`/`COLOURS`, legend. Offered to the user, not done.
 
-- **`plots/Pandemics-Timeline-Death-Tolls-OWID.png`** (5861 × 8000, 4.3 MB, untracked) is OWID's "A timeline of pandemics" chart. No R script or D3 page uses it, so it looks like a reference image for a future rebuild. It's not in the README. Ask the user what it's for.
+- **Charts not yet documented here or in the README:**
+  - **Water availability and crop yields:** dot-and-whisker chart from Rezaei et al. 2023. Files: `R/Water_Yield.R`, `d3/water_yield_d3.html`, `data/water_yield.csv`, `plots/water-availability-crop-yields_r.svg`. Committed in `ff12fb2`.
+  - **Deadliest earthquakes:** world map with ggplot2 + sf. Files: `R/Earthquakes.R`, `d3/earthquakes_d3.html`, `data/earthquakes.csv`, `earthquake_callouts.csv`, `plate_labels.csv`, three `.geojson` files, `plots/deadliest-earthquakes_r.svg`. Untracked as of 2026-12-26.
+  - Neither has been reviewed in a session yet. Add them to the file map, the data table and the README.
+- **`plots/Pandemics-Timeline-Death-Tolls-OWID.png`** (5861 × 8000, 4.3 MB, committed in `ff12fb2`) is OWID's "A timeline of pandemics" chart. No R script or D3 page uses it, so it looks like a reference image for a future rebuild. It's not in the README. Ask the user what it's for.
 - **Small things to check in the 2026-12-24 charts:**
   - `R/Protien_Footprint.R` is misspelled. Renaming it means updating the README link.
   - Disasters and protein write `_r.svg` instead of `_ggplot.svg`.
@@ -243,10 +308,15 @@ Headless Chrome can't load the web fonts inside the R SVGs, so they render with 
 
 Dated record of the work in this repo, newest first. Commits are the user's own.
 
-- **Uncommitted as of 2026-12-24 · Four new OWID charts**
-  - Added crop yields under climate change, global deaths from disasters, fossil fuel subsidies 2022, and the carbon footprint of protein-rich foods. Each has an R script, an SVG, a D3 page and CSVs in `data/`.
-  - Added all four to the README: protein footprint and crop yields under Food and farming, fossil fuel subsidies and disasters under Environment.
-  - Documented them in this file.
+- **Uncommitted as of 2026-12-26 · Age-of-onset comments, reusable distribution panel**
+  - **Comments:** commented `R/Age_onset.R` throughout. No code changed, and the SVG is byte-identical.
+  - **Reusable function:** added `notebooks/distribution_panel.R`, one age-of-onset-style panel for any x / density data.
+  - **Not started:** the earthquake chart files are untracked too, but were made outside this session.
+- **Committed 2026-12-24 · Four new OWID charts** (`ff12fb2`)
+  - **Charts:** crop yields under climate change, global deaths from disasters, fossil fuel subsidies 2022, and the carbon footprint of protein-rich foods. Each has an R script, an SVG, a D3 page and CSVs in `data/`.
+  - **README:** added all four. Protein footprint and crop yields are under Food and farming; fossil fuel subsidies and disasters are under Environment.
+  - **This file:** documented all four.
+  - **Also in the commit:** the water-yield chart (undocumented, see open questions) and the Pandemics reference PNG.
 
 - **Committed 2026-12-22 and 12-23 · Negotiated charges, reusable charts** (`bfc9b98`, `8905789`)
   - **Ranked chart:** turned the hospital box-plot chart into functions in `R/Negotiated_Charges_chart.R`. It's horizontal and ranked by median, has no mean ± SD diamond, and keeps fixed 40 px boxes, so the canvas grows with each hospital.

@@ -1,0 +1,62 @@
+<script>
+  /* A plot stack, from plot_steps() in shared/slide-helpers.R, holds one plot per code step
+     (data-step) of the slide's first code cell: each plot shows from its step until the
+     next plot's step, and the last one stays. Trimmed from after-body.html in
+     github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto (no explanation boxes). */
+  (function () {
+    // Give every fragment on the slide an explicit index in page order, then give each
+    // plot of a plot stack the index of the code step it belongs to.
+    function syncFragments(slide) {
+      const stacks = Array.from(slide.querySelectorAll(".plot-stack"));
+      if (!stacks.length) return false;
+      Array.from(slide.querySelectorAll(".fragment"))
+        .filter((f) => !f.closest(".plot-stack"))
+        .forEach((f, i) => f.setAttribute("data-fragment-index", i));
+      stacks.forEach((stack) => syncStack(slide, stack));
+      return true;
+    }
+
+    // A plot shows from its step: the plot is a fragment that fades in then. It hides
+    // at the next plot's step: its wrapper is a fragment that fades out then.
+    function syncStack(slide, stack) {
+      const cell = slide.querySelector("div.sourceCode");
+      const codes = cell ? cell.querySelectorAll("pre > code") : [];
+      const indexOf = (step) => {
+        const c = step > 1 ? codes[step - 1] : null;
+        return c && c.hasAttribute("data-fragment-index") ? c.getAttribute("data-fragment-index") : null;
+      };
+      const steps = Array.from(stack.querySelectorAll(":scope > .plot-step"));
+      steps.forEach((wrap, i) => {
+        const plot = wrap.querySelector(".plot-svg");
+        const show = indexOf(+wrap.dataset.step);
+        const hide = i + 1 < steps.length ? indexOf(+steps[i + 1].dataset.step) : null;
+        if (show !== null) {
+          plot.classList.add("fragment");
+          plot.setAttribute("data-fragment-index", show);
+        }
+        if (hide !== null) {
+          wrap.classList.add("fragment", "fade-out");
+          wrap.setAttribute("data-fragment-index", hide);
+        }
+      });
+    }
+
+    function hook() {
+      const R = window.Reveal;
+      if (!R) return;
+      const start = () => {
+        let changed = false;
+        document.querySelectorAll(".reveal .slides section").forEach((s) => {
+          changed = syncFragments(s) || changed;
+        });
+        if (changed) {
+          const at = R.getIndices();
+          R.sync();
+          R.slide(at.h, at.v, at.f);
+        }
+      };
+      if (R.isReady()) start(); else R.on("ready", start);
+    }
+    if (document.readyState === "complete") hook(); else window.addEventListener("load", hook);
+  })();
+</script>

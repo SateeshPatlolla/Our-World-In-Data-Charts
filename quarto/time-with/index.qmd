@@ -1,0 +1,219 @@
+---
+title: "Rebuilding an Our World in Data small-multiples chart with ggplot2"
+subtitle: "Who Americans spend their time with, by age and gender"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Who Americans spend time with"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(ggplot2)
+})
+
+ink <- "#203c34"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="54%"}
+![](../../plots/who-americans-spend-time-with_ggplot.svg){fig-alt="The finished Our World in Data style chart: six small line charts, with family, with friends, with coworkers, with partner, with children and alone, each showing hours per day by age from 15 to 80, with a red line for women and a blue line for men. Time alone climbs steadily with age; time with children peaks in the thirties; time with family and friends is highest in the teens."}
+:::
+
+::: {.column width="42%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+[Hours per day spent with each kind of company]{.mark}, by age, for American women and men (American Time Use Survey, 2010–2024).
+
+::: {.fragment .card}
+[3.5 → 8.5 h]{.big-number .red} a day **alone** for women, from age 15 to 80.
+:::
+
+::: {.fragment .card}
+[5.3 h]{.big-number .ink} a day **with children** for women at 34; men peak at 3.5 h, at 39.
+:::
+
+[`R/Who_American_Spend_Time_With.R` matches the OWID export pixel for pixel. These slides build the same chart **one layer at a time**.]{.slide-note}
+:::
+::::
+
+## Wide to long {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+file <- file.path("data", "projections-extreme-poverty-wb",
+                  "time-spent-alone-by-age-and-gender",
+                  "time-spent-alone-by-age-and-gender.csv")
+panels <- c("With family", "With friends", "With coworkers",
+            "With partner", "With children", "Alone")
+
+time_use <- read.csv(file, check.names = FALSE) |>
+  filter(Entity %in% c("Women", "Men")) |>
+  rename(gender = Entity, age = Year) |>
+  pivot_longer(all_of(panels), names_to = "panel",
+               values_to = "hours") |>
+  mutate(panel = factor(panel, levels = panels))
+
+time_use |> head(6)
+```
+
+[The OWID download has **one column per kind of company**, and a row per age (15–80) for women, men and all people. `pivot_longer()` stacks the six columns into one `hours` column, so `panel` can pick the facet. As a factor, it keeps OWID's panel order.]{.slide-note}
+
+## When does each line peak? {#peaks}
+
+```{r}
+#| label: peaks
+#| echo: true
+#| output-location: column-fragment
+peaks <- time_use |>
+  group_by(panel, gender) |>
+  slice_max(hours, n = 1) |>
+  ungroup()
+
+peaks |>
+  mutate(hours = round(hours, 1)) |>
+  pivot_wider(names_from = gender,
+              values_from = c(age, hours))
+```
+
+[Family and friends peak in the **teens**, coworkers in the **twenties**, children in the **thirties**, partner and time alone **late in life**. Men's time with a partner peaks at 76; women's at 69.]{.slide-note}
+
+## Build the chart, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-2|3|4-5|6-9|10-19"
+ggplot(time_use, aes(age, hours, colour = gender)) +
+  geom_line(linewidth = 1.1) +
+  facet_wrap(~panel, ncol = 3) +
+  scale_colour_manual(name = NULL, values = c(
+    Women = "#b13507", Men = "#4c6a9c")) +
+  scale_x_continuous(breaks = c(15, 30, 50, 80)) +
+  scale_y_continuous(breaks = seq(0, 8, 2),
+                     labels = \(h) paste(h, "h"),
+                     limits = c(0, 9.2)) +
+  labs(title = "Who Americans spend their time with",
+       subtitle = "Hours per day, by age, 2010–2024",
+       x = "Age", y = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(legend.position = "top",
+        legend.justification = "left",
+        strip.text = element_text(face = "bold", hjust = 0),
+        panel.grid.minor = element_blank(),
+        panel.grid.major = element_line(linetype = "dashed",
+                                        colour = "grey85"))
+```
+
+[One `facet_wrap()` turns one line chart into six. The panels share both axes, so **heights compare across panels**: time alone dwarfs time with friends.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.4
+#| fig-alt: "Six small line charts in two rows (with family, with friends, with coworkers; with partner, with children, alone), hours per day from 0 to 8 against age 15 to 80, red for women and blue for men, legend on top. Time with family and friends falls after the teens; time with coworkers rises to about 4 hours for men around 30 then falls; time with partner rises with age, more for men; time with children peaks in the thirties, higher for women; time alone rises from about 4 to 8 hours."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+time_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+```
+
+## Mark the peaks {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2|3-9"
+time_plot +
+  geom_point(data = peaks, size = 3) +
+  geom_text(data = slice_max(peaks, hours, by = panel),
+            aes(label = paste0(round(hours, 1), " h"),
+                hjust = case_when(age < 25 ~ 0,
+                                  age > 70 ~ 1,
+                                  .default = 0.5)),
+            size = 4.5, vjust = -0.9,
+            show.legend = FALSE)
+```
+
+[`peaks` from two slides back holds each line's highest point, with its `panel`, so the dots land in the right facet. Only the **higher peak in each panel** is labelled, so the labels don't collide; near the panel edges they lean inwards.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.4
+#| fig-alt: "The same six panels with a dot at the top of each line, and the higher peak in each panel labelled: with family 4.5 h (women, at 15), with friends 2.3 h (men), with coworkers 4.1 h (men), with partner 5.8 h (men), with children 5.3 h (women) and alone 8.5 h (women, at 80)."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Who_American_Spend_Time_With.R`]{.eyebrow}
+
+Matches the OWID export: an **850 × 600 px page**, Playfair and Lato fonts, white halos under the lines, square legend keys, and edge-anchored tick labels. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+`pivot_longer()`, then one `geom_line()` and `facet_wrap()`. **About 20 lines**, and a new kind of company is just one more column.
+:::
+::::
+
+::: {.insight .fragment}
+**Long data makes small multiples free.** Once each value has a `panel` and a `gender`, faceting and colour are one line each.
+:::
+
+[Interactive version: `d3/Who_Americans_Spend_Time_With_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

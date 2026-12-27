@@ -1,0 +1,220 @@
+---
+title: "Rebuilding an Our World in Data line chart with ggplot2"
+subtitle: "The ozone hole over Antarctica grew rapidly in the 1980s, but stopped growing in the late 1990s"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Antarctic ozone hole"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+})
+
+ink <- "#203c34"
+red <- "#b13507"   # OWID's line colour (from R/Ozone.R)
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="50%"}
+![](../../plots/antarctic-ozone-hole-area_ggplot.svg){fig-alt="The finished Our World in Data style chart: yearly ozone hole area as light red dots from 1979 to 2025, with a dark red 5-year average that climbs through the 1980s, peaks around 2000 and then levels off and slowly falls."}
+:::
+
+::: {.column width="46%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+The [average area of the ozone hole]{.mark} over Antarctica, each year from 7 September to 13 October, when it is usually at its largest (NASA Ozone Watch).
+
+::: {.fragment .card}
+[1987]{.big-number .ink} The **Montreal Protocol** was signed, to cut ozone-depleting substances.
+:::
+
+::: {.fragment .card}
+[26.6M km²]{.big-number .red} The largest seasonal mean, in **2006**: larger than sub-Saharan Africa.
+:::
+
+[`R/Ozone.R` copies the OWID export's layout exactly. These slides build the same chart **one layer at a time**.]{.slide-note}
+:::
+::::
+
+## One row per year {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+file <- file.path("data", "projections-extreme-poverty-wb",
+                  "antarctic-ozone-hole-area",
+                  "antarctic-ozone-hole-area.csv")
+
+ozone <- read.csv(file, check.names = FALSE) |>
+  transmute(year = Year,
+            mean = `Seasonal mean hole area`,
+            max  = `Maximum hole area`)
+
+ozone |> slice_max(mean, n = 3)
+
+setdiff(1979:2025, ozone$year)
+```
+
+[The OWID download has 46 years, in km²: 1979–2025, with **no row for 1995**.]{.slide-note}
+
+## A centred 5-year average {#average}
+
+```{r}
+#| label: average
+#| echo: true
+#| output-location: column-fragment
+ma5 <- tibble(year = 1981:2023) |>
+  rowwise() |>
+  mutate(value = mean(
+    ozone$mean[abs(ozone$year - year) <= 2]
+  )) |>
+  ungroup()
+
+ma5 |> filter(year %in% c(1981, 1995, 2006, 2023))
+```
+
+[Each year averages the two years either side of it. Windows that include 1995 average the **4 years available**. Only years with a full window, 1981–2023, are kept, as in the original.]{.slide-note}
+
+## Build the chart, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-2|3-4|5-6|7-12|13-18"
+ggplot(ozone, aes(year, mean)) +
+  geom_point(colour = "#e2a690", size = 2.6) +
+  geom_line(data = ma5, aes(y = value),
+            colour = red, linewidth = 1.3) +
+  geom_vline(xintercept = 1987, colour = "#8a8f9a",
+             linetype = "33") +
+  scale_x_continuous(
+    breaks = c(1979, 1990, 2000, 2010, 2025)) +
+  scale_y_continuous(
+    breaks = c(0, 10, 20, 30) * 1e6,
+    labels = scales::label_number(scale = 1e-6,
+                                  suffix = "M km²")) +
+  labs(title = "The ozone hole stopped growing",
+       subtitle = "Seasonal mean area, 7 Sep to 13 Oct",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank())
+```
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "Line chart of the ozone hole's area, 1979 to 2025: light red dots for each year and a dark red 5-year average that rises from near zero to about 25 million square kilometres by 2000, then levels off and eases down to about 20 million. A dashed vertical line marks 1987."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+ozone_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+peak <- filter(ozone, year == 2006)
+```
+
+## Tell the story with annotations {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-3|4-12|13-15"
+ozone_plot +
+  annotate("point", x = 2006, y = peak$mean,
+           shape = 21, size = 6, colour = red) +
+  annotate("text", x = 2001, y = 30.5e6, hjust = 1,
+           size = 5.5, lineheight = 0.95,
+           label = paste("26.6M km² in 2006:",
+                         "larger than sub-Saharan Africa",
+                         sep = "\n")) +
+  annotate("curve", x = 2001.5, xend = 2005.6,
+           y = 30.5e6, yend = peak$mean + 1e6,
+           curvature = -0.3,
+           arrow = arrow(length = unit(6, "pt"))) +
+  annotate("text", x = 1987.6, y = 3e6, hjust = 0,
+           size = 5.5, colour = "grey35",
+           label = "Montreal Protocol\nsigned in 1987")
+```
+
+[`peak` is the row of `ozone` for 2006. `annotate()` places text and shapes in data units, so the labels move with the axes.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "The same chart with the 2006 point ringed in red, a curved arrow from the label '26.6M km² in 2006: larger than sub-Saharan Africa', and the dashed 1987 line labelled 'Montreal Protocol signed in 1987'."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Ozone.R`]{.eyebrow}
+
+Matches the OWID export: a **616 × 600 px page**, Playfair and Lato fonts, `ggtext` rich-text labels, and a legend drawn inside the plot. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+`geom_point()` + `geom_line()` + `theme_minimal()`, then `annotate()` for the story. **About 25 lines**, easy to restyle or reuse for any yearly series.
+:::
+::::
+
+::: {.insight .fragment}
+**Same data, same story.** The dots show the noise; the 5-year average shows the trend that the Montreal Protocol turned.
+:::
+
+[Interactive version: `d3/ozone_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

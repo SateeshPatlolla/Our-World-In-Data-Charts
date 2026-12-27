@@ -1,0 +1,12 @@
+rank,id,place,country,year,deaths,magnitude,lat,lon,marker_dx,marker_dy
+1,shaanxi,Shaanxi,China,1556,830000,8,34.5,109.7,17.1,-14.0
+2,haiti,Port-au-Prince,Haiti,2010,316000,7,18.46,-72.53,-5.8,9.6
+3,antakya115,Antakya,Turkey,115,260000,7.5,36.2,36.16,-20.2,0.5
+4,antakya525,Antakya,Turkey,525,250000,7,36.2,36.16,7.8,0.5
+5,tangshan,Tangshan,China,1976,242769,7.5,39.63,118.18,24.9,-0.2
+6,ganja,Gyzndzha,Azerbaijan,1139,230000,,40.68,46.36,6.8,0.7
+7,sumatra,Sumatra,Indonesia,2004,227899,9.1,3.3,95.98,2.6,29.8
+8,damghan,Damghan,Iran,856,200000,7.9,36.17,54.34,2.8,7.3
+8,gansu,Gansu,China,1920,200000,8.3,36.6,105.32,1.3,19.9
+9,dvin,Dvin,Armenia,893,150000,,40.0,44.58,-9.7,-5.1
+10,tokyo,Tokyo,Japan,1923,142807,7.9,35.33,139.08,5.2,3.1
