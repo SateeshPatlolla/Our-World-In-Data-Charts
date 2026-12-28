@@ -1,0 +1,232 @@
+---
+title: "Rebuilding an Our World in Data map with ggplot2 and sf"
+subtitle: "Population change in Europe, 2022 to 2023"
+author: Sateesh Reddy Patlolla
+date: 2026-12-26
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Population change in Europe"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(sf)
+  library(dplyr)
+  library(ggplot2)
+})
+sf_use_s2(FALSE)
+
+ink <- "#203c34"
+cream <- "#f8f6ef"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The map we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="50%"}
+![](../../plots/europe_population_change_r.png){fig-alt="The finished Our World in Data style map of Europe: countries whose population grew between 2022 and 2023 in teal, countries whose population fell in salmon. Most of western and northern Europe is teal; Ukraine, Belarus, Russia, Romania, Bulgaria, the western Balkans, Italy and Greece are salmon."}
+:::
+
+::: {.column width="46%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each country is coloured by whether its [population grew or shrank]{.mark} between 2022 and 2023 (UN World Population Prospects, 2024).
+
+::: {.fragment .card}
+[31 countries]{.big-number .ink} grew, mostly in the **west and north**.
+:::
+
+::: {.fragment .card}
+[14 countries]{.big-number .red} shrank, almost all in the **east and south-east**, plus Italy and San Marino.
+:::
+
+[`R/Population_change_Europe.R` fits Natural Earth outlines to the OWID map. These slides build the same map **one layer at a time**.]{.slide-note}
+:::
+::::
+
+## One class per country {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+change <- read.csv(
+  "data/europe_population_change_2022_2023.csv") |>
+  rename(change = change_2022_2023)
+
+change |> count(change)
+
+change |>
+  filter(change == "Decrease") |>
+  pull(country)
+```
+
+[Classes were **read off the OWID map**, which shows only up or down, not by how much. Six small territories (the Faroes, Guernsey, the Isle of Man, Jersey, Malta, Monaco) were too small to read.]{.slide-note}
+
+## Join to the outlines, pick a projection {#join}
+
+```{r}
+#| label: join
+#| echo: true
+#| output-location: column-fragment
+change <- change |>
+  mutate(name = recode(country,
+                       "Macedonia" = "North Macedonia"),
+         change = factor(change,
+                         levels = c("Increase", "Decrease")))
+
+world <- rnaturalearth::ne_countries(scale = 50) |>
+  select(name) |>
+  st_crop(xmin = -65, xmax = 100, ymin = 20, ymax = 90) |>
+  left_join(change, by = "name")
+
+world |> st_drop_geometry() |> count(change)
+
+crs_owid <- paste("+proj=lcc +lat_1=26.04 +lat_2=63",
+                  "+lat_0=50 +lon_0=13.88")
+zoom <- coord_sf(crs = crs_owid, expand = FALSE,
+                 xlim = c(-2.7e6, 3.2e6),
+                 ylim = c(-2.0e6, 3.5e6))
+```
+
+[Natural Earth's 1:50m names match the CSV's, short forms such as *Bosnia and Herz.* included, **except North Macedonia**. `st_crop()` keeps only what the map window can show, which keeps the slides light. As a factor, `change` turns *Not legible in source* into `NA`. The Lambert conic projection and the limits (in metres) come from `R/Population_change_Europe.R`, fitted to the OWID map.]{.slide-note}
+
+## Build the map, one layer at a time {#build-map}
+
+::: build
+::: build-code
+```{r}
+#| label: map-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-3|4-6|7-8|9|10-16"
+ggplot(world) +
+  geom_sf(fill = "white", colour = "grey75",
+          linewidth = 0.2) +
+  geom_sf(data = filter(world, !is.na(change)),
+          aes(fill = change), colour = "grey30",
+          linewidth = 0.2) +
+  scale_fill_manual(name = NULL, values = c(
+    Increase = "#5bb9c2", Decrease = "#e78a78")) +
+  zoom +
+  labs(title = "Population change in Europe",
+       subtitle = "Population difference, 2022 to 2023") +
+  theme_void(base_size = 17) +
+  theme(panel.background = element_rect(
+          fill = "#faf9f3", colour = NA),
+        legend.position = "top",
+        legend.justification = "left")
+```
+
+[The first `geom_sf()` draws every country in white, so neighbours outside the data still show. Until `zoom`, ggplot2 draws the cropped outlines in longitude and latitude.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 9
+#| fig-height: 8
+#| fig-alt: "Map of Europe in a Lambert conic projection on a pale cream background, legend on top: countries that grew in teal, countries that shrank in salmon, others in white. Western and northern Europe is mostly teal; Russia, Ukraine, Belarus, Romania, Bulgaria, the western Balkans, Italy and Greece are salmon."
+plot_steps("map-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: map-object
+# The finished map from the slide's code, for the next slide.
+change_map <- eval(parse(text = knitr::knit_code$get("map-code")))
+
+labels <- tribble(
+  ~label,    ~lon, ~lat,
+  "Russia",    46,   59,  "Ukraine", 31.5,   49,
+  "Italy",   11.8, 43.6,  "Greece",  21.2, 36.3,
+  "Spain",   -3.8, 39.7,  "France",   2.4, 46.4,
+  "Poland",  19.3, 52.2,  "UK",      -1.9,   53
+) |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326)
+```
+
+## Label the countries and the pattern {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-4|5-10"
+change_map +
+  geom_sf_text(data = labels, aes(label = label),
+               size = 5, colour = "grey15") +
+  zoom +
+  annotate("label", x = 3.0e6, y = -1.75e6,
+           hjust = 1, size = 5, colour = "#b4473a",
+           fill = cream, border.colour = NA,
+           label = paste("Most countries that shrank",
+                         "are in the east and south-east",
+                         sep = "\n"))
+```
+
+[`labels` holds eight country names at longitudes and latitudes from the R script. **A new sf layer brings back the default `coord_sf()`**, so `zoom` is added again after it. `annotate()` uses the projection's metres.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 9
+#| fig-height: 8
+#| fig-alt: "The same map with eight countries named (Russia, Ukraine, Poland, the UK, France, Spain, Italy and Greece) and a salmon-coloured note at the bottom right: most countries that shrank are in the east and south-east."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same map {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Population_change_Europe.R`]{.eyebrow}
+
+Matches the OWID map: names checked across three Natural Earth columns, **16 hand-placed labels**, a boxed legend inside the map, and a serif title. Writes a 300 dpi PNG.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+A `left_join()` on `name`, two `geom_sf()` layers and one reusable `coord_sf()`. **About 15 lines** for the map, easy to reuse for any up-or-down map.
+:::
+::::
+
+::: {.insight .fragment}
+**Keep the projection in one object.** `zoom` sets the CRS and the window once, and is added again whenever a new sf layer resets it.
+:::
+
+[Interactive version: `d3/europe_population_change_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

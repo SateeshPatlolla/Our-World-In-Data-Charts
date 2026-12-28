@@ -1,0 +1,257 @@
+---
+title: "Rebuilding an Our World in Data stacked area chart with ggplot2"
+subtitle: "Births in India by mother's age, 1950–2023"
+author: Sateesh Reddy Patlolla
+date: 2026-12-27
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Births in India by mother's age"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(ggplot2)
+})
+
+ink <- "#203c34"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="44%"}
+![](../../plots/india-births-by-mothers-age_ggplot.svg){fig-alt="The finished Our World in Data style chart: a 100% stacked area of births in India by the mother's age, 1950 to 2023, with bands from under 20 at the bottom to 40 and older at the top. The under-20 band thins out, the 20–24 and 25–29 bands grow, and braces show 26% of births in the thirties and 51% in the twenties in 1950, against 25% and 70% in 2023."}
+:::
+
+::: {.column width="52%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each band is the [share of all births in India]{.mark} each year to mothers of one age group (UN World Population Prospects, 2024).
+
+::: {.fragment .card}
+[18% → 4%]{.big-number .red} of births to **teenage mothers**, 1950 to 2023.
+:::
+
+::: {.fragment .card}
+[51% → 70%]{.big-number .ink} of births to mothers **in their twenties**.
+:::
+
+[`R/Births_by_Mothers_Age.R` draws the OWID chart for any country, with hand-drawn braces. These slides build India's **from ordinary ggplot2 layers**.]{.slide-note}
+:::
+::::
+
+## Nine age columns, one row per year {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+file <- file.path("data", "projections-extreme-poverty-wb",
+                  "births-by-age-of-mother",
+                  "births-by-age-of-mother.csv")
+
+india <- read.csv(file, check.names = FALSE) |>
+  filter(Entity == "India") |>
+  select(-Entity, -Code) |>
+  pivot_longer(-Year, names_to = "age",
+               values_to = "births")
+
+india |> count(age)
+
+india |> filter(Year == 2023) |> head(3)
+```
+
+[The OWID download has **one column per 5-year age group**, 10–14 to 50–54, with births per year (UN estimates, 1950–2023). `pivot_longer()` makes one row per year and age.]{.slide-note}
+
+## Six groups, as shares of all births {#shares}
+
+```{r}
+#| label: shares
+#| echo: true
+#| output-location: column-fragment
+groups <- c("Under 20" = "#79bda3", "20–24" = "#5389c9",
+            "25–29" = "#33547c", "30–34" = "#df6372",
+            "35–39" = "#a05961", "40 and older" = "#c9a67b")
+
+shares <- india |>
+  mutate(group = case_when(
+    age %in% c("10–14 years", "15–19 years") ~ "Under 20",
+    age %in% c("40–44 years", "45–49 years",
+               "50–54 years") ~ "40 and older",
+    .default = sub(" years", "", age))) |>
+  group_by(year = Year, group) |>
+  summarise(births = sum(births), .groups = "drop_last") |>
+  mutate(share = births / sum(births),
+         group = factor(group, levels = names(groups))) |>
+  ungroup()
+
+shares |>
+  filter(year %in% c(1950, 2023)) |>
+  select(-births) |>
+  pivot_wider(names_from = year, values_from = share) |>
+  arrange(group)
+```
+
+[The **few births under 15 and over 44** join their neighbours, as in OWID's chart. `summarise()` drops the `group` grouping but keeps `year`, so `sum(births)` is each year's total. The colours are OWID's, from the R script.]{.slide-note}
+
+## Build the chart, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-3|4-5|6-9|10-12|13-14"
+ggplot(shares, aes(year, share, fill = group)) +
+  geom_area(position = position_stack(reverse = TRUE),
+            colour = "white", linewidth = 0.3) +
+  scale_fill_manual(name = NULL, values = groups,
+                    guide = guide_legend(reverse = TRUE)) +
+  scale_x_continuous(breaks = c(1950, 1975, 2000, 2023),
+                     expand = c(0, 0)) +
+  scale_y_continuous(labels = scales::label_percent(),
+                     expand = c(0, 0)) +
+  labs(title = "Births in India by mother's age",
+       subtitle = "Share of all births each year, 1950–2023",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 17) +
+  theme(panel.grid = element_blank())
+```
+
+[ggplot2 stacks the **first level on top** by default. `reverse = TRUE` puts *Under 20* at the bottom, as in OWID's chart, and the legend is reversed to match. The shares add up to 1 each year, so the stack fills the plot.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.4
+#| fig-alt: "A 100% stacked area chart of births in India by mother's age, 1950 to 2023, with bands from under 20 at the bottom (green) through 20–24, 25–29, 30–34 and 35–39 to 40 and older at the top (tan). The green under-20 band shrinks after the 1980s; the two blue bands for the twenties grow to about 70% of births. A legend of the six groups is on the right."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+births_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+
+# The middle of each band, stacked from Under 20 at the bottom.
+stacked <- shares |>
+  arrange(year, group) |>
+  group_by(year) |>
+  mutate(mid = cumsum(share) - share / 2) |>
+  ungroup()
+
+# Band labels, at the years R/Births_by_Mothers_Age.R uses for India.
+band_labels <- stacked |>
+  filter((group == "Under 20" & year == 1988) |
+         (group %in% c("20–24", "25–29", "30–34") & year == 2010) |
+         (group == "35–39" & year == 1958)) |>
+  mutate(text = if_else(group == "35–39", "35–39 years",
+                        as.character(group)))
+
+# Each decade's combined share at both ends, centred on its bands.
+decades <- stacked |>
+  filter(year %in% c(1950, 2023),
+         group %in% c("20–24", "25–29", "30–34", "35–39")) |>
+  mutate(decade = if_else(group %in% c("20–24", "25–29"),
+                          "twenties", "thirties")) |>
+  group_by(year, decade) |>
+  summarise(y = mean(mid), share = sum(share), .groups = "drop") |>
+  mutate(pct = scales::percent(share, accuracy = 1),
+         label = if_else(year == 1950, pct,
+                         paste0(pct, " in their\n", decade)))
+```
+
+## Label the bands and the change {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-5|6-10|11-14"
+births_plot +
+  geom_text(data = band_labels, aes(y = mid, label = text),
+            size = 5, fontface = "bold",
+            colour = if_else(band_labels$group == "Under 20",
+                             "grey15", "white")) +
+  geom_text(data = decades, inherit.aes = FALSE,
+            aes(year, y, label = label,
+                hjust = if_else(year == 1950, 1.15, -0.1)),
+            size = 5, lineheight = 0.9,
+            colour = "grey35") +
+  coord_cartesian(clip = "off") +
+  theme(legend.position = "none",
+        axis.text.y = element_blank(),
+        plot.margin = margin(10, 150, 10, 60))
+```
+
+[`band_labels` holds each band's middle at a year where it is thick enough for its name (the R script's choices for India). `decades` adds up the twenties and the thirties in 1950 and 2023. With the bands named, the legend and the y labels go; `clip = "off"` lets the totals sit outside the plot, in the margins.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.4
+#| fig-alt: "The same stacked area with each band named inside it (Under 20, 20–24, 25–29, 30–34, 35–39 years) and the combined shares at both ends: in 1950, 51% of births in the twenties and 26% in the thirties; in 2023, 70% in their twenties and 25% in their thirties."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Births_by_Mothers_Age.R`]{.eyebrow}
+
+`births_chart(country, ...)` draws the OWID chart for **any country** on a 616 × 612 px page: stacked ribbons with darker edges, **curly braces drawn as Bézier paths**, and `ggtext` labels. Used for the US and India.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+`case_when()` to group the ages, shares with `summarise()`, then one `geom_area()` and `geom_text()` labels. **About 15 lines** for the chart.
+:::
+::::
+
+::: {.insight .fragment}
+**Shares, not counts.** A 100% stack hides India's growing number of births, so the chart shows only *when* in life women have children.
+:::
+
+[Interactive version: `d3/births_india_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

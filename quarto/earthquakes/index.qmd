@@ -1,0 +1,220 @@
+---
+title: "Rebuilding an Our World in Data map with ggplot2 and sf"
+subtitle: "The deadliest earthquakes in human history"
+author: Sateesh Reddy Patlolla
+date: 2026-12-27
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Deadliest earthquakes"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(sf)
+  library(dplyr)
+  library(ggplot2)
+})
+sf_use_s2(FALSE)
+
+ink <- "#203c34"
+cream <- "#f8f6ef"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The map we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="58%"}
+![](../../plots/deadliest-earthquakes_r.svg){fig-alt="The finished Our World in Data style map: a grey world map with tectonic plate boundaries in pale red, the countries hit shaded pink, and eleven numbered markers with callout boxes for the deadliest earthquakes, from Shaanxi, China, in 1556 (830,000 deaths) to Tokyo in 1923."}
+:::
+
+::: {.column width="38%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+The [top 10 known earthquakes by death toll]{.mark}, 11 events with a tie for 8th, on a map of tectonic plate boundaries (NGDC/NOAA).
+
+::: {.fragment .card}
+[830,000]{.big-number .red} deaths in **Shaanxi, China, 1556**, the deadliest on record.
+:::
+
+::: {.fragment .card}
+[3 of 11]{.big-number .ink} were in **China**, all more than 1,200 km from the nearest mapped plate boundary.
+:::
+
+[`R/Earthquakes.R` draws the map on a 2324 × 1573 px canvas shared with the D3 page. These slides build it **the sf way**.]{.slide-note}
+:::
+::::
+
+## Eleven earthquakes {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+quakes <- read.csv("data/earthquakes.csv")
+
+quakes |>
+  select(rank, place, country, year, deaths, magnitude)
+
+quakes |> count(country, sort = TRUE) |> head(3)
+```
+
+[Death tolls as published on the OWID chart, with each epicentre's `lat` and `lon`. Two events tie for **8th place**, and two magnitudes are unknown. Antakya, Turkey, appears twice: in **115 and 525**. Haiti's 316,000 is disputed: as the original notes, some sources give 220,000, which would put it 7th.]{.slide-note}
+
+## Three layers of geography {#layers}
+
+```{r}
+#| label: layers
+#| echo: true
+#| output-location: column-fragment
+world <- rnaturalearth::ne_countries(scale = 110) |>
+  filter(name != "Antarctica") |>
+  mutate(hit = name %in% quakes$country)
+
+plates <- st_read("data/plate_boundaries.geojson",
+                  quiet = TRUE)
+
+epicentres <- quakes |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326)
+
+c(countries = nrow(world), boundaries = nrow(plates),
+  epicentres = nrow(epicentres))
+
+sum(world$hit)
+```
+
+[The plate boundaries are PB2002 (Bird, 2003), shared with the R script. `st_as_sf()` turns the epicentres' longitude and latitude into points. **8 countries** were hit; all the names match Natural Earth's.]{.slide-note}
+
+## Build the map, one layer at a time {#build-map}
+
+::: build
+::: build-code
+```{r}
+#| label: map-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-3|4|5-7|8-9|10|11-15"
+ggplot() +
+  geom_sf(data = world, aes(fill = hit),
+          colour = "white", linewidth = 0.1) +
+  geom_sf(data = plates, colour = "#e9b0b6", linewidth = 0.7) +
+  geom_sf(data = epicentres, aes(size = deaths),
+          shape = 21, fill = "#bf1e2e", colour = "white",
+          alpha = 0.85) +
+  scale_fill_manual(values = c(`FALSE` = "#d3d3d3",
+                               `TRUE` = "#d2a0a6"), guide = "none") +
+  coord_sf(crs = "ESRI:54030", datum = NA) +
+  scale_size_area(max_size = 15, name = "Deaths",
+                  labels = scales::label_comma()) +
+  labs(title = "The deadliest earthquakes in human history") +
+  theme_void(base_size = 17) +
+  theme(legend.position = "bottom")
+```
+
+[`scale_size_area()` makes each bubble's **area** proportional to deaths. **`coord_sf()` comes after the last `geom_sf()`**: a later sf layer would reset it.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "World map in the Robinson projection: grey countries, with the eight countries hit in pink, pale red tectonic plate boundaries, and red bubbles sized by deaths at each epicentre, from Haiti to Japan, with a size legend for deaths below the map. Most bubbles cluster along the plate boundaries from Turkey through Iran to China."
+plot_steps("map-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: map-object
+# The finished map from the slide's code, for the next slide.
+quake_map <- eval(parse(text = knitr::knit_code$get("map-code")))
+
+# Three callouts: the deadliest, the most recent and the strongest.
+callouts <- epicentres |>
+  filter(id %in% c("shaanxi", "haiti", "sumatra")) |>
+  arrange(rank) |>
+  mutate(label = paste0(rank, ". ", place, ", ", year, "\n",
+                        scales::comma(deaths), " deaths"))
+```
+
+## Call out three of them {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-7|8"
+quake_map +
+  geom_sf_label(data = callouts, aes(label = label),
+                size = 4.6, lineheight = 0.9, hjust = 0,
+                fill = cream, border.colour = NA,
+                colour = ink,
+                nudge_x = c(0.6e6, 1.2e6, -5.4e6),
+                nudge_y = c(2.4e6, -1.6e6, -2.4e6)) +
+  coord_sf(crs = "ESRI:54030", datum = NA)
+```
+
+[`callouts` holds the deadliest (Shaanxi), the most recent (Port-au-Prince, 2010) and the strongest (Sumatra, 2004, magnitude 9.1). The nudges are in the projection's metres. A new sf layer resets the coord, so `coord_sf()` comes again.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "The same map with three callouts on cream boxes: 1. Shaanxi, 1556, 830,000 deaths; 2. Port-au-Prince, 2010, 316,000 deaths; 7. Sumatra, 2004, 227,899 deaths."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same map {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/Earthquakes.R`]{.eyebrow}
+
+Fits Robinson to the original **centred on 10.28°E**, cuts every shape at the new seam, and draws on a 2324 × 1573 px canvas: numbered markers, callout boxes with leader arrows, and plate names, all from CSVs shared with D3.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+Three `geom_sf()` layers, `scale_size_area()` and `coord_sf(crs = "ESRI:54030")`. **About 15 lines**, with sf doing the projection.
+:::
+::::
+
+::: {.insight .fragment}
+**Context is a layer too.** With the plate boundaries drawn, you see which quakes struck at a plate's edge (Antakya, Tokyo) and which, like China's, struck far inside one.
+:::
+
+[Interactive version: `d3/earthquakes_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}
