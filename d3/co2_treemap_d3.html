@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who emits the most CO₂?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eee; font-family: Lato, Arial, sans-serif; }
+  .wrap { width:1200px; margin:16px auto; position:relative; }
+  #chart svg { display:block; width:100%; height:auto; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font:13px Lato, Arial, sans-serif; color:#333; opacity:0; transition:opacity .1s; min-width:230px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#888; } .tip tr.dim td.v { font-weight:400; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// Dataframe: continent, country, label (short name shown on the tile), co2_mt (2017, million tonnes), share_global_pct
+// (Global Carbon Project via Our World in Data; the 28 EU members are grouped as "EU-28", Turkey counted in Europe)
+const data = d3.csvParse(`continent,country,label,co2_mt,share_global_pct
+Africa,South Africa,South Africa,462.812,1.28
+Africa,Egypt,Egypt,237.018,0.656
+Africa,Algeria,Algeria,147.223,0.407
+Africa,Nigeria,Nigeria,122.779,0.34
+Africa,Morocco,Morocco,63.689,0.176
+Africa,Libya,Libya,52.331,0.145
+Africa,Angola,Angola,34.112,0.094
+Africa,Tunisia,Tunisia,30.484,0.084
+Africa,Sudan,Sudan,20.498,0.057
+Africa,Kenya,Kenya,18.057,0.05
+Africa,Ghana,Ghana,17.641,0.049
+Africa,Ethiopia,Ethiopia,14.621,0.04
+Africa,Tanzania,Tanzania,12.121,0.034
+Africa,Zimbabwe,Zimbabwe,12.026,0.033
+Africa,Senegal,Senegal,11.312,0.031
+Africa,Mozambique,Mozambique,8.016,0.022
+Africa,Cameroon,Cameroon,8.004,0.022
+Africa,Cote d'Ivoire,Cote d'Ivoire,7.988,0.022
+Africa,Botswana,Botswana,6.912,0.019
+Africa,Benin,Benin,6.903,0.019
+Africa,Equatorial Guinea,Eq. Guinea,5.725,0.016
+Africa,Uganda,Uganda,5.636,0.016
+Africa,Gabon,Gabon,5.313,0.015
+Africa,Zambia,Zambia,5.122,0.014
+Africa,Mauritius,Mauritius,4.741,0.013
+Africa,Namibia,Namibia,4.224,0.012
+Africa,Madagascar,Madagascar,4.177,0.012
+Africa,Burkina Faso,Burkina Faso,3.757,0.01
+Africa,Mali,Mali,3.436,0.01
+Africa,Togo,Togo,3.32,0.009
+Africa,Congo,Congo,3.181,0.009
+Africa,Guinea,Guinea,3.06,0.008
+Africa,Lesotho,Lesotho,2.785,0.008
+Africa,Mauritania,Mauritania,2.562,0.007
+Africa,Niger,Niger,2.228,0.006
+Africa,Democratic Republic of Congo,DR Congo,1.989,0.006
+Africa,South Sudan,South Sudan,1.818,0.005
+Africa,Liberia,Liberia,1.504,0.004
+Africa,Malawi,Malawi,1.348,0.004
+Africa,Swaziland,Swaziland,1.211,0.003
+Africa,Rwanda,Rwanda,1.092,0.003
+Africa,Sierra Leone,Sierra Leone,1.038,0.003
+Africa,Chad,Chad,0.991,0.003
+Africa,Eritrea,Eritrea,0.721,0.002
+Africa,Somalia,Somalia,0.679,0.002
+Africa,Seychelles,Seychelles,0.637,0.002
+Africa,Djibouti,Djibouti,0.628,0.002
+Africa,Cape Verde,Cape Verde,0.605,0.002
+Africa,Gambia,Gambia,0.588,0.002
+Africa,Burundi,Burundi,0.508,0.001
+Africa,Guinea-Bissau,Guinea-Bissau,0.327,0.001
+Africa,Central African Republic,CAR,0.296,0.001
+Africa,Comoros,Comoros,0.212,0.001
+Africa,Sao Tome and Principe,São Tomé,0.121,0.0
+Africa,Saint Helena,Saint Helena,0.011,0.0
+Asia,China,China,9838.754,27.214
+Asia,India,India,2456.954,6.796
+Asia,Japan,Japan,1188.122,3.286
+Asia,Iran,Iran,685.945,1.897
+Asia,South Korea,South Korea,640.585,1.772
+Asia,Saudi Arabia,Saudi Arabia,633.069,1.751
+Asia,Indonesia,Indonesia,584.075,1.616
+Asia,Thailand,Thailand,285.153,0.789
+Asia,Kazakhstan,Kazakhstan,283.291,0.784
+Asia,Taiwan,Taiwan,274.568,0.759
+Asia,Malaysia,Malaysia,246.311,0.681
+Asia,Pakistan,Pakistan,211.512,0.585
+Asia,United Arab Emirates,UAE,200.04,0.553
+Asia,Iraq,Iraq,187.404,0.518
+Asia,Vietnam,Vietnam,184.727,0.511
+Asia,Philippines,Philippines,131.024,0.362
+Asia,Qatar,Qatar,108.362,0.3
+Asia,Kuwait,Kuwait,97.615,0.27
+Asia,Uzbekistan,Uzbekistan,93.293,0.258
+Asia,Bangladesh,Bangladesh,78.884,0.218
+Asia,Turkmenistan,Turkmenistan,73.138,0.202
+Asia,Israel,Israel,64.689,0.179
+Asia,Oman,Oman,63.668,0.176
+Asia,Hong Kong,Hong Kong,43.183,0.119
+Asia,Singapore,Singapore,40.576,0.112
+Asia,Azerbaijan,Azerbaijan,36.652,0.101
+Asia,Bahrain,Bahrain,31.82,0.088
+Asia,North Korea,N.Korea,28.545,0.079
+Asia,Syria,Syria,28.328,0.078
+Asia,Mongolia,Mongolia,26.414,0.073
+Asia,Myanmar,Myanmar,25.407,0.07
+Asia,Sri Lanka,Sri Lanka,24.48,0.068
+Asia,Jordan,Jordan,24.175,0.067
+Asia,Lebanon,Lebanon,24.063,0.067
+Asia,Laos,Laos,18.227,0.05
+Asia,Georgia,Georgia,10.657,0.029
+Asia,Yemen,Yemen,10.107,0.028
+Asia,Cambodia,Cambodia,10.018,0.028
+Asia,Kyrgyzstan,Kyrgyzstan,9.458,0.026
+Asia,Nepal,Nepal,9.104,0.025
+Asia,Afghanistan,Afghanistan,8.971,0.025
+Asia,Brunei,Brunei,7.595,0.021
+Asia,Tajikistan,Tajikistan,5.154,0.014
+Asia,Armenia,Armenia,5.006,0.014
+Asia,Palestine,Palestine,3.185,0.009
+Asia,Maldives,Maldives,1.482,0.004
+Asia,Bhutan,Bhutan,1.178,0.003
+Asia,Timor,Timor,0.508,0.001
+Europe,EU-28,EU-28,3518.043,9.731
+Europe,Russia,Russia,1647.041,4.556
+Europe,Turkey,Turkey,425.33,1.176
+Europe,Ukraine,Ukraine,223.22,0.617
+Europe,Belarus,Belarus,62.699,0.173
+Europe,Serbia,Serbia,45.646,0.126
+Europe,Norway,Norway,43.702,0.121
+Europe,Switzerland,Switzerland,38.172,0.106
+Europe,Bosnia and Herzegovina,Bosnia,21.781,0.06
+Europe,Kosovo,Kosovo,8.929,0.025
+Europe,Macedonia,Macedonia,7.349,0.02
+Europe,Moldova,Moldova,4.804,0.013
+Europe,Albania,Albania,4.651,0.013
+Europe,Iceland,Iceland,3.614,0.01
+Europe,Montenegro,Montenegro,2.028,0.006
+Europe,Faeroe Islands,Faroe Is.,0.648,0.002
+Europe,Andorra,Andorra,0.482,0.001
+Europe,Liechtenstein,Liechtenstein,0.155,0.0
+International aviation & shipping,International aviation & shipping,International aviation|& shipping,1225.503,3.39
+North America,United States,USA,5270.749,14.579
+North America,Canada,Canada,571.139,1.58
+North America,Mexico,Mexico,492.77,1.363
+North America,Trinidad and Tobago,Trinidad,43.419,0.12
+North America,Cuba,Cuba,28.103,0.078
+North America,Dominican Republic,Dominican Rep.,24.404,0.068
+North America,Guatemala,Guatemala,16.213,0.045
+North America,Panama,Panama,10.413,0.029
+North America,Honduras,Honduras,9.584,0.027
+North America,Jamaica,Jamaica,8.174,0.023
+North America,Costa Rica,Costa Rica,7.815,0.022
+North America,El Salvador,El Salvador,7.035,0.019
+North America,Nicaragua,Nicaragua,5.496,0.015
+North America,Curacao,Curacao,5.405,0.015
+North America,Haiti,Haiti,2.978,0.008
+North America,Bahamas,Bahamas,1.8,0.005
+North America,Barbados,Barbados,1.27,0.004
+North America,Aruba,Aruba,0.891,0.002
+North America,Sint Maarten (Dutch part),Sint Maarten (Dutch part),0.769,0.002
+North America,Bermuda,Bermuda,0.617,0.002
+North America,Belize,Belize,0.566,0.002
+North America,Antigua and Barbuda,Antigua,0.562,0.002
+North America,Greenland,Greenland,0.524,0.001
+North America,Saint Lucia,St Lucia,0.418,0.001
+North America,Bonaire Sint Eustatius and Saba,Bonaire,0.333,0.001
+North America,Grenada,Grenada,0.267,0.001
+North America,Saint Kitts and Nevis,St Kitts,0.24,0.001
+North America,Saint Vincent and the Grenadines,St Vincent,0.222,0.001
+North America,Turks and Caicos Islands,Turks & Caicos,0.218,0.001
+North America,British Virgin Islands,BVI,0.214,0.001
+North America,Dominica,Dominica,0.181,0.001
+North America,Anguilla,Anguilla,0.155,0.0
+North America,Saint Pierre and Miquelon,St Pierre,0.078,0.0
+North America,Montserrat,Montserrat,0.03,0.0
+Oceania,Australia,Australia,417.041,1.154
+Oceania,New Zealand,N.Zealand,36.024,0.1
+Oceania,Papua New Guinea,PNG,7.588,0.021
+Oceania,New Caledonia,New Caledonia,5.499,0.015
+Oceania,Fiji,Fiji,2.07,0.006
+Oceania,French Polynesia,French Polynesia,0.79,0.002
+Oceania,Samoa,Samoa,0.252,0.001
+Oceania,Palau,Palau,0.229,0.001
+Oceania,Solomon Islands,Solomon Is.,0.173,0.0
+Oceania,Vanuatu,Vanuatu,0.15,0.0
+Oceania,Marshall Islands,Marshall Is.,0.147,0.0
+Oceania,Tonga,Tonga,0.132,0.0
+Oceania,Kiribati,Kiribati,0.068,0.0
+Oceania,Cook Islands,Cook Is.,0.064,0.0
+Oceania,Nauru,Nauru,0.049,0.0
+Oceania,Wallis and Futuna Islands,Wallis & Futuna,0.026,0.0
+Oceania,Tuvalu,Tuvalu,0.011,0.0
+Oceania,Niue,Niue,0.008,0.0
+South America,Brazil,Brazil,463.84,1.283
+South America,Argentina,Argentina,199.552,0.552
+South America,Venezuela,Venezuela,153.653,0.425
+South America,Colombia,Colombia,93.146,0.258
+South America,Chile,Chile,83.442,0.231
+South America,Peru,Peru,52.673,0.146
+South America,Ecuador,Ecuador,39.559,0.109
+South America,Bolivia,Bolivia,21.712,0.06
+South America,Paraguay,Paraguay,7.171,0.02
+South America,Uruguay,Uruguay,6.702,0.019
+South America,Guyana,Guyana,2.347,0.006
+South America,Suriname,Suriname,1.723,0.005`, d3.autoType);
+const WORLD = 36153.262;   // world total, million tonnes (shares are of this)
+
+const W = 2000, H = 1826, LIGHT = "'Lato Light', Lato, Arial, sans-serif", SERIF = "'Playfair Display', Georgia, serif";
+const BLOCKS = [   // continent, tile colour, heading colour
+  ["Asia", "#ec3324", "#bf1e2e"], ["North America", "#079353", "#079353"], ["Europe", "#fdb414", "#fdb813"],
+  ["Africa", "#005a9f", "#275cab"], ["South America", "#95cc6e", "#72b24c"], ["Oceania", "#7c51a1", "#6c4099"],
+  ["International aviation & shipping", "#989897", null]].map(([name, fill, ink]) => ({ name, fill, ink }));
+const byCont = d3.group(data, d => d.continent);
+BLOCKS.forEach(b => b.value = d3.sum(byCont.get(b.name), d => d.co2_mt));
+const B = Object.fromEntries(BLOCKS.map(b => [b.name, b]));
+
+// ---- continent blocks: Asia on the left; the rest split into a top band (N. America, Europe) and a bottom band ----
+const X0 = 62, X1 = 1940, Y0 = 308, Y1 = 1459, G1 = 6, G2 = 9, G3 = 8;
+const total = d3.sum(BLOCKS, b => b.value), rest = total - B.Asia.value;
+const aw = (X1 - X0 - G1) * B.Asia.value / total, rx0 = X0 + aw + G1, rw = X1 - rx0;
+Object.assign(B.Asia, { x0: X0, y0: Y0, x1: X0 + aw, y1: Y1 });
+const topRow = ["North America", "Europe"], bottom = ["Africa", "South America", "Oceania", "International aviation & shipping"];
+const topV = d3.sum(topRow, k => B[k].value), th = (Y1 - Y0 - G2) * topV / rest;
+let cx = rx0; topRow.forEach(k => { const w = (rw - G2) * B[k].value / topV; Object.assign(B[k], { x0: cx, y0: Y0, x1: cx + w, y1: Y0 + th }); cx += w + G2; });
+const botV = d3.sum(bottom, k => B[k].value); cx = rx0;
+bottom.forEach(k => { const w = (rw - 3 * G3) * B[k].value / botV; Object.assign(B[k], { x0: cx, y0: Y0 + th + G2, x1: cx + w, y1: Y1 }); cx += w + G3; });
+
+// ---- countries: squarified inside each block, largest first ----
+const tiles = [];
+BLOCKS.forEach(b => {
+  const root = d3.hierarchy({ children: byCont.get(b.name) }).sum(d => d.co2_mt || 0).sort((p, q) => q.value - p.value);
+  d3.treemap().tile(d3.treemapSquarify).size([b.x1 - b.x0, b.y1 - b.y0])(root);
+  root.leaves().forEach(l => tiles.push({ ...l.data, block: b, x0: b.x0 + l.x0, y0: b.y0 + l.y0, x1: b.x0 + l.x1, y1: b.y0 + l.y1 }));
+});
+
+// ---- text helpers ----
+const ctx = document.createElement("canvas").getContext("2d");
+const tw = (s, size, family = LIGHT) => { ctx.font = `300 ${size}px ${family}`; return ctx.measureText(s.replace("\u2082", "")).width + (s.includes("\u2082") ? ctx.measureText("2").width * 0.6 : 0); };
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg").attr("viewBox", [0, 0, W, H])
+  .attr("font-family", LIGHT).attr("font-weight", 300).attr("role", "img")
+  .attr("aria-label", "Treemap of 2017 CO2 emissions by country, grouped by continent. Asia emits 53% of the global total, led by China at 27%.");
+svg.append("defs").append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:wght@400&display=swap);");
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+// text with a subscript ₂ (drawn as a small, lowered "2", like the original)
+const text = (g, x, y, s, size, fill, o = {}) => {
+  const t = g.append("text").attr("x", x).attr("y", y).attr("font-size", size).attr("fill", fill).attr("text-anchor", o.anchor || "start");
+  if (o.family) t.attr("font-family", o.family).attr("font-weight", 400);
+  String(s).split("\u2082").forEach((p, i) => {
+    const [k, dy] = o.sub || [0.6, 0.22];
+    if (i) t.append("tspan").attr("font-size", size * k).attr("dy", size * dy).text("2");
+    if (p) t.append("tspan").attr("dy", i ? -size * dy : null).text(p);
+  });
+  return t;
+};
+
+// ---- header ----
+text(svg, 17, 81.5, "Who emits the most CO\u2082?", 79.6, "#2d2e2d", { family: SERIF, sub: [0.4, 0.05] });
+text(svg, 17, 118.5, `Global carbon dioxide (CO\u2082) emissions were ${(WORLD / 1000).toFixed(1)} billion tonnes in 2017.`, 34, "#6d6d6d", { family: SERIF, sub: [0.6, 0.12] });
+
+// ---- tiles ----
+const fmtPct = p => p >= 10 ? `${Math.round(p)}%` : p >= 1 ? `${p.toFixed(1)}%` : `${+p.toPrecision(2)}%`;
+const fmtVal = v => v >= 1000 ? `${(v / 1000).toFixed(1)} billion tonnes` : `${Math.round(v)}M tonnes`;
+const tileG = svg.append("g").selectAll("g").data(tiles).join("g");
+tileG.append("rect").attr("x", d => d.x0).attr("y", d => d.y0).attr("width", d => d.x1 - d.x0).attr("height", d => d.y1 - d.y0)
+  .attr("fill", d => d.block.fill).attr("stroke", "#fff").attr("stroke-width", 1.5);
+// label rules (same in the R version): biggest name size that fits with its two value lines; else the name alone; else nothing
+const labelOf = d => {
+  const w = d.x1 - d.x0, h = d.y1 - d.y0, big = d.share_global_pct >= 9;
+  const N = String(d.label).split("|"), nw = s => d3.max(N, n => tw(n, s)), nh = s => (N.length - 1) * 1.0 * s;
+  const L = [d.label, big ? `${fmtVal(d.co2_mt)} CO\u2082` : fmtVal(d.co2_mt), big ? `${fmtPct(d.share_global_pct)} global emissions` : fmtPct(d.share_global_pct)];
+  const ratio = big ? 0.55 : 0.68, cap = big ? 66 : 40;
+  for (let s = cap; s >= 9; s -= 0.5) {
+    const pad = Math.max(2, 0.12 * s), sl = s * ratio;
+    if (nw(s) <= w - 2 * pad && Math.max(tw(L[1], sl), tw(L[2], sl)) <= w - 2 * pad && pad + 0.78 * s + nh(s) + 2 * 1.05 * sl + 0.3 * sl <= h) return { N, L, s, sl, pad };
+  }
+  for (let s = Math.min(cap, 24); s >= 6; s -= 0.5) { const pad = Math.max(1.5, 0.12 * s); if (nw(s) <= w - 2 * pad && pad + 0.95 * s + nh(s) <= h) return { N, L: [L[0]], s, pad }; }
+  return null;
+};
+tileG.each(function (d) {
+  const lab = labelOf(d); if (!lab) return;
+  const g = d3.select(this), y0 = d.y0 + lab.pad + 0.78 * lab.s;
+  lab.N.forEach((n, i) => text(g, d.x0 + lab.pad, y0 + i * lab.s, n, lab.s, "#fff"));
+  const y = y0 + (lab.N.length - 1) * lab.s;
+  if (lab.L.length > 1) { text(g, d.x0 + lab.pad, y + 1.05 * lab.sl, lab.L[1], lab.sl, "#fff"); text(g, d.x0 + lab.pad, y + 2.1 * lab.sl, lab.L[2], lab.sl, "#fff"); }
+});
+
+// ---- continent headings ----
+const cFmt = v => v >= 10000 ? `${Math.round(v / 1000)}` : (v / 1000).toFixed(1), heading = b => [b.name, `${cFmt(b.value)} billion tonnes CO\u2082`, `${fmtPct(b.value / WORLD * 100)} global emissions`];
+[["Asia", 4], ["North America", 0], ["Europe", 4]].forEach(([k, dx]) => { const L = heading(B[k]);
+  text(svg, B[k].x0 + dx, 205.5, L[0], 66.8, B[k].ink); text(svg, B[k].x0 + dx + 4, 251, L[1], 46.3, B[k].ink); text(svg, B[k].x0 + dx + 2, 297, L[2], 46.3, B[k].ink); });
+[["Africa", 1229, "end"], ["South America", B["South America"].x1, "end"], ["Oceania", B.Oceania.x0 + 14, "start"]].forEach(([k, x, a]) => { const L = heading(B[k]);
+  text(svg, x, 1500, L[0], 45.9, B[k].ink, { anchor: a }); text(svg, x, 1534, L[1], 35, B[k].ink, { anchor: a }); text(svg, x, 1569, L[2], 35, B[k].ink, { anchor: a }); });
+
+// ---- footer ----
+text(svg, 19.5, 1640, "Shown are national production-based emissions in 2017. Production-based emissions measure CO\u2082 produced domestically from fossil fuel combustion and cement,", 25.8, "#6d6e71");
+text(svg, 19.5, 1667, "and do not adjust for emissions embedded in trade (i.e. consumption-based).", 25.8, "#6d6e71");
+text(svg, 20.5, 1720, "Figures for the 28 countries in the European Union have been grouped as the \u2018EU-28\u2019 since international targets and negotiations are typically set as a collaborative target", 25.8, "#6d6e71");
+text(svg, 20.5, 1747, "between EU countries. Values may not sum to 100% due to rounding.", 25.8, "#6d6e71");
+text(svg, 14.5, 1784.5, "Data source: Global Carbon Project (GCP).", 26.2, "#87888b");
+const t1 = text(svg, 11, 1813.5, "This is a visualization from ", 26.2, "#87888b"); t1.append("tspan").attr("fill", "#4b53a4").text("OurWorldinData.org");
+t1.append("tspan").text(", where you find data and research on how the world is changing.");
+const t2 = text(svg, 1986, 1813.5, "Licensed under ", 26.2, "#88898c", { anchor: "end" }); t2.append("tspan").attr("fill", "#4c55a5").text("CC-BY");
+t2.append("tspan").text(" by the author Hannah Ritchie.");
+
+// ---- interaction (not exported): hover a tile ----
+const tip = d3.select("#tip"), fmt = d3.format(",.0f");
+tileG.style("cursor", "pointer")
+  .on("mousemove", (ev, d) => {
+    tileG.attr("opacity", o => o === d ? 1 : o.block === d.block ? 0.6 : 0.35);
+    tip.html(`<h4>${d.country}<small>${d.continent === d.country ? "" : d.continent}</small></h4><table>
+      <tr><td><span class="sw" style="background:${d.block.fill}"></span>CO\u2082 emissions, 2017</td><td class="v">${fmt(d.co2_mt)}M t</td></tr>
+      <tr><td style="padding-left:16px">Share of global emissions</td><td class="v">${fmtPct(d.share_global_pct)}</td></tr>
+      ${d.continent !== d.country ? `<tr class="dim"><td style="padding-left:16px">Share of ${d.continent}</td><td class="v">${fmtPct(d.co2_mt / d.block.value * 100)}</td></tr>` : ""}</table>`);
+    const [px, py] = d3.pointer(ev, document.querySelector(".wrap")), w = tip.node().offsetWidth;
+    tip.style("opacity", 1).style("left", (px + 16 + w > 1200 ? px - w - 16 : px + 16) + "px").style("top", (py + 14) + "px");
+  })
+  .on("mouseleave", () => { tileG.attr("opacity", 1); tip.style("opacity", 0); });
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll(".ui").forEach(e => e.remove());
+  n.querySelectorAll("[opacity]").forEach(e => e.removeAttribute("opacity")); n.querySelectorAll("[style]").forEach(e => e.removeAttribute("style"));
+  n.setAttribute("width", W); n.setAttribute("height", H);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "who-emits-the-most-co2.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

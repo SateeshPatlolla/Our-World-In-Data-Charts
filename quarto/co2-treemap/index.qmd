@@ -1,0 +1,217 @@
+---
+title: "Rebuilding an Our World in Data treemap with ggplot2"
+subtitle: "Who emits the most CO₂? Emissions by country in 2017"
+author: Sateesh Reddy Patlolla
+date: 2026-12-29
+date-format: "D MMMM YYYY"
+format:
+  revealjs:
+    width: 1920
+    height: 1080
+    margin: 0.04
+    slide-number: true
+    fragment-in-url: true
+    transition: none
+    code-line-numbers: false
+    code-copy: false
+    footer: "Our World in Data charts · Who emits the most CO₂?"
+    css: ../shared/styles.css
+    include-after-body: ../shared/after-body.html
+title-slide-attributes:
+  data-background-color: "#f8f6ef"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+  library(treemapify)
+})
+
+ink <- "#203c34"
+
+# Plots before the theme step use ggplot2's default theme, at slide size.
+theme_set(theme_grey(base_size = 17))
+# Added to every plot, off screen: let the slide's cream show through.
+no_bg <- theme(plot.background = element_rect(fill = NA, colour = NA))
+
+# Plots inlined as SVG, and plots that build with the highlighted code.
+source("../shared/slide-helpers.R")
+
+# The chunks below run from the project root, like the scripts in R/.
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+## The chart we're rebuilding {#target}
+
+:::: columns
+::: {.column .target width="48%"}
+![](../../plots/who-emits-the-most-co2_r.svg){fig-alt="The finished Our World in Data style treemap of 2017 CO2 emissions: one rectangle per country, sized by emissions and coloured by continent. Asia fills the left half, led by China; North America and Europe sit top right, with Africa, South America, Oceania and aviation and shipping along the bottom."}
+:::
+
+::: {.column width="48%"}
+[Our World in Data, rebuilt in R]{.eyebrow}
+
+Each rectangle's [area is one country's CO₂ emissions]{.mark} in 2017, grouped by continent. The world emitted 36.2 billion tonnes.
+
+::: {.fragment .card}
+[27%]{.big-number .red} of the world's CO₂ came from **China** alone.
+:::
+
+::: {.fragment .card}
+[3 emitters]{.big-number .ink} (China, the USA and the EU-28) produced **just over half**.
+:::
+
+[`R/co2_treemap.R` copies the OWID chart on a pixel canvas with a hand-ported squarify layout. These slides build the same treemap **with treemapify's ggplot2 layers**.]{.slide-note}
+:::
+::::
+
+## One row per country {#data}
+
+```{r}
+#| label: data
+#| echo: true
+#| output-location: column-fragment
+co2 <- read.csv("data/co2_2017.csv")
+
+co2 |>
+  slice_max(co2_mt, n = 5) |>
+  select(label, co2_mt, share_global_pct)
+
+co2 |>
+  group_by(continent) |>
+  summarise(countries = n(),
+            mt = round(sum(co2_mt))) |>
+  arrange(-mt)
+```
+
+[186 rows, with the EU's 28 members as one **EU-28** row and international aviation & shipping as its own "continent". `co2_mt` is million tonnes; `share_global_pct` is the share of the 36,153 Mt world total.]{.slide-note}
+
+## Colours and labels {#prep}
+
+```{r}
+#| label: prep
+#| echo: true
+#| output-location: column-fragment
+continent_fills <- c(
+  "Asia" = "#ec3324", "North America" = "#079353",
+  "Europe" = "#fdb414", "Africa" = "#005a9f",
+  "South America" = "#95cc6e", "Oceania" = "#7c51a1",
+  "International aviation & shipping" = "#989897")
+
+co2 <- co2 |>
+  mutate(
+    continent = factor(continent,
+                       levels = names(continent_fills)),
+    name = gsub("|", "\n", label, fixed = TRUE),
+    pct = ifelse(share_global_pct >= 1.5,
+                 sprintf("%.1f%%", share_global_pct), ""))
+
+co2 |> filter(grepl("\n", name)) |> pull(name)
+```
+
+[The fills are OWID's, from `R/co2_treemap.R`. In the CSV a `|` marks where a long label breaks, so it becomes a newline. `pct` is left blank below 1.5%, where a share would crowd the name. The factor levels give the legend the chart's continent order.]{.slide-note}
+
+## Build the treemap, one layer at a time {#build-chart}
+
+::: build
+::: build-code
+```{r}
+#| label: chart-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1-2|3|4-5|6|7-9|10-14"
+ggplot(co2, aes(area = co2_mt, fill = continent,
+                subgroup = continent)) +
+  geom_treemap(colour = "white", size = 0.6) +
+  geom_treemap_subgroup_border(colour = "white",
+                               size = 4) +
+  scale_fill_manual(values = continent_fills) +
+  geom_treemap_text(aes(label = name),
+                    colour = "white", place = "topleft",
+                    padding.x = grid::unit(1.5, "mm")) +
+  labs(title = "Who emits the most CO₂?",
+       subtitle = "CO₂ emissions in 2017, by country",
+       fill = NULL) +
+  theme(legend.position = "bottom",
+        plot.title = element_text(face = "bold"))
+```
+
+[`area` is the only aesthetic a treemap needs. `subgroup = continent` keeps each continent's countries together; without it treemapify would lay out all 186 tiles in one squarified block. `geom_treemap_text()` **shrinks or drops labels** that don't fit their tile.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.6
+#| fig-alt: "Treemap of 2017 CO2 emissions with one tile per country, coloured by continent and separated by thick white continent borders. Asia's red block is the largest, with China's tile over half of it; North America's green block is led by the USA and Europe's yellow block by the EU-28. Small countries' tiles are too small to label."
+plot_steps("chart-code", add = no_bg)
+```
+:::
+:::
+
+```{r}
+#| label: chart-object
+# The finished chart from the slide's code, for the next slide.
+treemap_plot <- eval(parse(text = knitr::knit_code$get("chart-code")))
+```
+
+## Add shares and continent names {#story}
+
+::: build
+::: build-code
+```{r}
+#| label: story-code
+#| echo: true
+#| eval: false
+#| code-line-numbers: "1|2-6|7-9"
+treemap_plot +
+  geom_treemap_text(aes(label = pct),
+                    colour = "white", place = "bottomleft",
+                    size = 13,
+                    padding.x = grid::unit(1.5, "mm"),
+                    padding.y = grid::unit(1.5, "mm")) +
+  geom_treemap_subgroup_text(place = "centre", grow = TRUE,
+                             colour = "black", alpha = 0.25,
+                             fontface = "bold", min.size = 0)
+```
+
+[A second `geom_treemap_text()` puts each tile's share in its bottom-left corner (blank `pct` for the small ones). Filtering the layer's data instead would **change the layout**, as each layer squarifies its own rows. `geom_treemap_subgroup_text()` writes each continent's name once; `grow = TRUE` fills the block, and a faint dark `alpha` keeps it behind the white labels.]{.slide-note}
+:::
+::: build-plot
+```{r}
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7.6
+#| fig-alt: "The same treemap with each large tile's share of global emissions in its bottom-left corner (China 27.2%, USA 14.6%, EU-28 9.7%, India 6.8%) and each continent's name written large in translucent black across the centre of its block."
+plot_steps("story-code", add = no_bg)
+```
+:::
+:::
+
+## Two ways to the same chart {#compare}
+
+:::: columns
+::: {.column .card width="48%"}
+[`R/co2_treemap.R`]{.eyebrow}
+
+Draws on a **2000 × 1826 px canvas** shared with the D3 page: continent blocks placed by hand (Asia left, two bands on the right), a port of `d3.treemapSquarify` inside each, and labels sized to fit with measured text widths. Best for an exact copy.
+:::
+
+::: {.column .card width="48%"}
+[These slides]{.eyebrow}
+
+`geom_treemap()` with `subgroup = continent`, plus treemapify's text layers. **About 25 lines**; the package places the continents and fits the labels, so the layout differs from OWID's.
+:::
+::::
+
+::: {.insight .fragment}
+**Half of the world's CO₂ came from three emitters.** 14 of 186 account for 80%, while 105 emit under 10 million tonnes each.
+:::
+
+[Interactive version: `d3/co2_treemap_d3.html`. Slide techniques (code-step plots, design) from [Geo-Spatial-Analytics-Quarto](https://github.com/SateeshPatlolla/Geo-Spatial-Analytics-Quarto).]{.slide-note}

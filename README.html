@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -61,6 +96,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>R / ggplot2</strong>: a static SVG, written to <a href="plots"><code>plots/</code></a></li>
 <li><strong>D3</strong>: an interactive HTML page with hover tooltips and an SVG download, in <a href="d3"><code>d3/</code></a></li>
 </ul>
+<p>Some charts also have a <strong>Quarto slide deck</strong> that rebuilds them step by step in ggplot2 (see <a href="#quarto-slide-decks">Quarto slide decks</a>).</p>
 <p>A few charts from other sources are included as extra practice (see <a href="#beyond-our-world-in-data">Beyond Our World in Data</a>).</p>
 <section id="charts" class="level2">
 <h2 class="anchored" data-anchor-id="charts">Charts</h2>
@@ -80,7 +116,7 @@ ul.task-list li input[type="checkbox"] {
 <a href="plots/influenza-pandemics-death-toll_ggplot.svg"><img src="plots/influenza-pandemics-death-toll_ggplot.svg" alt="Influenza pandemics death toll" width="100%"></a> <br><b>Influenza pandemics death toll</b><br><a href="R/Flu_Pandemics.R">R script</a>
 </td>
 <td width="50%" valign="top">
-<a href="plots/smallpox-elimination-by-country_ggplot.svg"><img src="plots/smallpox-elimination-by-country_ggplot.svg" alt="Smallpox elimination by country" width="100%"></a> <br><b>Smallpox elimination by country</b><br><a href="R/SmallPox.R">R script</a> · <a href="d3/smallpox_d3.html">D3 page</a>
+<a href="plots/smallpox-elimination-by-country_ggplot.svg"><img src="plots/smallpox-elimination-by-country_ggplot.svg" alt="Smallpox elimination by country" width="100%"></a> <br><b>Smallpox elimination by country</b><br><a href="R/SmallPox.R">R script</a> · <a href="d3/smallpox_d3.html">D3 page</a> · <a href="quarto/smallpox/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
@@ -88,12 +124,12 @@ ul.task-list li input[type="checkbox"] {
 <a href="plots/death-rate-from-road-injuries_ggplot.svg"><img src="plots/death-rate-from-road-injuries_ggplot.svg" alt="Death rate from road injuries" width="100%"></a> <br><b>Death rate from road injuries</b><br><a href="R/Deaths_by_Road.R">R script</a> · <a href="d3/road_d3.html">D3 page</a>
 </td>
 <td width="50%" valign="top">
-<a href="plots/suicide-rates-men-vs-women_ggplot.svg"><img src="plots/suicide-rates-men-vs-women_ggplot.svg" alt="Suicide rates, men vs women" width="100%"></a> <br><b>Suicide rates, men vs women</b><br><a href="R/Suicide.R">R script</a> · <a href="d3/suicide_d3.html">D3 page</a>
+<a href="plots/suicide-rates-men-vs-women_ggplot.svg"><img src="plots/suicide-rates-men-vs-women_ggplot.svg" alt="Suicide rates, men vs women" width="100%"></a> <br><b>Suicide rates, men vs women</b><br><a href="R/Suicide.R">R script</a> · <a href="d3/suicide_d3.html">D3 page</a> · <a href="quarto/suicide-rates/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="plots/highest-female-life-expectancy_ggplot.svg"><img src="plots/highest-female-life-expectancy_ggplot.svg" alt="Highest female life expectancy" width="100%"></a> <br><b>Highest female life expectancy</b><br><a href="R/female_life_expectancy.R">R script</a> · <a href="d3/lifeexp_d3.html">D3 page</a>
+<a href="plots/highest-female-life-expectancy_ggplot.svg"><img src="plots/highest-female-life-expectancy_ggplot.svg" alt="Highest female life expectancy" width="100%"></a> <br><b>Highest female life expectancy</b><br><a href="R/female_life_expectancy.R">R script</a> · <a href="d3/lifeexp_d3.html">D3 page</a> · <a href="quarto/female-life-expectancy/index.qmd">Quarto deck</a>
 </td>
 <td width="50%">
 </td>
@@ -113,20 +149,35 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="plots/india-births-by-mothers-age_ggplot.svg"><img src="plots/india-births-by-mothers-age_ggplot.svg" alt="Births by mother's age: India" width="100%"></a> <br><b>Births by mother’s age: India</b><br><a href="R/Births_by_Mothers_Age.R">R script</a> · <a href="d3/births_india_d3.html">D3 page</a>
+<a href="plots/india-births-by-mothers-age_ggplot.svg"><img src="plots/india-births-by-mothers-age_ggplot.svg" alt="Births by mother's age: India" width="100%"></a> <br><b>Births by mother’s age: India</b><br><a href="R/Births_by_Mothers_Age.R">R script</a> · <a href="d3/births_india_d3.html">D3 page</a> · <a href="quarto/india-births/index.qmd">Quarto deck</a>
 </td>
 <td width="50%" valign="top">
-<a href="plots/europe_population_change_r.png"><img src="plots/europe_population_change_r.png" alt="Population change in Europe, 2022–2023" width="100%"></a> <br><b>Population change in Europe, 2022–2023</b><br><a href="R/Population_change_Europe.R">R script</a> · <a href="d3/europe_population_change_d3.html">D3 page</a>
+<a href="plots/europe_population_change_r.png"><img src="plots/europe_population_change_r.png" alt="Population change in Europe, 2022–2023" width="100%"></a> <br><b>Population change in Europe, 2022–2023</b><br><a href="R/Population_change_Europe.R">R script</a> · <a href="d3/europe_population_change_d3.html">D3 page</a> · <a href="quarto/europe-population-change/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="plots/who-americans-spend-time-with_ggplot.svg"><img src="plots/who-americans-spend-time-with_ggplot.svg" alt="Who Americans spend time with" width="100%"></a> <br><b>Who Americans spend time with</b><br><a href="R/Who_American_Spend_Time_With.R">R script</a> · <a href="d3/Who_Americans_Spend_Time_With_d3.html">D3 page</a>
+<a href="plots/who-americans-spend-time-with_ggplot.svg"><img src="plots/who-americans-spend-time-with_ggplot.svg" alt="Who Americans spend time with" width="100%"></a> <br><b>Who Americans spend time with</b><br><a href="R/Who_American_Spend_Time_With.R">R script</a> · <a href="d3/Who_Americans_Spend_Time_With_d3.html">D3 page</a> · <a href="quarto/time-with/index.qmd">Quarto deck</a>
 </td>
-<td width="50%">
+<td width="50%" valign="top">
+<a href="plots/us-births-ranked-area_ggplot.svg"><img src="plots/us-births-ranked-area_ggplot.svg" alt="Births by mother's age: US, ranked" width="100%"></a> <br><b>Births by mother’s age: US, ranked</b><br><sub>Same data, drawn in the style of the household types chart</sub><br><a href="R/US_Births_Ranked_Area.R">R script</a> · <a href="quarto/us-births-ranked/index.qmd">Quarto deck</a>
 </td>
 </tr>
 </tbody></table>
+</section>
+<section id="population-pyramids" class="level3">
+<h3 class="anchored" data-anchor-id="population-pyramids">Population pyramids</h3>
+<table>
+<tbody><tr>
+<td width="50%" valign="top">
+<a href="plots/world-population-pyramid-1950-2100_ggplot.svg"><img src="plots/world-population-pyramid-1950-2100_ggplot.svg" alt="The demography of the world, 1950–2100" width="100%"></a> <br><b>The demography of the world, 1950–2100</b><br><a href="R/World_Population_Pyramid.R">R script</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/europe-population-pyramid-1950-2100_ggplot.svg"><img src="plots/europe-population-pyramid-1950-2100_ggplot.svg" alt="The demography of Europe, 1950–2100" width="100%"></a> <br><b>The demography of Europe, 1950–2100</b><br><sub>Same design for Europe; semi-transparent fills because Europe’s pyramids cross</sub><br><a href="R/Europe_Population_Pyramid.R">R script</a> · <a href="R/Europe_Population_data.R">data script</a>
+</td>
+</tr>
+</tbody></table>
+<p>The same chart for the five most populous European countries: <a href="plots/russia-population-pyramid-1950-2100_ggplot.svg">Russia</a> · <a href="plots/germany-population-pyramid-1950-2100_ggplot.svg">Germany</a> · <a href="plots/united-kingdom-population-pyramid-1950-2100_ggplot.svg">United Kingdom</a> · <a href="plots/france-population-pyramid-1950-2100_ggplot.svg">France</a> · <a href="plots/italy-population-pyramid-1950-2100_ggplot.svg">Italy</a></p>
 </section>
 <section id="poverty-income-and-wellbeing" class="level3">
 <h3 class="anchored" data-anchor-id="poverty-income-and-wellbeing">Poverty, income and wellbeing</h3>
@@ -145,6 +196,13 @@ ul.task-list li input[type="checkbox"] {
 </td>
 <td width="50%" valign="top">
 <a href="plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg"><img src="plots/dissatisfaction-vs-gdp-per-capita_ggplot.svg" alt="Dissatisfaction with standard of living vs GDP per capita" width="100%"></a> <br><b>Dissatisfaction with standard of living vs GDP per capita</b><br><a href="R/Dissatifaction_gdp.R">R script</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/life-satisfaction-germany_r.svg"><img src="plots/life-satisfaction-germany_r.svg" alt="Life satisfaction in Germany, by state" width="100%"></a> <br><b>Life satisfaction in Germany</b><br><sub>Average by state, 2012–2016</sub><br><a href="R/Germany_Life_Satisfaction.R">R script</a> · <a href="d3/germany_life_satisfaction_d3.html">D3 page</a>
+</td>
+<td width="50%">
 </td>
 </tr>
 </tbody></table>
@@ -172,6 +230,22 @@ ul.task-list li input[type="checkbox"] {
 <td width="50%" valign="top">
 <a href="plots/organic-vs-conventional-impacts_ggplot.svg"><img src="plots/organic-vs-conventional-impacts_ggplot.svg" alt="Environmental impacts: organic vs conventional" width="100%"></a> <br><b>Environmental impacts: organic vs conventional</b><br><a href="R/Organic.R">R script</a>
 </td>
+<td width="50%" valign="top">
+<a href="plots/carbon-footprint-protein-foods_r.svg"><img src="plots/carbon-footprint-protein-foods_r.svg" alt="Carbon footprint of protein-rich foods" width="100%"></a> <br><b>Carbon footprint of protein-rich foods</b><br><a href="R/Protien_Footprint.R">R script</a> · <a href="d3/protein_footprint_d3.html">D3 page</a> · <a href="quarto/protein-footprint/index.qmd">Quarto deck</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/climate-change-crop-yields_ggplot.svg"><img src="plots/climate-change-crop-yields_ggplot.svg" alt="How climate change could affect global crop yields" width="100%"></a> <br><b>How climate change could affect global crop yields</b><br><a href="R/Crop_Yields.R">R script</a> · <a href="d3/crop_yields_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/global-land-use-for-food_r.svg"><img src="plots/global-land-use-for-food_r.svg" alt="Global land use for food production" width="100%"></a> <br><b>Global land use for food production</b><br><a href="R/Land_use.R">R script</a> · <a href="d3/land_use_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/water-availability-crop-yields_r.svg"><img src="plots/water-availability-crop-yields_r.svg" alt="The impact of water availability on crop yields" width="100%"></a> <br><b>The impact of water availability on crop yields</b><br><a href="R/Water_Yield.R">R script</a> · <a href="d3/water_yield_d3.html">D3 page</a>
+</td>
 <td width="50%">
 </td>
 </tr>
@@ -182,7 +256,23 @@ ul.task-list li input[type="checkbox"] {
 <table>
 <tbody><tr>
 <td width="50%" valign="top">
-<a href="plots/antarctic-ozone-hole-area_ggplot.svg"><img src="plots/antarctic-ozone-hole-area_ggplot.svg" alt="Antarctic ozone hole area" width="100%"></a> <br><b>Antarctic ozone hole area</b><br><a href="R/Ozone.R">R script</a> · <a href="d3/ozone_d3.html">D3 page</a>
+<a href="plots/antarctic-ozone-hole-area_ggplot.svg"><img src="plots/antarctic-ozone-hole-area_ggplot.svg" alt="Antarctic ozone hole area" width="100%"></a> <br><b>Antarctic ozone hole area</b><br><a href="R/Ozone.R">R script</a> · <a href="d3/ozone_d3.html">D3 page</a> · <a href="quarto/ozone/index.qmd">Quarto deck</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/fossil-fuel-subsidies-2022_ggplot.svg"><img src="plots/fossil-fuel-subsidies-2022_ggplot.svg" alt="Fossil fuel subsidies, 2022: where the IMF's $7 trillion comes from" width="100%"></a> <br><b>Fossil fuel subsidies, 2022</b><br><sub>Where the IMF’s $7 trillion figure comes from</sub><br><a href="R/Fossil_Fuel_Subsidies.R">R script</a> · <a href="d3/fossil_fuel_subsidies_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/global-deaths-from-disasters_r.svg"><img src="plots/global-deaths-from-disasters_r.svg" alt="Global deaths from disasters, 1900–2020" width="100%"></a> <br><b>Global deaths from disasters, 1900–2020</b><br><a href="R/Disaster_Deaths.R">R script</a> · <a href="d3/disaster_deaths_d3.html">D3 page</a> · <a href="quarto/disaster-deaths/index.qmd">Quarto deck</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/who-emits-the-most-co2_r.svg"><img src="plots/who-emits-the-most-co2_r.svg" alt="Who emits the most CO₂? Emissions by country in 2017" width="100%"></a> <br><b>Who emits the most CO₂?</b><br><sub>Emissions by country in 2017, grouped by continent</sub><br><a href="R/co2_treemap.R">R script</a> · <a href="d3/co2_treemap_d3.html">D3 page</a> · <a href="quarto/co2-treemap/index.qmd">Quarto deck</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/deadliest-earthquakes_r.svg"><img src="plots/deadliest-earthquakes_r.svg" alt="The deadliest earthquakes in human history" width="100%"></a> <br><b>The deadliest earthquakes in human history</b><br><a href="R/Earthquakes.R">R script</a> · <a href="d3/earthquakes_d3.html">D3 page</a> · <a href="quarto/earthquakes/index.qmd">Quarto deck</a>
 </td>
 <td width="50%">
 </td>
@@ -213,15 +303,85 @@ ul.task-list li input[type="checkbox"] {
 <td width="50%" valign="top">
 <a href="plots/negotiated-charges-by-hospital_ggplot.svg"><img src="plots/negotiated-charges-by-hospital_ggplot.svg" alt="Negotiated charges by hospital" width="100%"></a> <br><b>Negotiated charges by hospital</b><br><sub>Styled like Our World in Data</sub><br><a href="R/Negotiated_Charges.R">R script</a>
 </td>
-<td width="50%">
+<td width="50%" valign="top">
+<a href="plots/negotiated-charges-ranked_ggplot.svg"><img src="plots/negotiated-charges-ranked_ggplot.svg" alt="Negotiated charges by hospital, ranked by median" width="100%"></a> <br><b>Negotiated charges, ranked by median</b><br><sub>Horizontal version with the distribution of all rates on top, built by a reusable function</sub><br><a href="R/Negotiated_Charges_chart.R">R script</a>
 </td>
 </tr>
 </tbody></table>
+<p>The ranked chart’s function works for any number of hospitals. The same design also draws <a href="R/Negotiated_Charges_by_City.R">by city</a> and <a href="R/Negotiated_Charges_by_Payer.R">by payer category</a>. Those two need a <code>city</code> or <code>payer_category</code> column, which <code>data/negotiated_charges.csv</code> doesn’t have, so there are no example charts for them yet.</p>
 </section>
+</section>
+<section id="quarto-slide-decks" class="level2">
+<h2 class="anchored" data-anchor-id="quarto-slide-decks">Quarto slide decks</h2>
+<p>Revealjs decks (1920 × 1080) that rebuild a chart one layer at a time: each step of the code is highlighted next to the plot it draws. They share their styles and helpers in <a href="quarto/shared"><code>quarto/shared/</code></a>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Chart</th>
+<th>Deck</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Smallpox elimination by country (map)</td>
+<td><a href="quarto/smallpox/index.qmd"><code>quarto/smallpox/</code></a></td>
+</tr>
+<tr class="even">
+<td>Antarctic ozone hole area</td>
+<td><a href="quarto/ozone/index.qmd"><code>quarto/ozone/</code></a></td>
+</tr>
+<tr class="odd">
+<td>Carbon footprint of protein-rich foods</td>
+<td><a href="quarto/protein-footprint/index.qmd"><code>quarto/protein-footprint/</code></a></td>
+</tr>
+<tr class="even">
+<td>Global deaths from disasters</td>
+<td><a href="quarto/disaster-deaths/index.qmd"><code>quarto/disaster-deaths/</code></a></td>
+</tr>
+<tr class="odd">
+<td>Who emits the most CO₂? (treemap)</td>
+<td><a href="quarto/co2-treemap/index.qmd"><code>quarto/co2-treemap/</code></a></td>
+</tr>
+<tr class="even">
+<td>Highest female life expectancy</td>
+<td><a href="quarto/female-life-expectancy/index.qmd"><code>quarto/female-life-expectancy/</code></a></td>
+</tr>
+<tr class="odd">
+<td>Suicide rates, men vs women</td>
+<td><a href="quarto/suicide-rates/index.qmd"><code>quarto/suicide-rates/</code></a></td>
+</tr>
+<tr class="even">
+<td>Who Americans spend time with</td>
+<td><a href="quarto/time-with/index.qmd"><code>quarto/time-with/</code></a></td>
+</tr>
+<tr class="odd">
+<td>Population change in Europe, 2022–2023 (map)</td>
+<td><a href="quarto/europe-population-change/index.qmd"><code>quarto/europe-population-change/</code></a></td>
+</tr>
+<tr class="even">
+<td>Births in India by mother’s age</td>
+<td><a href="quarto/india-births/index.qmd"><code>quarto/india-births/</code></a></td>
+</tr>
+<tr class="odd">
+<td>U.S. births by mother’s age, ranked area</td>
+<td><a href="quarto/us-births-ranked/index.qmd"><code>quarto/us-births-ranked/</code></a></td>
+</tr>
+<tr class="even">
+<td>Deadliest earthquakes (map)</td>
+<td><a href="quarto/earthquakes/index.qmd"><code>quarto/earthquakes/</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>To render one: <code>cd quarto/&lt;deck&gt; &amp;&amp; quarto render index.qmd</code>. The CO₂ deck needs the <code>treemapify</code> package.</p>
 </section>
 <section id="running-the-scripts" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-scripts">Running the scripts</h2>
 <p>Run R scripts from the project root, for example <code>Rscript R/Ozone.R</code>. <code>renv</code> and <a href="R/packages.R"><code>R/packages.R</code></a> install the packages they need. The D3 pages are self-contained: open them in a browser.</p>
+<p>The negotiated-charges chart files define functions. Source one and pass it a dataframe, or run the city and payer files with a CSV in and an SVG out:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/Negotiated_Charges_chart.R"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_negotiated_charges</span>(<span class="fu">read.csv</span>(<span class="st">"data/negotiated_charges.csv"</span>), <span class="st">"plots/negotiated-charges-ranked_ggplot.svg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/Negotiated_Charges_by_City.R  data/your_file.csv plots/negotiated-charges-by-city_ggplot.svg</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/Negotiated_Charges_by_Payer.R data/your_file.csv plots/negotiated-charges-by-payer_ggplot.svg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 

@@ -5,6 +5,8 @@ A study of how charts from [Our World in Data](https://ourworldindata.org) are m
 - **R / ggplot2**: a static SVG, written to [`plots/`](plots)
 - **D3**: an interactive HTML page with hover tooltips and an SVG download, in [`d3/`](d3)
 
+Some charts also have a **Quarto slide deck** that rebuilds them step by step in ggplot2 (see [Quarto slide decks](#quarto-slide-decks)).
+
 A few charts from other sources are included as extra practice (see [Beyond Our World in Data](#beyond-our-world-in-data)).
 
 ## Charts
@@ -29,7 +31,7 @@ A few charts from other sources are included as extra practice (see [Beyond Our 
 </td>
 <td width="50%" valign="top">
 <a href="plots/smallpox-elimination-by-country_ggplot.svg"><img src="plots/smallpox-elimination-by-country_ggplot.svg" alt="Smallpox elimination by country" width="100%"></a>
-<br><b>Smallpox elimination by country</b><br><a href="R/SmallPox.R">R script</a> · <a href="d3/smallpox_d3.html">D3 page</a>
+<br><b>Smallpox elimination by country</b><br><a href="R/SmallPox.R">R script</a> · <a href="d3/smallpox_d3.html">D3 page</a> · <a href="quarto/smallpox/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
@@ -39,13 +41,13 @@ A few charts from other sources are included as extra practice (see [Beyond Our 
 </td>
 <td width="50%" valign="top">
 <a href="plots/suicide-rates-men-vs-women_ggplot.svg"><img src="plots/suicide-rates-men-vs-women_ggplot.svg" alt="Suicide rates, men vs women" width="100%"></a>
-<br><b>Suicide rates, men vs women</b><br><a href="R/Suicide.R">R script</a> · <a href="d3/suicide_d3.html">D3 page</a>
+<br><b>Suicide rates, men vs women</b><br><a href="R/Suicide.R">R script</a> · <a href="d3/suicide_d3.html">D3 page</a> · <a href="quarto/suicide-rates/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="plots/highest-female-life-expectancy_ggplot.svg"><img src="plots/highest-female-life-expectancy_ggplot.svg" alt="Highest female life expectancy" width="100%"></a>
-<br><b>Highest female life expectancy</b><br><a href="R/female_life_expectancy.R">R script</a> · <a href="d3/lifeexp_d3.html">D3 page</a>
+<br><b>Highest female life expectancy</b><br><a href="R/female_life_expectancy.R">R script</a> · <a href="d3/lifeexp_d3.html">D3 page</a> · <a href="quarto/female-life-expectancy/index.qmd">Quarto deck</a>
 </td>
 <td width="50%"></td>
 </tr>
@@ -67,21 +69,21 @@ A few charts from other sources are included as extra practice (see [Beyond Our 
 <tr>
 <td width="50%" valign="top">
 <a href="plots/india-births-by-mothers-age_ggplot.svg"><img src="plots/india-births-by-mothers-age_ggplot.svg" alt="Births by mother's age: India" width="100%"></a>
-<br><b>Births by mother's age: India</b><br><a href="R/Births_by_Mothers_Age.R">R script</a> · <a href="d3/births_india_d3.html">D3 page</a>
+<br><b>Births by mother's age: India</b><br><a href="R/Births_by_Mothers_Age.R">R script</a> · <a href="d3/births_india_d3.html">D3 page</a> · <a href="quarto/india-births/index.qmd">Quarto deck</a>
 </td>
 <td width="50%" valign="top">
 <a href="plots/europe_population_change_r.png"><img src="plots/europe_population_change_r.png" alt="Population change in Europe, 2022–2023" width="100%"></a>
-<br><b>Population change in Europe, 2022–2023</b><br><a href="R/Population_change_Europe.R">R script</a> · <a href="d3/europe_population_change_d3.html">D3 page</a>
+<br><b>Population change in Europe, 2022–2023</b><br><a href="R/Population_change_Europe.R">R script</a> · <a href="d3/europe_population_change_d3.html">D3 page</a> · <a href="quarto/europe-population-change/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="plots/who-americans-spend-time-with_ggplot.svg"><img src="plots/who-americans-spend-time-with_ggplot.svg" alt="Who Americans spend time with" width="100%"></a>
-<br><b>Who Americans spend time with</b><br><a href="R/Who_American_Spend_Time_With.R">R script</a> · <a href="d3/Who_Americans_Spend_Time_With_d3.html">D3 page</a>
+<br><b>Who Americans spend time with</b><br><a href="R/Who_American_Spend_Time_With.R">R script</a> · <a href="d3/Who_Americans_Spend_Time_With_d3.html">D3 page</a> · <a href="quarto/time-with/index.qmd">Quarto deck</a>
 </td>
 <td width="50%" valign="top">
 <a href="plots/us-births-ranked-area_ggplot.svg"><img src="plots/us-births-ranked-area_ggplot.svg" alt="Births by mother's age: US, ranked" width="100%"></a>
-<br><b>Births by mother's age: US, ranked</b><br><sub>Same data, drawn in the style of the household types chart</sub><br><a href="R/US_Births_Ranked_Area.R">R script</a>
+<br><b>Births by mother's age: US, ranked</b><br><sub>Same data, drawn in the style of the household types chart</sub><br><a href="R/US_Births_Ranked_Area.R">R script</a> · <a href="quarto/us-births-ranked/index.qmd">Quarto deck</a>
 </td>
 </tr>
 </table>
@@ -126,6 +128,13 @@ The same chart for the five most populous European countries: <a href="plots/rus
 <br><b>Dissatisfaction with standard of living vs GDP per capita</b><br><a href="R/Dissatifaction_gdp.R">R script</a>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/life-satisfaction-germany_r.svg"><img src="plots/life-satisfaction-germany_r.svg" alt="Life satisfaction in Germany, by state" width="100%"></a>
+<br><b>Life satisfaction in Germany</b><br><sub>Average by state, 2012–2016</sub><br><a href="R/Germany_Life_Satisfaction.R">R script</a> · <a href="d3/germany_life_satisfaction_d3.html">D3 page</a>
+</td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Food and farming
@@ -158,13 +167,23 @@ The same chart for the five most populous European countries: <a href="plots/rus
 </td>
 <td width="50%" valign="top">
 <a href="plots/carbon-footprint-protein-foods_r.svg"><img src="plots/carbon-footprint-protein-foods_r.svg" alt="Carbon footprint of protein-rich foods" width="100%"></a>
-<br><b>Carbon footprint of protein-rich foods</b><br><a href="R/Protien_Footprint.R">R script</a> · <a href="d3/protein_footprint_d3.html">D3 page</a>
+<br><b>Carbon footprint of protein-rich foods</b><br><a href="R/Protien_Footprint.R">R script</a> · <a href="d3/protein_footprint_d3.html">D3 page</a> · <a href="quarto/protein-footprint/index.qmd">Quarto deck</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="plots/climate-change-crop-yields_ggplot.svg"><img src="plots/climate-change-crop-yields_ggplot.svg" alt="How climate change could affect global crop yields" width="100%"></a>
 <br><b>How climate change could affect global crop yields</b><br><a href="R/Crop_Yields.R">R script</a> · <a href="d3/crop_yields_d3.html">D3 page</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/global-land-use-for-food_r.svg"><img src="plots/global-land-use-for-food_r.svg" alt="Global land use for food production" width="100%"></a>
+<br><b>Global land use for food production</b><br><a href="R/Land_use.R">R script</a> · <a href="d3/land_use_d3.html">D3 page</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/water-availability-crop-yields_r.svg"><img src="plots/water-availability-crop-yields_r.svg" alt="The impact of water availability on crop yields" width="100%"></a>
+<br><b>The impact of water availability on crop yields</b><br><a href="R/Water_Yield.R">R script</a> · <a href="d3/water_yield_d3.html">D3 page</a>
 </td>
 <td width="50%"></td>
 </tr>
@@ -176,7 +195,7 @@ The same chart for the five most populous European countries: <a href="plots/rus
 <tr>
 <td width="50%" valign="top">
 <a href="plots/antarctic-ozone-hole-area_ggplot.svg"><img src="plots/antarctic-ozone-hole-area_ggplot.svg" alt="Antarctic ozone hole area" width="100%"></a>
-<br><b>Antarctic ozone hole area</b><br><a href="R/Ozone.R">R script</a> · <a href="d3/ozone_d3.html">D3 page</a>
+<br><b>Antarctic ozone hole area</b><br><a href="R/Ozone.R">R script</a> · <a href="d3/ozone_d3.html">D3 page</a> · <a href="quarto/ozone/index.qmd">Quarto deck</a>
 </td>
 <td width="50%" valign="top">
 <a href="plots/fossil-fuel-subsidies-2022_ggplot.svg"><img src="plots/fossil-fuel-subsidies-2022_ggplot.svg" alt="Fossil fuel subsidies, 2022: where the IMF's $7 trillion comes from" width="100%"></a>
@@ -186,7 +205,17 @@ The same chart for the five most populous European countries: <a href="plots/rus
 <tr>
 <td width="50%" valign="top">
 <a href="plots/global-deaths-from-disasters_r.svg"><img src="plots/global-deaths-from-disasters_r.svg" alt="Global deaths from disasters, 1900–2020" width="100%"></a>
-<br><b>Global deaths from disasters, 1900–2020</b><br><a href="R/Disaster_Deaths.R">R script</a> · <a href="d3/disaster_deaths_d3.html">D3 page</a>
+<br><b>Global deaths from disasters, 1900–2020</b><br><a href="R/Disaster_Deaths.R">R script</a> · <a href="d3/disaster_deaths_d3.html">D3 page</a> · <a href="quarto/disaster-deaths/index.qmd">Quarto deck</a>
+</td>
+<td width="50%" valign="top">
+<a href="plots/who-emits-the-most-co2_r.svg"><img src="plots/who-emits-the-most-co2_r.svg" alt="Who emits the most CO₂? Emissions by country in 2017" width="100%"></a>
+<br><b>Who emits the most CO₂?</b><br><sub>Emissions by country in 2017, grouped by continent</sub><br><a href="R/co2_treemap.R">R script</a> · <a href="d3/co2_treemap_d3.html">D3 page</a> · <a href="quarto/co2-treemap/index.qmd">Quarto deck</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="plots/deadliest-earthquakes_r.svg"><img src="plots/deadliest-earthquakes_r.svg" alt="The deadliest earthquakes in human history" width="100%"></a>
+<br><b>The deadliest earthquakes in human history</b><br><a href="R/Earthquakes.R">R script</a> · <a href="d3/earthquakes_d3.html">D3 page</a> · <a href="quarto/earthquakes/index.qmd">Quarto deck</a>
 </td>
 <td width="50%"></td>
 </tr>
@@ -230,6 +259,27 @@ Charts from other sources, rebuilt in the same way.
 </table>
 
 The ranked chart's function works for any number of hospitals. The same design also draws [by city](R/Negotiated_Charges_by_City.R) and [by payer category](R/Negotiated_Charges_by_Payer.R). Those two need a `city` or `payer_category` column, which `data/negotiated_charges.csv` doesn't have, so there are no example charts for them yet.
+
+## Quarto slide decks
+
+Revealjs decks (1920 × 1080) that rebuild a chart one layer at a time: each step of the code is highlighted next to the plot it draws. They share their styles and helpers in [`quarto/shared/`](quarto/shared).
+
+| Chart | Deck |
+|---|---|
+| Smallpox elimination by country (map) | [`quarto/smallpox/`](quarto/smallpox/index.qmd) |
+| Antarctic ozone hole area | [`quarto/ozone/`](quarto/ozone/index.qmd) |
+| Carbon footprint of protein-rich foods | [`quarto/protein-footprint/`](quarto/protein-footprint/index.qmd) |
+| Global deaths from disasters | [`quarto/disaster-deaths/`](quarto/disaster-deaths/index.qmd) |
+| Who emits the most CO₂? (treemap) | [`quarto/co2-treemap/`](quarto/co2-treemap/index.qmd) |
+| Highest female life expectancy | [`quarto/female-life-expectancy/`](quarto/female-life-expectancy/index.qmd) |
+| Suicide rates, men vs women | [`quarto/suicide-rates/`](quarto/suicide-rates/index.qmd) |
+| Who Americans spend time with | [`quarto/time-with/`](quarto/time-with/index.qmd) |
+| Population change in Europe, 2022–2023 (map) | [`quarto/europe-population-change/`](quarto/europe-population-change/index.qmd) |
+| Births in India by mother's age | [`quarto/india-births/`](quarto/india-births/index.qmd) |
+| U.S. births by mother's age, ranked area | [`quarto/us-births-ranked/`](quarto/us-births-ranked/index.qmd) |
+| Deadliest earthquakes (map) | [`quarto/earthquakes/`](quarto/earthquakes/index.qmd) |
+
+To render one: `cd quarto/<deck> && quarto render index.qmd`. The CO₂ deck needs the `treemapify` package.
 
 ## Running the scripts
 

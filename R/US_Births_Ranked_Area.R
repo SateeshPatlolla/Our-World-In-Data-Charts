@@ -4,7 +4,8 @@
 #
 # Input: births-by-age-of-mother.csv (OWID download; UN World Population Prospects 2024, estimates 1950–2023),
 #   grouped into the same six age groups as R/Births_by_Mothers_Age.R. Shares and ranks are computed from it.
-# Drawn on an 880 × 880 px canvas (y down), like the household chart; writes SVG and a 2× PNG.
+# Drawn on an 880 × 934 px canvas (y down): an OWID-style header (title, subtitle) above the household-chart
+# layout, with the year axis only along the bottom. Writes SVG and a 2× PNG.
 
 invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2); library(svglite) })
@@ -40,15 +41,18 @@ Y0 <- min(df$year); Y1 <- max(df$year)
 # ---------------------------------------------------------------------------------------------------------------
 # 2. Canvas, scales, fonts
 # ---------------------------------------------------------------------------------------------------------------
-W <- 880; H <- 880
+HEADER <- 54                              # extra height for the OWID header (the top axis it replaces freed the rest)
+W <- 880; H <- 880 + HEADER
 X0 <- 168; X1 <- 720                      # x of first and last year
-TOP <- 86; BOTTOM <- 757                  # stack extent
+TOP <- 86 + HEADER; BOTTOM <- 757 + HEADER   # stack extent
 GAP <- 5                                  # white space between bands
 xs <- function(yr) X0 + (yr - Y0) / (Y1 - Y0) * (X1 - X0)
 installed <- unique(systemfonts::system_fonts()$family)
 pick_font <- function(...) { f <- c(...)[c(...) %in% installed]; if (length(f)) f[1] else "sans" }
 MONO  <- pick_font("IBM Plex Mono", "Courier Prime", "DejaVu Sans Mono", "Courier New")
 SERIF <- pick_font("Lora", "Georgia", "DejaVu Serif")
+TITLE_SERIF <- pick_font("Playfair Display", "Georgia")   # header title (always bold, see the SVG rewrite)
+SANS  <- pick_font("Lato", "Helvetica", "DejaVu Sans")
 DARK <- "#2b2b2b"; GREY <- "#7a7a7a"
 px <- function(s) s / ggplot2::.pt; lw <- function(w) w / 0.75 / ggplot2::.pt
 mono_w <- function(s, size) systemfonts::string_width(s, family = MONO, size = size, res = 72)
@@ -150,11 +154,14 @@ notes <- tribble(
   mutate(y = c + (line - (n + 1) / 2) * 18)
 
 # ---------------------------------------------------------------------------------------------------------------
-# 6. Axes: a tick every year, longer ticks at decades and the first year
+# 6. Axis along the bottom: a tick every year, longer ticks at decades and the first year
 # ---------------------------------------------------------------------------------------------------------------
 ticks <- tibble(year = Y0:Y1, long = year %% 10 == 0 | year == Y0)
 axis_labels <- unique(c(Y0, seq(ceiling(Y0 / 10) * 10, Y1, 10)))
-AX_TOP <- 70; AX_BOT <- 775
+AX_BOT <- 775 + HEADER
+
+# OWID header: serif title and grey subtitle on the left
+MARGIN <- 38
 
 # ---------------------------------------------------------------------------------------------------------------
 # 7. Chart
@@ -165,10 +172,13 @@ bands <- bands |> mutate(household_type = factor(household_type, levels = draw_o
 p <- ggplot() +
   geom_polygon(data = bands, aes(x, y, group = household_type, fill = I(FILL[as.character(household_type)])),
                colour = "white", linewidth = lw(2)) +
-  # axes
-  geom_segment(data = ticks, aes(x = xs(year), xend = xs(year), y = AX_TOP - ifelse(long, 8, 4), yend = AX_TOP), colour = DARK, linewidth = lw(1)) +
+  # header
+  annotate("text", x = MARGIN, y = 22, label = "Americans are having children later in life", hjust = 0, vjust = 1,
+           size = px(26), family = TITLE_SERIF, fontface = "bold", colour = "#2d2e2d") +
+  annotate("text", x = MARGIN, y = 62, hjust = 0, vjust = 1, lineheight = 1.15, size = px(15.5), family = SANS, colour = "#5b5b5b",
+           label = "Since 2021, more than half of American babies have been born to mothers aged 30 or older,\nup from just 17% in the mid-1970s, when teen births were at their peak.") +
+  # axis
   geom_segment(data = ticks, aes(x = xs(year), xend = xs(year), y = AX_BOT, yend = AX_BOT + ifelse(long, 8, 4)), colour = DARK, linewidth = lw(1)) +
-  annotate("text", x = xs(axis_labels), y = AX_TOP - 14, label = axis_labels, vjust = 0, size = px(11), family = MONO, colour = DARK) +
   annotate("text", x = xs(axis_labels), y = AX_BOT + 28, label = axis_labels, vjust = 0, size = px(11), family = MONO, colour = DARK) +
   # end labels
   geom_text(data = bind_rows(left, right), aes(x, y, label = text, colour = I(col), hjust = hjust), vjust = 0.5, size = px(NAME_SIZE), family = MONO) +
@@ -176,8 +186,8 @@ p <- ggplot() +
   # annotations
   geom_text(data = notes, aes(x, y, label = text, hjust = hjust), vjust = 0.5, size = px(13.5), family = SERIF, colour = DARK) +
   # source
-  annotate("text", x = W - 38, y = 836, label = "SOURCE: UN WORLD POPULATION PROSPECTS 2024, VIA OUR WORLD IN DATA", hjust = 1, size = px(9), family = MONO, colour = "#555555") +
-  annotate("text", x = 38, y = 836, label = "SHARE OF ALL U.S. BIRTHS, BY MOTHER'S AGE", hjust = 0, size = px(9), family = MONO, colour = "#9a9a9a") +
+  annotate("text", x = W - MARGIN, y = 836 + HEADER, label = "SOURCE: UN WORLD POPULATION PROSPECTS 2024, VIA OUR WORLD IN DATA", hjust = 1, size = px(9), family = MONO, colour = "#555555") +
+  annotate("text", x = MARGIN, y = 836 + HEADER, label = "SHARE OF ALL U.S. BIRTHS, BY MOTHER'S AGE", hjust = 0, size = px(9), family = MONO, colour = "#9a9a9a") +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, W), ylim = c(H, 0), expand = FALSE, clip = "on") +
   theme_void() +
@@ -192,6 +202,9 @@ svg <- readLines(out, warn = FALSE)
 svg <- sub("width='[0-9.]+pt' height='[0-9.]+pt'", sprintf("width='%d' height='%d'", W, H), svg)
 svg <- sub("<svg ", "<svg xml:space='preserve' ", svg, fixed = TRUE)
 svg <- gsub(sprintf("font-family: \"?%s\"?;", MONO), "font-family: &quot;IBM Plex Mono&quot;, &quot;DejaVu Sans Mono&quot;, Menlo, monospace;", svg)
+# The title is the only bold serif text, so they can be told apart from the notes even when both fall back to Georgia
+svg <- gsub(sprintf("(font-weight: bold;fill: #[0-9A-F]+; )font-family: \"?%s\"?;", TITLE_SERIF), "\\1font-family: &quot;Playfair Display&quot;, Georgia, serif;", svg)
+svg <- gsub(sprintf("font-family: \"?%s\"?;", SANS), "font-family: Lato, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;", svg)
 svg <- gsub(sprintf("font-family: \"?%s\"?;", SERIF), "font-family: Lora, Georgia, serif;", svg)
 writeLines(svg, out)
 

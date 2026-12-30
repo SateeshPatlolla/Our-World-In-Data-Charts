@@ -30,7 +30,8 @@ required_packages <- c(
   'slider',
   'svglite',
   'shadowtext',
-  'ipumsr'
+  'ipumsr',
+  'treemapify'
   )
 
 # these packages are utilized in this project and must be installed ----

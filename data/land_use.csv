@@ -1,0 +1,18 @@
+row,row_label,segment,area_million_km2,share_pct,spans,colour
+1,Earth’s surface,Land,141,29,,#bfac96
+1,Earth’s surface,Ocean,369,71,,#e6e6e6
+2,Land surface,Habitable land,107,76,Land,#fbcc9a
+2,Land surface,Glaciers,14,10,Land,#e6e6e6
+2,Land surface,Barren land,20,14,Land,#e6e6e6
+3,Habitable land,Agriculture,48,45,Habitable land,#b7cbaa
+3,Habitable land,Forests,40,38,Habitable land,#e6e6e6
+3,Habitable land,Shrub,14,13,Habitable land,#e6e6e6
+3,Habitable land,Urban and built-up land,1,1,Habitable land,#e6e6e6
+3,Habitable land,Water bodies,3,3,Habitable land,#e6e6e6
+4,Agricultural land,"Livestock: meat, dairy, textiles",38,80,Agriculture,#e0c2b7
+4,Agricultural land,Crops for food,8,16,Agriculture,#b1bcce
+4,Agricultural land,Non-food crops,2,4,Agriculture,#e6e6e6
+5,Global calorie supply*,From meat & dairy,,17,"Livestock: meat, dairy, textiles+Crops for food",#e0c2b7
+5,Global calorie supply*,From plant-based food,,83,"Livestock: meat, dairy, textiles+Crops for food",#b1bcce
+6,Global protein supply*,From meat & dairy,,38,"Livestock: meat, dairy, textiles+Crops for food",#e0c2b7
+6,Global protein supply*,From plant-based food,,62,"Livestock: meat, dairy, textiles+Crops for food",#b1bcce

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global land use for food production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  body { margin:0; background:#eee; font-family: Lato, Arial, sans-serif; }
+  .wrap { width:1300px; margin:16px auto; position:relative; }
+  #chart svg { display:block; width:100%; height:auto; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.12); }
+  /* tooltip: same design as the earlier charts */
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #d6d6d6; box-shadow:0 2px 8px rgba(0,0,0,.15);
+         padding:8px 10px 7px; font:13px Lato, Arial, sans-serif; color:#333; opacity:0; transition:opacity .1s; min-width:230px; }
+  .tip h4 { margin:0 0 5px; font-size:14px; } .tip h4 small { color:#888; font-weight:400; font-size:12px; margin-left:4px; }
+  .tip table { border-collapse:collapse; width:100%; }
+  .tip td { padding:1.5px 0; } .tip td.v { text-align:right; padding-left:14px; font-weight:700; }
+  .tip tr.dim td { color:#888; } .tip tr.dim td.v { font-weight:400; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:-1px; border:1px solid #5b5b5b; }
+  .btns { margin-top:8px; text-align:right; }
+  .btns button { font:13px Arial, sans-serif; padding:5px 10px; border:1px solid #bbb; background:#fff; cursor:pointer; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="chart"></div><div class="tip" id="tip"></div>
+  <div class="btns"><button id="dl">Download SVG</button></div>
+</div>
+<script>
+// Data
+//   segments: row, row_label, segment, area_million_km2 (blank for the supply rows), share_pct (as published),
+//             spans (the segment(s) of the row above that this row breaks down; "+" joins several), colour
+//   labels:   text ("|" = new line, **x** = bold), x, y (first baseline), line_gap, anchor, size, size_after_first
+//   lines:    points ("x y;x y"), dashed, arrow
+const seg = d3.csvParse(`row,row_label,segment,area_million_km2,share_pct,spans,colour
+1,Earth’s surface,Land,141,29,,#bfac96
+1,Earth’s surface,Ocean,369,71,,#e6e6e6
+2,Land surface,Habitable land,107,76,Land,#fbcc9a
+2,Land surface,Glaciers,14,10,Land,#e6e6e6
+2,Land surface,Barren land,20,14,Land,#e6e6e6
+3,Habitable land,Agriculture,48,45,Habitable land,#b7cbaa
+3,Habitable land,Forests,40,38,Habitable land,#e6e6e6
+3,Habitable land,Shrub,14,13,Habitable land,#e6e6e6
+3,Habitable land,Urban and built-up land,1,1,Habitable land,#e6e6e6
+3,Habitable land,Water bodies,3,3,Habitable land,#e6e6e6
+4,Agricultural land,"Livestock: meat, dairy, textiles",38,80,Agriculture,#e0c2b7
+4,Agricultural land,Crops for food,8,16,Agriculture,#b1bcce
+4,Agricultural land,Non-food crops,2,4,Agriculture,#e6e6e6
+5,Global calorie supply*,From meat & dairy,,17,"Livestock: meat, dairy, textiles+Crops for food",#e0c2b7
+5,Global calorie supply*,From plant-based food,,83,"Livestock: meat, dairy, textiles+Crops for food",#b1bcce
+6,Global protein supply*,From meat & dairy,,38,"Livestock: meat, dairy, textiles+Crops for food",#e0c2b7
+6,Global protein supply*,From plant-based food,,62,"Livestock: meat, dairy, textiles+Crops for food",#b1bcce`, d3.autoType);
+const labels = d3.csvParse(`text,x,y,line_gap,anchor,size,size_after_first
+**29% Land**|141 Million km²,1115,347,43,middle,51.5,36.3
+**71% Ocean**|369 Million km²,1944.5,347,44,start,46.7,33.9
+**76% Habitable land**|107 Million km²,947,550,45,middle,51.5,36.3
+**10%** Glaciers|14 Million km²,1625,542,25.5,middle,23.1,19.9
+**14%** Barren land|20 Million km²,1811,543,32.5,middle,28.5,24
+"Deserts, salt flats,|beaches, dunes",1809,614.5,15.5,middle,15.3,15.3
+**45% Agriculture**|48 Million km²,637,752,45,middle,51.5,36.3
+**38% Forests**|40 Million km²,1136,753,46.5,middle,51.5,36.3
+**13%** Shrub|14 Million km²,1435,747.5,31,middle,27,22.5
+"**80%** Livestock: meat, dairy, textiles|38 Million km²",595,918,35,middle,27,25.5
+6 million km² of cropland for feed +|32 million km² of grazing land,597,1004,23.5,middle,23.5,23.5
+**16%**|Crops for|food,847,935,21,middle,20,20
+8 Mkm²,848,1011,0,middle,20,20
+**17%**,422,1180,0,middle,32,32
+**83%** from plant-based|food,673,1167,34,middle,33,33
+**38%** from|meat & dairy,473,1340,32,middle,33,33
+**62%** from|plant-based food,728,1337,34,middle,33,33
+**1%** Urban and built-up land,1514.5,921.5,0,end,25.5,25.5
+This includes settlements and infrastructure|1Mkm²,1514.5,947.5,25.5,end,23.4,23.4
+**3%** Water bodies,1536,921.5,0,start,25.5,25.5
+"Lakes, rivers and coastal bodies|3Mkm²",1536,947.5,26,start,23.4,23.4
+**4%** Non-food crops,937,1075.5,0,start,23.4,23.4
+"Biofuels, cotton, etc.|2 Million km²",937,1103,24.5,start,21,21
+Earth’s surface,361,365,0,end,46.4,46.4
+Land surface,361,568,0,end,46.4,46.4
+Habitable land,361,771,0,end,46.4,46.4
+Agricultural land,361,974,0,end,46.4,46.4
+Global calorie supply*,369,1185,0,end,36.4,36.4
+Global protein supply*,367,1359,0,end,36.4,36.4`, d3.autoType);
+const lines = d3.csvParse(`points,dashed,arrow
+1516 887;1516 850,0,1
+1541 887;1541 850,0,1
+902 1047;902 1071;931 1071,0,0
+384 1044;384 1114,1,0
+384 1227;384 1288,1,0
+891 1044;891 1114,1,0
+891 1227;891 1288,1,0
+804 1047;462 1113,1,0
+462 1229;562 1288,1,0`, d3.autoType);
+
+const W = 2212, H = 1660, X0 = 383.5, K = 1544 / 141, OCEAN_CLIP = 2190;   // px per million km², set by the land bar
+const ROWS = { 1: [258.5, 435], 2: [461.5, 638.5], 3: [664.5, 841], 4: [867.5, 1044], 5: [1114.5, 1226.5], 6: [1288.5, 1400.5] };
+const INK = "#5b5b5b";
+
+// ---- layout: the top row is to scale; every other row fills the width of the segment(s) it breaks down ----
+const byName = {};
+d3.groups(seg, d => d.row).forEach(([r, parts]) => {
+  let x0, x1;
+  if (r === 1) { x0 = X0; x1 = X0 + d3.sum(parts, d => d.area_million_km2) * K; }
+  else { const sp = parts[0].spans.split("+").map(n => byName[n]); x0 = d3.min(sp, d => d.x0); x1 = d3.max(sp, d => d.x1); }
+  const val = d => d.area_million_km2 ?? d.share_pct, tot = d3.sum(parts, val);
+  let cx = x0;
+  parts.forEach(d => { d.x0 = cx; d.x1 = r === 1 ? cx + d.area_million_km2 * K : cx + (x1 - x0) * val(d) / tot; cx = d.x1;
+    d.y0 = ROWS[r][0]; d.y1 = ROWS[r][1]; d.open = d.x1 > OCEAN_CLIP; if (d.open) d.x1 = OCEAN_CLIP; byName[d.segment] ??= d; });
+});
+
+const svg = d3.select("#chart").append("svg").attr("xmlns", "http://www.w3.org/2000/svg").attr("viewBox", [0, 0, W, H])
+  .attr("font-family", "Lato, Arial, sans-serif").attr("role", "img")
+  .attr("aria-label", "Cascade of bars: of Earth's surface 29% is land; 76% of land is habitable; 45% of habitable land is agriculture; 80% of agricultural land is used for livestock, which provides 17% of calories and 38% of protein.");
+const defs = svg.append("defs");
+defs.append("style").text("@import url(https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap);");
+defs.append("marker").attr("id", "ah").attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5).attr("markerUnits", "userSpaceOnUse")
+  .attr("markerWidth", 12).attr("markerHeight", 12).attr("orient", "auto").append("path").attr("d", "M0,1 L10,5 L0,9 L3,5 Z").attr("fill", INK);
+svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#fff");
+svg.append("rect").attr("x", 11).attr("y", 1101).attr("width", 892).attr("height", 313).attr("fill", "#f4eeee");
+
+// ---- title ----
+svg.append("text").attr("x", 45).attr("y", 116).attr("font-family", "'Playfair Display', Georgia, serif").attr("font-weight", 700).attr("font-size", 82.1)
+  .attr("fill", "#2d2e2d").text("Global land use for food production");
+
+// ---- bars ----
+const bars = svg.append("g").selectAll("g").data(seg).join("g");
+bars.append("rect").attr("x", d => d.x0).attr("y", d => d.y0).attr("width", d => d.x1 - d.x0).attr("height", d => d.y1 - d.y0)
+  .attr("fill", d => d.colour).attr("stroke", d => d.open ? "none" : INK).attr("stroke-width", 2.5);
+bars.filter(d => d.open).append("path").attr("d", d => `M${d.x1},${d.y0}H${d.x0}V${d.y1}H${d.x1}`).attr("fill", "none").attr("stroke", INK).attr("stroke-width", 2.5);
+
+// ---- connectors and labels ----
+lines.forEach(l => svg.append("path").attr("d", "M" + l.points.split(";").join("L")).attr("fill", "none").attr("stroke", INK)
+  .attr("stroke-width", l.dashed ? 1.3 : 1.6).attr("stroke-dasharray", l.dashed ? "6,5" : null).attr("marker-end", l.arrow ? "url(#ah)" : null));
+const labG = svg.append("g").attr("pointer-events", "none");
+labels.forEach(n => String(n.text).split("|").forEach((ln, i) => {
+  const t = labG.append("text").attr("x", n.x).attr("y", n.y + i * n.line_gap).attr("font-size", i ? n.size_after_first : n.size).attr("fill", INK).attr("text-anchor", n.anchor);
+  ln.split("**").forEach((s, j) => { if (s) t.append("tspan").attr("font-weight", j % 2 ? 700 : null).text(s); });
+}));
+
+// ---- footer ----
+const foot = (x, y, parts, anchor = "start", size = 31.2) => { const t = svg.append("text").attr("x", x).attr("y", y).attr("font-size", size).attr("fill", "#858585").attr("text-anchor", anchor);
+  parts.forEach(([s, b]) => t.append("tspan").attr("font-weight", b ? 700 : null).text(s)); };
+foot(43.5, 1528, [["*Includes fish and seafood from aquaculture, which uses land for feed. With wild fish included, animal products would be 18% of calories and 40% of protein."]]);
+foot(44, 1575, [["Data sources:", 1], [" Food and Agriculture Organization of the United Nations (FAO); Poore and Nemecek (2018)."]]);
+foot(42.5, 1619, [["OurWorldinData.org", 1], [" \u2014 Research and data to make progress against the world\u2019s largest problems."]], "start", 28.4);
+foot(1297.5, 1619, [["Licensed under "], ["CC-BY", 1], [" by the authors "], ["Hannah Ritchie", 1], [" and "], ["Max Roser.", 1]], "start", 28.4);
+
+// ---- interaction (not exported): hover a segment ----
+const tip = d3.select("#tip");
+bars.style("cursor", "pointer")
+  .on("mousemove", (ev, d) => {
+    bars.attr("opacity", o => o === d ? 1 : 0.4);
+    const parent = d.row === 1 ? "Earth\u2019s surface" : d.spans.split("+").length > 1 ? "land used for food" : d.spans.toLowerCase();
+    tip.html(`<h4>${d.segment}<small>${d.row_label.replace("*", "")}</small></h4><table>
+      ${d.area_million_km2 != null ? `<tr><td><span class="sw" style="background:${d.colour}"></span>Area</td><td class="v">${d.area_million_km2} million km\u00b2</td></tr>` : ""}
+      <tr><td>${d.area_million_km2 != null ? `<span class="sw" style="background:none;border:none"></span>Share of ${parent}` : `<span class="sw" style="background:${d.colour}"></span>Share of ${d.row_label.replace("Global ", "").replace("*", "")}`}</td><td class="v">${d.share_pct}%</td></tr></table>`);
+    const [cx, cy] = d3.pointer(ev, document.querySelector(".wrap")), w = tip.node().offsetWidth;
+    tip.style("opacity", 1).style("left", (cx + 16 + w > 1300 ? cx - w - 16 : cx + 16) + "px").style("top", (cy + 14) + "px");
+  })
+  .on("mouseleave", () => { bars.attr("opacity", 1); tip.style("opacity", 0); });
+
+window.exportSVG = () => { const n = svg.node().cloneNode(true); n.querySelectorAll(".ui").forEach(e => e.remove());
+  n.querySelectorAll("[opacity]").forEach(e => e.removeAttribute("opacity")); n.querySelectorAll("[style]").forEach(e => e.removeAttribute("style"));
+  n.setAttribute("width", W); n.setAttribute("height", H);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(n); };
+document.getElementById("dl").onclick = () => {
+  const a = Object.assign(document.createElement("a"), {
+    href: URL.createObjectURL(new Blob([exportSVG()], { type: "image/svg+xml" })), download: "global-land-use-for-food.svg" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 ---
-title: "Rebuilding a ranked stacked area chart with ggplot2"
+title: "Building a ranked stacked area chart with ggplot2"
 subtitle: "U.S. births by mother's age, 1950–2023, the most common group on top"
 author: Sateesh Reddy Patlolla
 date: 2026-12-27

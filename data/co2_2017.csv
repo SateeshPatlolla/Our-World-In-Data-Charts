@@ -1,0 +1,187 @@
+continent,country,label,co2_mt,share_global_pct
+Africa,South Africa,South Africa,462.812,1.28
+Africa,Egypt,Egypt,237.018,0.656
+Africa,Algeria,Algeria,147.223,0.407
+Africa,Nigeria,Nigeria,122.779,0.34
+Africa,Morocco,Morocco,63.689,0.176
+Africa,Libya,Libya,52.331,0.145
+Africa,Angola,Angola,34.112,0.094
+Africa,Tunisia,Tunisia,30.484,0.084
+Africa,Sudan,Sudan,20.498,0.057
+Africa,Kenya,Kenya,18.057,0.05
+Africa,Ghana,Ghana,17.641,0.049
+Africa,Ethiopia,Ethiopia,14.621,0.04
+Africa,Tanzania,Tanzania,12.121,0.034
+Africa,Zimbabwe,Zimbabwe,12.026,0.033
+Africa,Senegal,Senegal,11.312,0.031
+Africa,Mozambique,Mozambique,8.016,0.022
+Africa,Cameroon,Cameroon,8.004,0.022
+Africa,Cote d'Ivoire,Cote d'Ivoire,7.988,0.022
+Africa,Botswana,Botswana,6.912,0.019
+Africa,Benin,Benin,6.903,0.019
+Africa,Equatorial Guinea,Eq. Guinea,5.725,0.016
+Africa,Uganda,Uganda,5.636,0.016
+Africa,Gabon,Gabon,5.313,0.015
+Africa,Zambia,Zambia,5.122,0.014
+Africa,Mauritius,Mauritius,4.741,0.013
+Africa,Namibia,Namibia,4.224,0.012
+Africa,Madagascar,Madagascar,4.177,0.012
+Africa,Burkina Faso,Burkina Faso,3.757,0.01
+Africa,Mali,Mali,3.436,0.01
+Africa,Togo,Togo,3.32,0.009
+Africa,Congo,Congo,3.181,0.009
+Africa,Guinea,Guinea,3.06,0.008
+Africa,Lesotho,Lesotho,2.785,0.008
+Africa,Mauritania,Mauritania,2.562,0.007
+Africa,Niger,Niger,2.228,0.006
+Africa,Democratic Republic of Congo,DR Congo,1.989,0.006
+Africa,South Sudan,South Sudan,1.818,0.005
+Africa,Liberia,Liberia,1.504,0.004
+Africa,Malawi,Malawi,1.348,0.004
+Africa,Swaziland,Swaziland,1.211,0.003
+Africa,Rwanda,Rwanda,1.092,0.003
+Africa,Sierra Leone,Sierra Leone,1.038,0.003
+Africa,Chad,Chad,0.991,0.003
+Africa,Eritrea,Eritrea,0.721,0.002
+Africa,Somalia,Somalia,0.679,0.002
+Africa,Seychelles,Seychelles,0.637,0.002
+Africa,Djibouti,Djibouti,0.628,0.002
+Africa,Cape Verde,Cape Verde,0.605,0.002
+Africa,Gambia,Gambia,0.588,0.002
+Africa,Burundi,Burundi,0.508,0.001
+Africa,Guinea-Bissau,Guinea-Bissau,0.327,0.001
+Africa,Central African Republic,CAR,0.296,0.001
+Africa,Comoros,Comoros,0.212,0.001
+Africa,Sao Tome and Principe,São Tomé,0.121,0.0
+Africa,Saint Helena,Saint Helena,0.011,0.0
+Asia,China,China,9838.754,27.214
+Asia,India,India,2456.954,6.796
+Asia,Japan,Japan,1188.122,3.286
+Asia,Iran,Iran,685.945,1.897
+Asia,South Korea,South Korea,640.585,1.772
+Asia,Saudi Arabia,Saudi Arabia,633.069,1.751
+Asia,Indonesia,Indonesia,584.075,1.616
+Asia,Thailand,Thailand,285.153,0.789
+Asia,Kazakhstan,Kazakhstan,283.291,0.784
+Asia,Taiwan,Taiwan,274.568,0.759
+Asia,Malaysia,Malaysia,246.311,0.681
+Asia,Pakistan,Pakistan,211.512,0.585
+Asia,United Arab Emirates,UAE,200.04,0.553
+Asia,Iraq,Iraq,187.404,0.518
+Asia,Vietnam,Vietnam,184.727,0.511
+Asia,Philippines,Philippines,131.024,0.362
+Asia,Qatar,Qatar,108.362,0.3
+Asia,Kuwait,Kuwait,97.615,0.27
+Asia,Uzbekistan,Uzbekistan,93.293,0.258
+Asia,Bangladesh,Bangladesh,78.884,0.218
+Asia,Turkmenistan,Turkmenistan,73.138,0.202
+Asia,Israel,Israel,64.689,0.179
+Asia,Oman,Oman,63.668,0.176
+Asia,Hong Kong,Hong Kong,43.183,0.119
+Asia,Singapore,Singapore,40.576,0.112
+Asia,Azerbaijan,Azerbaijan,36.652,0.101
+Asia,Bahrain,Bahrain,31.82,0.088
+Asia,North Korea,N.Korea,28.545,0.079
+Asia,Syria,Syria,28.328,0.078
+Asia,Mongolia,Mongolia,26.414,0.073
+Asia,Myanmar,Myanmar,25.407,0.07
+Asia,Sri Lanka,Sri Lanka,24.48,0.068
+Asia,Jordan,Jordan,24.175,0.067
+Asia,Lebanon,Lebanon,24.063,0.067
+Asia,Laos,Laos,18.227,0.05
+Asia,Georgia,Georgia,10.657,0.029
+Asia,Yemen,Yemen,10.107,0.028
+Asia,Cambodia,Cambodia,10.018,0.028
+Asia,Kyrgyzstan,Kyrgyzstan,9.458,0.026
+Asia,Nepal,Nepal,9.104,0.025
+Asia,Afghanistan,Afghanistan,8.971,0.025
+Asia,Brunei,Brunei,7.595,0.021
+Asia,Tajikistan,Tajikistan,5.154,0.014
+Asia,Armenia,Armenia,5.006,0.014
+Asia,Palestine,Palestine,3.185,0.009
+Asia,Maldives,Maldives,1.482,0.004
+Asia,Bhutan,Bhutan,1.178,0.003
+Asia,Timor,Timor,0.508,0.001
+Europe,EU-28,EU-28,3518.043,9.731
+Europe,Russia,Russia,1647.041,4.556
+Europe,Turkey,Turkey,425.33,1.176
+Europe,Ukraine,Ukraine,223.22,0.617
+Europe,Belarus,Belarus,62.699,0.173
+Europe,Serbia,Serbia,45.646,0.126
+Europe,Norway,Norway,43.702,0.121
+Europe,Switzerland,Switzerland,38.172,0.106
+Europe,Bosnia and Herzegovina,Bosnia,21.781,0.06
+Europe,Kosovo,Kosovo,8.929,0.025
+Europe,Macedonia,Macedonia,7.349,0.02
+Europe,Moldova,Moldova,4.804,0.013
+Europe,Albania,Albania,4.651,0.013
+Europe,Iceland,Iceland,3.614,0.01
+Europe,Montenegro,Montenegro,2.028,0.006
+Europe,Faeroe Islands,Faroe Is.,0.648,0.002
+Europe,Andorra,Andorra,0.482,0.001
+Europe,Liechtenstein,Liechtenstein,0.155,0.0
+International aviation & shipping,International aviation & shipping,International aviation|& shipping,1225.503,3.39
+North America,United States,USA,5270.749,14.579
+North America,Canada,Canada,571.139,1.58
+North America,Mexico,Mexico,492.77,1.363
+North America,Trinidad and Tobago,Trinidad,43.419,0.12
+North America,Cuba,Cuba,28.103,0.078
+North America,Dominican Republic,Dominican Rep.,24.404,0.068
+North America,Guatemala,Guatemala,16.213,0.045
+North America,Panama,Panama,10.413,0.029
+North America,Honduras,Honduras,9.584,0.027
+North America,Jamaica,Jamaica,8.174,0.023
+North America,Costa Rica,Costa Rica,7.815,0.022
+North America,El Salvador,El Salvador,7.035,0.019
+North America,Nicaragua,Nicaragua,5.496,0.015
+North America,Curacao,Curacao,5.405,0.015
+North America,Haiti,Haiti,2.978,0.008
+North America,Bahamas,Bahamas,1.8,0.005
+North America,Barbados,Barbados,1.27,0.004
+North America,Aruba,Aruba,0.891,0.002
+North America,Sint Maarten (Dutch part),Sint Maarten (Dutch part),0.769,0.002
+North America,Bermuda,Bermuda,0.617,0.002
+North America,Belize,Belize,0.566,0.002
+North America,Antigua and Barbuda,Antigua,0.562,0.002
+North America,Greenland,Greenland,0.524,0.001
+North America,Saint Lucia,St Lucia,0.418,0.001
+North America,Bonaire Sint Eustatius and Saba,Bonaire,0.333,0.001
+North America,Grenada,Grenada,0.267,0.001
+North America,Saint Kitts and Nevis,St Kitts,0.24,0.001
+North America,Saint Vincent and the Grenadines,St Vincent,0.222,0.001
+North America,Turks and Caicos Islands,Turks & Caicos,0.218,0.001
+North America,British Virgin Islands,BVI,0.214,0.001
+North America,Dominica,Dominica,0.181,0.001
+North America,Anguilla,Anguilla,0.155,0.0
+North America,Saint Pierre and Miquelon,St Pierre,0.078,0.0
+North America,Montserrat,Montserrat,0.03,0.0
+Oceania,Australia,Australia,417.041,1.154
+Oceania,New Zealand,N.Zealand,36.024,0.1
+Oceania,Papua New Guinea,PNG,7.588,0.021
+Oceania,New Caledonia,New Caledonia,5.499,0.015
+Oceania,Fiji,Fiji,2.07,0.006
+Oceania,French Polynesia,French Polynesia,0.79,0.002
+Oceania,Samoa,Samoa,0.252,0.001
+Oceania,Palau,Palau,0.229,0.001
+Oceania,Solomon Islands,Solomon Is.,0.173,0.0
+Oceania,Vanuatu,Vanuatu,0.15,0.0
+Oceania,Marshall Islands,Marshall Is.,0.147,0.0
+Oceania,Tonga,Tonga,0.132,0.0
+Oceania,Kiribati,Kiribati,0.068,0.0
+Oceania,Cook Islands,Cook Is.,0.064,0.0
+Oceania,Nauru,Nauru,0.049,0.0
+Oceania,Wallis and Futuna Islands,Wallis & Futuna,0.026,0.0
+Oceania,Tuvalu,Tuvalu,0.011,0.0
+Oceania,Niue,Niue,0.008,0.0
+South America,Brazil,Brazil,463.84,1.283
+South America,Argentina,Argentina,199.552,0.552
+South America,Venezuela,Venezuela,153.653,0.425
+South America,Colombia,Colombia,93.146,0.258
+South America,Chile,Chile,83.442,0.231
+South America,Peru,Peru,52.673,0.146
+South America,Ecuador,Ecuador,39.559,0.109
+South America,Bolivia,Bolivia,21.712,0.06
+South America,Paraguay,Paraguay,7.171,0.02
+South America,Uruguay,Uruguay,6.702,0.019
+South America,Guyana,Guyana,2.347,0.006
+South America,Suriname,Suriname,1.723,0.005

@@ -1,0 +1,16 @@
+state,id,life_satisfaction,value_x,value_y,name_x,name_y,value_size
+Schleswig-Holstein,DE-SH,7.41,613,452,668,488,42.6
+Hamburg,DE-HH,7.20,672,686,654,735,42.6
+Niedersachsen,DE-NI,7.18,345,855,400,903,42.6
+Nordrhein-Westfalen,DE-NW,7.14,283,1178,282,1226,42.6
+Hessen,DE-HE,7.20,504,1394,537,1442,42.6
+Rheinland-Pfalz,DE-RP,7.08,228,1575,236,1626,42.6
+Saarland,DE-SL,7.08,172,1748,192,1788,42.6
+Baden-Württemberg,DE-BW,7.18,443,2029,489,2077,42.6
+Bayern,DE-BY,7.20,890,1838,920,1886,42.6
+Mecklenburg-Vorpommern,DE-MV,6.77,1065,594.5,1097,643,42.6
+Brandenburg,DE-BB,6.80,1170.5,831,1220,878,42.6
+Berlin,DE-BE,6.85,1222,962,1285,1014,32
+Sachsen-Anhalt,DE-ST,6.78,920,1089,980,1137,42.6
+Thüringen,DE-TH,6.94,798,1353,839,1401,42.6
+Sachsen,DE-SN,6.88,1221,1329.5,1225,1377,42.6

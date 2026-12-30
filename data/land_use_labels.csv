@@ -1,0 +1,30 @@
+text,x,y,line_gap,anchor,size,size_after_first
+**29% Land**|141 Million km²,1115,347,43,middle,51.5,36.3
+**71% Ocean**|369 Million km²,1944.5,347,44,start,46.7,33.9
+**76% Habitable land**|107 Million km²,947,550,45,middle,51.5,36.3
+**10%** Glaciers|14 Million km²,1625,542,25.5,middle,23.1,19.9
+**14%** Barren land|20 Million km²,1811,543,32.5,middle,28.5,24
+"Deserts, salt flats,|beaches, dunes",1809,614.5,15.5,middle,15.3,15.3
+**45% Agriculture**|48 Million km²,637,752,45,middle,51.5,36.3
+**38% Forests**|40 Million km²,1136,753,46.5,middle,51.5,36.3
+**13%** Shrub|14 Million km²,1435,747.5,31,middle,27,22.5
+"**80%** Livestock: meat, dairy, textiles|38 Million km²",595,918,35,middle,27,25.5
+6 million km² of cropland for feed +|32 million km² of grazing land,597,1004,23.5,middle,23.5,23.5
+**16%**|Crops for|food,847,935,21,middle,20,20
+8 Mkm²,848,1011,0,middle,20,20
+**17%**,422,1180,0,middle,32,32
+**83%** from plant-based|food,673,1167,34,middle,33,33
+**38%** from|meat & dairy,473,1340,32,middle,33,33
+**62%** from|plant-based food,728,1337,34,middle,33,33
+**1%** Urban and built-up land,1514.5,921.5,0,end,25.5,25.5
+This includes settlements and infrastructure|1Mkm²,1514.5,947.5,25.5,end,23.4,23.4
+**3%** Water bodies,1536,921.5,0,start,25.5,25.5
+"Lakes, rivers and coastal bodies|3Mkm²",1536,947.5,26,start,23.4,23.4
+**4%** Non-food crops,937,1075.5,0,start,23.4,23.4
+"Biofuels, cotton, etc.|2 Million km²",937,1103,24.5,start,21,21
+Earth’s surface,361,365,0,end,46.4,46.4
+Land surface,361,568,0,end,46.4,46.4
+Habitable land,361,771,0,end,46.4,46.4
+Agricultural land,361,974,0,end,46.4,46.4
+Global calorie supply*,369,1185,0,end,36.4,36.4
+Global protein supply*,367,1359,0,end,36.4,36.4
